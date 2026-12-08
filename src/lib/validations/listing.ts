@@ -40,4 +40,5 @@ export const updateProfileSchema = z.object({
   full_name: z.string().trim().min(1).max(100).optional(),
   phone: z.string().trim().max(30).nullable().optional(),
   city: z.string().trim().max(80).nullable().optional(),
+  avatar_url: z.string().url().nullable().optional(),
 });

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Check, Loader2 } from "lucide-react";
+import { Check, Loader2, Camera } from "lucide-react";
 import {
   UiconEnvelope,
   UiconMarker,
@@ -11,6 +11,7 @@ import {
   UiconUser,
 } from "@/components/ui/Uicons";
 import { createClient } from "@/lib/supabase/client";
+import { convertToWebp } from "@/lib/image/toWebp";
 import { ProfileSkeleton } from "@/components/ui/Skeletons";
 import type { Profile } from "@/types/database";
 
@@ -20,6 +21,8 @@ export function ProfileView() {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -35,13 +38,15 @@ export function ProfileView() {
             setFullName(json.profile.full_name ?? "");
             setPhone(json.profile.phone ?? "");
             setCity(json.profile.city ?? "");
+            setAvatarUrl(json.profile.avatar_url ?? null);
             return;
           }
         }
 
-        // Fallback: check client-side Supabase session directly
         const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
         if (!cancelled && user) {
           const clientProfile: Profile = {
             id: user.id,
@@ -53,7 +58,7 @@ export function ProfileView() {
             avatar_url:
               (user.user_metadata?.avatar_url as string | undefined) ||
               (user.user_metadata?.picture as string | undefined) ||
-              "",
+              null,
             phone: null,
             city: null,
             created_at: user.created_at,
@@ -61,6 +66,7 @@ export function ProfileView() {
           };
           setProfile(clientProfile);
           setFullName(clientProfile.full_name ?? "");
+          setAvatarUrl(clientProfile.avatar_url);
         }
       } catch {
         // Not signed in
@@ -75,26 +81,50 @@ export function ProfileView() {
   }, []);
 
   async function handleGoogleLogin() {
-    try {
-      const supabase = createClient();
-      await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/api/auth/callback`,
-        },
-      });
-    } catch {
-      alert("Добавьте NEXT_PUBLIC_SUPABASE_URL и NEXT_PUBLIC_SUPABASE_ANON_KEY в .env.local");
-    }
+    const supabase = createClient();
+    await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/api/auth/callback`,
+      },
+    });
   }
 
   async function handleLogout() {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    setProfile(null);
+  }
+
+  async function handleAvatarChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploadingAvatar(true);
     try {
-      const supabase = createClient();
-      await supabase.auth.signOut();
-      setProfile(null);
-    } catch {
-      // Ignore
+      const webpFile = await convertToWebp(file, 512, 0.85);
+      const formData = new FormData();
+      formData.append("files", webpFile);
+
+      const uploadRes = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (uploadRes.ok) {
+        const json = await uploadRes.json();
+        const newUrl = json.urls?.[0];
+        if (newUrl) {
+          setAvatarUrl(newUrl);
+          await fetch("/api/profile", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ avatar_url: newUrl }),
+          });
+        }
+      }
+    } finally {
+      setIsUploadingAvatar(false);
     }
   }
 
@@ -109,6 +139,7 @@ export function ProfileView() {
           full_name: fullName.trim() || undefined,
           phone: phone.trim() || null,
           city: city.trim() || null,
+          avatar_url: avatarUrl,
         }),
       });
       if (res.ok) {
@@ -158,86 +189,113 @@ export function ProfileView() {
         </motion.div>
       ) : (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-[12px]"
+          initial={{ opacity: 0, filter: "blur(6px)" }}
+          animate={{ opacity: 1, filter: "blur(0px)" }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-[18px]"
         >
-          {/* User Card */}
-          <div className="bg-white rounded-[28px] p-[18px] flex items-center gap-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-            <div className="size-[58px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center overflow-hidden shrink-0">
-              {profile.avatar_url ? (
-                <img
-                  src={profile.avatar_url}
-                  alt={profile.full_name ?? "Avatar"}
-                  className="size-full object-cover"
-                />
-              ) : (
-                <UiconUser className="size-[24px]" />
-              )}
-            </div>
-            <div className="min-w-0">
-              <p className="text-[16px] font-semibold text-[#323232] truncate">
-                {profile.full_name || "Пользователь"}
-              </p>
-              <p className="text-[12px] text-[#8a94a6] truncate">
-                {profile.email}
-              </p>
-            </div>
+          {/* Telegram-style Centered Avatar Hero */}
+          <div className="flex flex-col items-center pt-[12px] pb-[4px]">
+            <label className="relative cursor-pointer group">
+              <div className="size-[96px] rounded-full bg-white p-[3px] shadow-[0_6px_24px_rgba(0,30,80,0.08)]">
+                <div className="size-full rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center overflow-hidden">
+                  {isUploadingAvatar ? (
+                    <Loader2 className="size-[26px] animate-spin" />
+                  ) : avatarUrl ? (
+                    <img
+                      src={avatarUrl}
+                      alt={fullName || "Avatar"}
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    <UiconUser className="size-[36px]" />
+                  )}
+                </div>
+              </div>
+
+              <div className="absolute bottom-0 right-0 size-[32px] rounded-full bg-[#007de4] text-white flex items-center justify-center ring-[3px] ring-[#e9f0fb] shadow-sm">
+                <Camera className="size-[15px]" />
+              </div>
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarChange}
+                className="hidden"
+              />
+            </label>
+
+            <h2 className="mt-[12px] text-[20px] font-semibold text-[#323232] leading-tight">
+              {fullName || "Пользователь"}
+            </h2>
+            <p className="mt-[2px] text-[13px] text-[#8a94a6]">
+              {profile.email}
+            </p>
           </div>
 
-          {/* Edit Form */}
-          <div className="bg-white rounded-[28px] p-[18px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-            <div>
-              <label className="text-[11px] font-medium text-[#8a94a6] ml-[4px]">
-                Имя
-              </label>
-              <input
-                type="text"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Ваше имя"
-                className="mt-[4px] w-full h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc] text-[14px] text-[#323232] focus:outline-none"
-              />
+          {/* Telegram / iOS Grouped Settings Card */}
+          <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
+            <div className="px-[18px] py-[12px] flex items-center gap-[14px]">
+              <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                <UiconUser className="size-[16px]" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <label className="block text-[11px] text-[#8a94a6]">Имя</label>
+                <input
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Ваше имя"
+                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="text-[11px] font-medium text-[#8a94a6] ml-[4px]">
-                Телефон
-              </label>
-              <div className="mt-[4px] flex items-center gap-[8px] h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc]">
-                <UiconPhone className="size-[15px] text-[#8a94a6] shrink-0" />
+            <div className="px-[18px] py-[12px] flex items-center gap-[14px]">
+              <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                <UiconPhone className="size-[15px]" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <label className="block text-[11px] text-[#8a94a6]">
+                  Телефон
+                </label>
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+7 (700) 000-00-00"
-                  className="w-full bg-transparent text-[14px] text-[#323232] focus:outline-none"
+                  placeholder="+996 (700) 000-000"
+                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div>
-              <label className="text-[11px] font-medium text-[#8a94a6] ml-[4px]">
-                Город
-              </label>
-              <div className="mt-[4px] flex items-center gap-[8px] h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc]">
-                <UiconMarker className="size-[15px] text-[#8a94a6] shrink-0" />
+            <div className="px-[18px] py-[12px] flex items-center gap-[14px]">
+              <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                <UiconMarker className="size-[15px]" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <label className="block text-[11px] text-[#8a94a6]">
+                  Город
+                </label>
                 <input
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="Алматы"
-                  className="w-full bg-transparent text-[14px] text-[#323232] focus:outline-none"
+                  placeholder="Бишкек"
+                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             </div>
+          </div>
 
+          {/* Save & Logout Actions */}
+          <div className="space-y-[10px]">
             <motion.button
               type="button"
               whileTap={{ scale: 0.97 }}
               disabled={isSaving}
               onClick={handleSave}
-              className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[6px] mt-[4px]"
+              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[6px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
             >
               {isSaving ? (
                 <Loader2 className="size-[16px] animate-spin" />
@@ -250,16 +308,17 @@ export function ProfileView() {
                 "Сохранить изменения"
               )}
             </motion.button>
-          </div>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="w-full h-[46px] rounded-full bg-white text-red-500 text-[13px] font-medium flex items-center justify-center gap-[6px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
-          >
-            <UiconSignOut className="size-[15px]" />
-            Выйти из аккаунта
-          </button>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={handleLogout}
+              className="w-full h-[48px] rounded-full bg-white text-red-500 text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+            >
+              <UiconSignOut className="size-[15px]" />
+              Выйти из аккаунта
+            </motion.button>
+          </div>
         </motion.div>
       )}
     </div>
