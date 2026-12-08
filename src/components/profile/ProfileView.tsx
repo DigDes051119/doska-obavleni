@@ -2,7 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { LogOut, Mail, Phone, MapPin, User as UserIcon, Check, Loader2 } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
+import {
+  UiconEnvelope,
+  UiconMarker,
+  UiconPhone,
+  UiconSignOut,
+  UiconUser,
+} from "@/components/ui/Uicons";
 import { createClient } from "@/lib/supabase/client";
 import { ProfileSkeleton } from "@/components/ui/Skeletons";
 import type { Profile } from "@/types/database";
@@ -127,7 +134,7 @@ export function ProfileView() {
           className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
         >
           <div className="size-[68px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
-            <UserIcon className="size-[30px]" strokeWidth={1.75} />
+            <UiconUser className="size-[28px]" />
           </div>
 
           <div className="space-y-[6px]">
@@ -145,7 +152,7 @@ export function ProfileView() {
             onClick={handleGoogleLogin}
             className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
           >
-            <Mail className="size-[18px]" />
+            <UiconEnvelope className="size-[17px]" />
             Войти через Google
           </motion.button>
         </motion.div>
@@ -165,7 +172,7 @@ export function ProfileView() {
                   className="size-full object-cover"
                 />
               ) : (
-                <UserIcon className="size-[26px]" />
+                <UiconUser className="size-[24px]" />
               )}
             </div>
             <div className="min-w-0">
@@ -198,7 +205,7 @@ export function ProfileView() {
                 Телефон
               </label>
               <div className="mt-[4px] flex items-center gap-[8px] h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc]">
-                <Phone className="size-[15px] text-[#8a94a6]" />
+                <UiconPhone className="size-[15px] text-[#8a94a6] shrink-0" />
                 <input
                   type="tel"
                   value={phone}
@@ -214,7 +221,7 @@ export function ProfileView() {
                 Город
               </label>
               <div className="mt-[4px] flex items-center gap-[8px] h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc]">
-                <MapPin className="size-[15px] text-[#8a94a6]" />
+                <UiconMarker className="size-[15px] text-[#8a94a6] shrink-0" />
                 <input
                   type="text"
                   value={city}
@@ -250,7 +257,7 @@ export function ProfileView() {
             onClick={handleLogout}
             className="w-full h-[46px] rounded-full bg-white text-red-500 text-[13px] font-medium flex items-center justify-center gap-[6px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
           >
-            <LogOut className="size-[16px]" />
+            <UiconSignOut className="size-[15px]" />
             Выйти из аккаунта
           </button>
         </motion.div>

@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Plus, Archive, Trash2, CheckCircle2, Mail, Lock } from "lucide-react";
+import { Archive, Trash2, CheckCircle2, Lock } from "lucide-react";
+import { UiconEnvelope, UiconPlus } from "@/components/ui/Uicons";
 import { AddListingModal } from "./AddListingModal";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
 import { createClient } from "@/lib/supabase/client";
@@ -151,7 +152,7 @@ export function MyListingsView() {
               onClick={handleGoogleLogin}
               className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
             >
-              <Mail className="size-[18px]" />
+              <UiconEnvelope className="size-[17px]" />
               Войти через Google
             </motion.button>
           </motion.div>
@@ -251,7 +252,7 @@ export function MyListingsView() {
           onClick={() => setIsAddOpen(true)}
           className="fixed bottom-[92px] left-1/2 -translate-x-1/2 z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)]"
         >
-          <Plus className="size-[18px]" strokeWidth={2.2} />
+          <UiconPlus className="size-[15px]" />
           Добавить
         </motion.button>
       )}
