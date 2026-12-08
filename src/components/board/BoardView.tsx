@@ -150,7 +150,7 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
   }, [listings, activeType, selectedCategoryId, searchQuery]);
 
   return (
-    <div className="min-h-dvh pb-[104px]">
+    <div className="h-dvh overflow-hidden">
       <TopHeader
         activeType={activeType}
         onTypeChange={(t) => {
@@ -165,8 +165,8 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
         hasActiveFilters={selectedCategoryId !== null || sortOrder !== "newest"}
       />
 
-      {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px], top-[85px]) */}
-      <main className="px-[19px] pt-[85px]">
+      {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px], top-[85px], rounded-t-[28px] scroll viewport) */}
+      <main className="mt-[85px] mx-[19px] h-[calc(100dvh-85px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px]">
         <div className="grid grid-cols-2 gap-[7px]">
           {visibleListings.map((item, idx) => (
             <ListingCard
