@@ -83,23 +83,24 @@ create policy "Categories are viewable by everyone"
   on public.categories for select
   using (true);
 
--- Seed default categories
+-- Seed default categories (для родителей и детей)
 insert into public.categories (slug, name, type, icon, sort_order) values
   -- Объявления (ads)
-  ('electronics', 'Электроника', 'ad', 'smartphone', 1),
-  ('real-estate', 'Недвижимость', 'ad', 'home', 2),
-  ('auto', 'Транспорт', 'ad', 'car', 3),
-  ('clothes', 'Одежда и обувь', 'ad', 'shirt', 4),
-  ('home-garden', 'Дом и сад', 'ad', 'sofa', 5),
-  ('hobby', 'Хобби и спорт', 'ad', 'dumbbell', 6),
-  ('other-ads', 'Другое', 'ad', 'package', 7),
+  ('kids-clothes', 'Детская одежда', 'ad', 'shirt', 1),
+  ('strollers', 'Коляски и автокресла', 'ad', 'baby', 2),
+  ('diapers-care', 'Подгузники и уход', 'ad', 'sparkles', 3),
+  ('toys-books', 'Игрушки и книги', 'ad', 'blocks', 4),
+  ('kids-furniture', 'Детская мебель', 'ad', 'bed', 5),
+  ('feeding', 'Питание и кормление', 'ad', 'utensils', 6),
+  ('free-giveaway', 'Отдам даром', 'ad', 'gift', 7),
+  ('other-ads', 'Другое', 'ad', 'package', 8),
   -- Услуги (services)
-  ('repair', 'Ремонт и строительство', 'service', 'wrench', 1),
-  ('it-design', 'IT и дизайн', 'service', 'laptop', 2),
-  ('beauty', 'Красота и здоровье', 'service', 'sparkles', 3),
-  ('education', 'Репетиторы и обучение', 'service', 'graduation-cap', 4),
-  ('delivery', 'Доставка и перевозки', 'service', 'truck', 5),
-  ('cleaning', 'Уборка и помощь по дому', 'service', 'spray-can', 6),
+  ('pediatrician', 'Педиатр и врачи', 'service', 'stethoscope', 1),
+  ('nanny', 'Няня и присмотр', 'service', 'heart', 2),
+  ('kids-massage', 'Детский массаж', 'service', 'hand-heart', 3),
+  ('speech-dev', 'Логопед и развитие', 'service', 'graduation-cap', 4),
+  ('photo', 'Фотосессия', 'service', 'camera', 5),
+  ('party', 'Аниматоры и праздники', 'service', 'party-popper', 6),
   ('other-services', 'Другие услуги', 'service', 'briefcase', 7)
 on conflict (slug) do nothing;
 

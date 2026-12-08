@@ -13,18 +13,23 @@ interface AddListingModalProps {
 
 const FALLBACK_CATEGORIES: Record<ListingType, Category[]> = {
   ad: [
-    { id: 1, slug: "electronics", name: "Электроника", type: "ad", icon: "smartphone", sort_order: 1 },
-    { id: 2, slug: "real-estate", name: "Недвижимость", type: "ad", icon: "home", sort_order: 2 },
-    { id: 3, slug: "auto", name: "Транспорт", type: "ad", icon: "car", sort_order: 3 },
-    { id: 4, slug: "clothes", name: "Одежда", type: "ad", icon: "shirt", sort_order: 4 },
-    { id: 7, slug: "other-ads", name: "Другое", type: "ad", icon: "package", sort_order: 7 },
+    { id: 1, slug: "kids-clothes", name: "Детская одежда", type: "ad", icon: "shirt", sort_order: 1 },
+    { id: 2, slug: "strollers", name: "Коляски и автокресла", type: "ad", icon: "baby", sort_order: 2 },
+    { id: 3, slug: "diapers-care", name: "Подгузники и уход", type: "ad", icon: "sparkles", sort_order: 3 },
+    { id: 4, slug: "toys-books", name: "Игрушки и книги", type: "ad", icon: "blocks", sort_order: 4 },
+    { id: 5, slug: "kids-furniture", name: "Детская мебель", type: "ad", icon: "bed", sort_order: 5 },
+    { id: 6, slug: "feeding", name: "Питание и кормление", type: "ad", icon: "utensils", sort_order: 6 },
+    { id: 7, slug: "free-giveaway", name: "Отдам даром", type: "ad", icon: "gift", sort_order: 7 },
+    { id: 8, slug: "other-ads", name: "Другое", type: "ad", icon: "package", sort_order: 8 },
   ],
   service: [
-    { id: 8, slug: "repair", name: "Ремонт", type: "service", icon: "wrench", sort_order: 1 },
-    { id: 9, slug: "it-design", name: "IT и дизайн", type: "service", icon: "laptop", sort_order: 2 },
-    { id: 10, slug: "beauty", name: "Красота", type: "service", icon: "sparkles", sort_order: 3 },
-    { id: 11, slug: "education", name: "Репетиторы", type: "service", icon: "graduation-cap", sort_order: 4 },
-    { id: 14, slug: "other-services", name: "Другое", type: "service", icon: "briefcase", sort_order: 7 },
+    { id: 9, slug: "pediatrician", name: "Педиатр и врачи", type: "service", icon: "stethoscope", sort_order: 1 },
+    { id: 10, slug: "nanny", name: "Няня и присмотр", type: "service", icon: "heart", sort_order: 2 },
+    { id: 11, slug: "kids-massage", name: "Детский массаж", type: "service", icon: "hand-heart", sort_order: 3 },
+    { id: 12, slug: "speech-dev", name: "Логопед и развитие", type: "service", icon: "graduation-cap", sort_order: 4 },
+    { id: 13, slug: "photo", name: "Фотосессия", type: "service", icon: "camera", sort_order: 5 },
+    { id: 14, slug: "party", name: "Аниматоры и праздники", type: "service", icon: "party-popper", sort_order: 6 },
+    { id: 15, slug: "other-services", name: "Другие услуги", type: "service", icon: "briefcase", sort_order: 7 },
   ],
 };
 
