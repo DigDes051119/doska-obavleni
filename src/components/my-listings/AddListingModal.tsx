@@ -43,6 +43,8 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
   const [price, setPrice] = useState("");
   const [currency, setCurrency] = useState<"KGS" | "USD">("KGS");
   const [location, setLocation] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactType, setContactType] = useState<"phone" | "whatsapp">("whatsapp");
   const [description, setDescription] = useState("");
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
@@ -129,6 +131,8 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
         price: price ? Number(price) : null,
         currency,
         location: location.trim() || null,
+        contact_phone: contactPhone.trim() || null,
+        contact_type: contactType,
         images: images.filter((u) => u.startsWith("http")),
         status,
       };
@@ -139,16 +143,26 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
         body: JSON.stringify(payload),
       });
 
-      if (res.ok) {
-        const json = await res.json();
+      const text = await res.text();
+      let json: { listing?: ListingWithDetails; error?: string } = {};
+      try {
+        json = JSON.parse(text);
+      } catch {
+        // Non-JSON response
+      }
+
+      if (res.ok && json.listing) {
         onCreated(json.listing);
         resetAndClose();
       } else {
-        const json = await res.json().catch(() => ({}));
-        setError(json.error || "Войдите через Gmail в разделе Профиль, чтобы публиковать");
+        setError(
+          json.error || `Ошибка сервера (${res.status}). Попробуйте ещё раз.`
+        );
       }
-    } catch {
-      setError("Ошибка сети. Попробуйте позже.");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Ошибка сети. Попробуйте позже."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -158,6 +172,8 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
     setTitle("");
     setPrice("");
     setLocation("");
+    setContactPhone("");
+    setContactType("whatsapp");
     setDescription("");
     setImages([]);
     setError(null);
@@ -358,6 +374,41 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   placeholder="Город / район"
                   className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
                 />
+              </div>
+
+              {/* Contact Phone + WhatsApp / Mobile toggle */}
+              <div className="h-[46px] pl-[14px] pr-[6px] rounded-[16px] bg-[#f4f7fc] flex items-center gap-[6px] focus-within:ring-2 focus-within:ring-[#007de4]/30">
+                <input
+                  type="tel"
+                  value={contactPhone}
+                  onChange={(e) => setContactPhone(e.target.value)}
+                  placeholder="Телефон (+996 700 000 000)"
+                  className="w-full min-w-0 bg-transparent text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+                />
+                <div className="flex items-center bg-white rounded-[11px] p-[2px] shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setContactType("whatsapp")}
+                    className={`h-[30px] px-[9px] rounded-[9px] text-[12px] font-medium transition-colors ${
+                      contactType === "whatsapp"
+                        ? "bg-[#e3f9ec] text-[#16a34a]"
+                        : "text-[#8a94a6]"
+                    }`}
+                  >
+                    WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setContactType("phone")}
+                    className={`h-[30px] px-[9px] rounded-[9px] text-[12px] font-medium transition-colors ${
+                      contactType === "phone"
+                        ? "bg-[#deeaff] text-[#007de4]"
+                        : "text-[#8a94a6]"
+                    }`}
+                  >
+                    Звонок
+                  </button>
+                </div>
               </div>
 
               {/* Description */}

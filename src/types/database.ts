@@ -31,6 +31,8 @@ export interface Listing {
   price: number | null;
   currency: string;
   location: string | null;
+  contact_phone: string | null;
+  contact_type: "phone" | "whatsapp";
   images: string[];
   status: ListingStatus;
   created_at: string;

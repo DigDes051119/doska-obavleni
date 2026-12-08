@@ -184,15 +184,30 @@ export default function ListingDetailPage({
             </div>
           </div>
 
-          {listing.author?.phone && (
-            <a
-              href={`tel:${listing.author.phone}`}
-              className="h-[40px] px-[16px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px]"
-            >
-              <Phone className="size-[14px]" />
-              Позвонить
-            </a>
-          )}
+          {(listing.contact_phone || listing.author?.phone) && (() => {
+            const rawPhone = listing.contact_phone || listing.author?.phone || "";
+            const digits = rawPhone.replace(/\D/g, "");
+            const isWhatsapp = listing.contact_type === "whatsapp";
+            return isWhatsapp ? (
+              <a
+                href={`https://wa.me/${digits}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[13px] font-medium flex items-center gap-[6px]"
+              >
+                <Phone className="size-[14px]" />
+                WhatsApp
+              </a>
+            ) : (
+              <a
+                href={`tel:${rawPhone}`}
+                className="h-[40px] px-[16px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px]"
+              >
+                <Phone className="size-[14px]" />
+                Позвонить
+              </a>
+            );
+          })()}
         </div>
       </main>
     </motion.div>

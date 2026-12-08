@@ -17,8 +17,10 @@ export const createListingSchema = z.object({
     .min(10, "Описание должно быть не менее 10 символов")
     .max(3000, "Описание не должно превышать 3000 символов"),
   price: z.number().nonnegative("Цена не может быть отрицательной").nullable().optional(),
-  currency: z.string().trim().min(1).max(10).default("KZT"),
+  currency: z.string().trim().min(1).max(10).default("KGS"),
   location: z.string().trim().max(120).nullable().optional(),
+  contact_phone: z.string().trim().max(30).nullable().optional(),
+  contact_type: z.enum(["phone", "whatsapp"]).default("phone"),
   images: z.array(z.string().url()).max(8, "Максимум 8 фотографий").default([]),
   status: listingStatusSchema.default("active"),
 });
