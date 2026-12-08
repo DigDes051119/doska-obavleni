@@ -17,10 +17,30 @@ export async function GET() {
     .from("profiles")
     .select("*")
     .eq("id", user.id)
-    .single();
+    .maybeSingle();
 
   if (error) {
     return serverError(error.message);
+  }
+
+  if (!data) {
+    const fallbackProfile = {
+      id: user.id,
+      email: user.email ?? "",
+      full_name:
+        (user.user_metadata?.full_name as string | undefined) ||
+        (user.user_metadata?.name as string | undefined) ||
+        "",
+      avatar_url:
+        (user.user_metadata?.avatar_url as string | undefined) ||
+        (user.user_metadata?.picture as string | undefined) ||
+        "",
+      phone: null,
+      city: null,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    return ok({ profile: fallbackProfile });
   }
 
   return ok({ profile: data });
