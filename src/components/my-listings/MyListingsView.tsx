@@ -71,23 +71,9 @@ export function MyListingsView() {
       : listings.filter((item) => item.status === statusFilter);
 
   return (
-    <div className="min-h-dvh pb-[104px]">
+    <div className="min-h-dvh pb-[156px]">
       {/* Top Header */}
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md space-y-[12px]">
-        <div className="flex items-center justify-between">
-          <h1 className="text-[22px] font-semibold text-[#323232]">
-            Мои объявления
-          </h1>
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.94 }}
-            onClick={() => setIsAddOpen(true)}
-            className="h-[42px] px-[16px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
-          >
-            <Plus className="size-[17px]" strokeWidth={2.2} />
-            Добавить
-          </motion.button>
-        </div>
+      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
 
         {/* Status Segmented Control (matching Board switcher) */}
         <div className="h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
@@ -203,6 +189,17 @@ export function MyListingsView() {
           </motion.div>
         ))}
       </main>
+
+      {/* Floating Add Button above BottomNav */}
+      <motion.button
+        type="button"
+        whileTap={{ scale: 0.94 }}
+        onClick={() => setIsAddOpen(true)}
+        className="fixed bottom-[92px] left-1/2 -translate-x-1/2 z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)]"
+      >
+        <Plus className="size-[18px]" strokeWidth={2.2} />
+        Добавить
+      </motion.button>
 
       <AddListingModal
         isOpen={isAddOpen}
