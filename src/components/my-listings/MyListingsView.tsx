@@ -89,8 +89,8 @@ export function MyListingsView() {
           </motion.button>
         </div>
 
-        {/* Status Filter Pills */}
-        <div className="flex gap-[6px] overflow-x-auto no-scrollbar">
+        {/* Status Segmented Control (matching Board switcher) */}
+        <div className="h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
           {STATUS_TABS.map((tab) => {
             const isActive = statusFilter === tab.id;
             return (
@@ -98,15 +98,15 @@ export function MyListingsView() {
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`relative px-[14px] py-[7px] rounded-full text-[12px] font-medium whitespace-nowrap transition-colors ${
-                  isActive ? "text-white" : "bg-white text-[#323232]"
+                className={`relative flex-1 h-full rounded-full text-[13px] font-medium whitespace-nowrap transition-colors z-10 ${
+                  isActive ? "text-[#007de4]" : "text-[#323232]"
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="my-listings-status-pill"
                     transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                    className="absolute inset-0 bg-[#007de4] rounded-full -z-10"
+                    className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
                   />
                 )}
                 {tab.label}
