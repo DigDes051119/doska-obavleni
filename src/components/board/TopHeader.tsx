@@ -26,7 +26,7 @@ export function TopHeader({
   hasActiveFilters = false,
 }: TopHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 px-[19px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
       <div className="flex items-center justify-between gap-[8px]">
         {/* Search Button */}
         <motion.button

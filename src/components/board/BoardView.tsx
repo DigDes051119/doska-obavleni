@@ -165,8 +165,8 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
         hasActiveFilters={selectedCategoryId !== null || sortOrder !== "newest"}
       />
 
-      {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px]) */}
-      <main className="px-[19px] pt-[4px]">
+      {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px], top-[85px]) */}
+      <main className="px-[19px] pt-[85px]">
         <div className="grid grid-cols-2 gap-[7px]">
           {visibleListings.map((item, idx) => (
             <ListingCard
