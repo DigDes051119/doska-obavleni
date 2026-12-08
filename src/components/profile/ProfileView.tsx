@@ -102,7 +102,7 @@ export function ProfileView() {
         <motion.div
           initial={{ opacity: 0, filter: "blur(6px)" }}
           animate={{ opacity: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
         >
           <div className="size-[68px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
