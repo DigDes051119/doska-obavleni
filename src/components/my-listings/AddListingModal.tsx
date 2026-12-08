@@ -219,7 +219,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                       ) : (
                         <>
                           <ImagePlus className="size-[20px]" />
-                          <span className="text-[10px] mt-[3px]">Добавить</span>
+                          <span className="text-[12px] mt-[3px]">Добавить</span>
                         </>
                       )}
                       <input

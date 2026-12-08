@@ -130,7 +130,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
             </div>
 
             {listing.category && (
-              <span className="border border-[#007de4] rounded-[24px] px-[5px] py-[2px] text-[10px] leading-[1.1] text-[#007de4] whitespace-nowrap shrink-0">
+              <span className="border border-[#007de4] rounded-[24px] px-[5px] py-[2px] text-[12px] leading-[1.1] text-[#007de4] whitespace-nowrap shrink-0">
                 {listing.category.name}
               </span>
             )}
@@ -143,7 +143,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
           </div>
         )}
 
-        <p className="text-[10px] leading-[1.25] text-[#323232] line-clamp-2 overflow-hidden">
+        <p className="text-[12px] leading-[1.25] text-[#323232] line-clamp-2 overflow-hidden">
           {listing.description}
         </p>
       </div>

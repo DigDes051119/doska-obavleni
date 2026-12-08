@@ -154,7 +154,7 @@ export function MyListingsView() {
                   <span className="text-[14px] font-medium text-[#323232] truncate">
                     {item.title}
                   </span>
-                  <span className="text-[10px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
+                  <span className="text-[12px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
                     {item.status === "active"
                       ? "Активно"
                       : item.status === "draft"
