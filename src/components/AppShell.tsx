@@ -1,17 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { APPLE_EASE } from "@/lib/motion";
+import { createClient } from "@/lib/supabase/client";
 import { BoardView } from "@/components/board/BoardView";
 import { MyListingsView } from "@/components/my-listings/MyListingsView";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
+import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 
 export function AppShell() {
   const [activeTab, setActiveTab] = useState<NavTab>("board");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      setIsAuthenticated(Boolean(user));
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsAuthenticated(Boolean(session?.user));
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   return (
     <div className="relative min-h-dvh">
@@ -25,7 +44,13 @@ export function AppShell() {
             transition={APPLE_EASE}
           >
             <BoardView
-              onSelectListing={(listing) => router.push(`/listings/${listing.id}`)}
+              onSelectListing={(listing) => {
+                if (!isAuthenticated) {
+                  setIsAuthModalOpen(true);
+                  return;
+                }
+                router.push(`/listings/${listing.id}`);
+              }}
               hideBottomNav
             />
           </motion.div>
@@ -55,6 +80,11 @@ export function AppShell() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <AuthPromptModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+      />
 
       <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
     </div>
