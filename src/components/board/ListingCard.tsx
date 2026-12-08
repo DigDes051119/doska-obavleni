@@ -60,12 +60,9 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{
-        ...APPLE_SPRING,
-        delay: Math.min(index * 0.035, 0.22),
-      }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
       whileTap={{ scale: 0.965, transition: APPLE_SNAPPY }}
       onClick={handleCardClick}
       className="bg-white rounded-[28px] w-full min-h-[275px] p-[4px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] select-none"
