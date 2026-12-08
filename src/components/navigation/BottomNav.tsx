@@ -47,7 +47,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
               src={tab.iconSrc}
               alt={tab.label}
               className={`size-[20px] shrink-0 ${
-                isActive ? "brightness-0 invert" : ""
+                isActive ? "brightness-0 invert" : "brightness-0 opacity-80"
               }`}
             />
             {isActive && (
