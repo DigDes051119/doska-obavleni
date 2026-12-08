@@ -92,10 +92,6 @@ export function ProfileView() {
 
   return (
     <div className="min-h-dvh pb-[104px] px-[19px] pt-[19px]">
-      <h1 className="text-[22px] font-semibold text-[#323232] mb-[16px]">
-        Профиль
-      </h1>
-
       {isLoading ? (
         <ProfileSkeleton />
       ) : !profile ? (
