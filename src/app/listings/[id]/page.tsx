@@ -113,9 +113,9 @@ export default function ListingDetailPage({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 18 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+      initial={{ opacity: 0, filter: "blur(6px)" }}
+      animate={{ opacity: 1, filter: "blur(0px)" }}
+      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-dvh pb-[36px]"
     >
       {/* Top Bar */}

@@ -121,9 +121,9 @@ export function MyListingsView() {
         {visible.map((item) => (
           <motion.div
             key={item.id}
-            layout
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, filter: "blur(6px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="bg-white rounded-[24px] p-[10px] flex gap-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
           >
             <div className="size-[84px] rounded-[18px] overflow-hidden bg-[#f0f4fa] shrink-0">

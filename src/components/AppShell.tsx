@@ -19,9 +19,9 @@ export function AppShell() {
         {activeTab === "board" && (
           <motion.div
             key="board"
-            initial={{ opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.985 }}
+            initial={{ opacity: 0, filter: "blur(6px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(4px)" }}
             transition={APPLE_EASE}
           >
             <BoardView
@@ -34,9 +34,9 @@ export function AppShell() {
         {activeTab === "my-listings" && (
           <motion.div
             key="my-listings"
-            initial={{ opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.985 }}
+            initial={{ opacity: 0, filter: "blur(6px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(4px)" }}
             transition={APPLE_EASE}
           >
             <MyListingsView />
@@ -46,9 +46,9 @@ export function AppShell() {
         {activeTab === "profile" && (
           <motion.div
             key="profile"
-            initial={{ opacity: 0, scale: 0.985 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.985 }}
+            initial={{ opacity: 0, filter: "blur(6px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(4px)" }}
             transition={APPLE_EASE}
           >
             <ProfileView />

@@ -1,23 +1,19 @@
 import type { Transition } from "framer-motion";
 
-/** Smooth Apple-like spring for sheets, cards, and layout transitions */
+/** Smooth non-bouncing deceleration curve for sheets, cards, and layout transitions */
 export const APPLE_SPRING: Transition = {
-  type: "spring",
-  stiffness: 380,
-  damping: 32,
-  mass: 0.85,
+  duration: 0.26,
+  ease: [0.22, 1, 0.36, 1],
 };
 
-/** Snappy spring for segmented controls, bottom bar pills, and micro-interactions */
+/** Snappy non-bouncing curve for segmented controls, bottom bar pills, and taps */
 export const APPLE_SNAPPY: Transition = {
-  type: "spring",
-  stiffness: 500,
-  damping: 36,
-  mass: 0.7,
+  duration: 0.2,
+  ease: [0.22, 1, 0.36, 1],
 };
 
-/** Gentle deceleration curve for page/tab crossfades */
+/** Gentle deceleration curve for page/tab blur-fade transitions */
 export const APPLE_EASE: Transition = {
-  duration: 0.24,
+  duration: 0.22,
   ease: [0.22, 1, 0.36, 1],
 };
