@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { TopHeader } from "./TopHeader";
 import { ListingCard } from "./ListingCard";
+import { BoardSkeleton } from "@/components/ui/Skeletons";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import type { Category, ListingType, ListingWithDetails } from "@/types/database";
 
@@ -89,9 +90,11 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
 
   const [listings, setListings] = useState<ListingWithDetails[]>(DEMO_LISTINGS);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
+    setIsLoading(true);
     async function load() {
       try {
         const params = new URLSearchParams({ type: activeType, sort: sortOrder });
@@ -106,6 +109,8 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
         }
       } catch {
         // Keep demo listings when backend env is not yet configured
+      } finally {
+        if (!cancelled) setIsLoading(false);
       }
     }
     load();
@@ -167,21 +172,27 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
 
       {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px], top-[85px], rounded-t-[28px] scroll viewport) */}
       <main className="mt-[85px] mx-[19px] h-[calc(100dvh-85px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px]">
-        <div className="grid grid-cols-2 gap-[7px]">
-          {visibleListings.map((item, idx) => (
-            <ListingCard
-              key={item.id}
-              listing={item}
-              index={idx}
-              onSelect={onSelectListing}
-            />
-          ))}
-        </div>
+        {isLoading ? (
+          <BoardSkeleton />
+        ) : (
+          <>
+            <div className="grid grid-cols-2 gap-[7px]">
+              {visibleListings.map((item, idx) => (
+                <ListingCard
+                  key={item.id}
+                  listing={item}
+                  index={idx}
+                  onSelect={onSelectListing}
+                />
+              ))}
+            </div>
 
-        {visibleListings.length === 0 && (
-          <div className="py-16 text-center text-[13px] text-[#8a94a6]">
-            Ничего не найдено
-          </div>
+            {visibleListings.length === 0 && (
+              <div className="py-16 text-center text-[13px] text-[#8a94a6]">
+                Ничего не найдено
+              </div>
+            )}
+          </>
         )}
       </main>
 

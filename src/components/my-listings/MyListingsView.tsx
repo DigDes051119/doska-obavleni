@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Plus, Archive, Trash2, CheckCircle2 } from "lucide-react";
 import { AddListingModal } from "./AddListingModal";
+import { MyListingsSkeleton } from "@/components/ui/Skeletons";
 import type { ListingStatus, ListingWithDetails } from "@/types/database";
 
 type StatusFilter = "all" | ListingStatus;
@@ -104,6 +105,8 @@ export function MyListingsView() {
 
       {/* Listings */}
       <main className="px-[19px] pt-[4px] space-y-[10px]">
+        {isLoading && <MyListingsSkeleton />}
+
         {!isLoading && visible.length === 0 && (
           <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
             <p className="text-[15px] font-medium text-[#323232]">

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { LogOut, Mail, Phone, MapPin, User as UserIcon, Check, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { ProfileSkeleton } from "@/components/ui/Skeletons";
 import type { Profile } from "@/types/database";
 
 export function ProfileView() {
@@ -96,9 +97,7 @@ export function ProfileView() {
       </h1>
 
       {isLoading ? (
-        <div className="bg-white rounded-[28px] p-[28px] flex justify-center">
-          <Loader2 className="size-[24px] animate-spin text-[#007de4]" />
-        </div>
+        <ProfileSkeleton />
       ) : !profile ? (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
