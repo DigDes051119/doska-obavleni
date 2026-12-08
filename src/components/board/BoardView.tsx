@@ -88,7 +88,7 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const [sortOrder, setSortOrder] = useState<"newest" | "price_asc" | "price_desc">("newest");
 
-  const [listings, setListings] = useState<ListingWithDetails[]>(DEMO_LISTINGS);
+  const [listings, setListings] = useState<ListingWithDetails[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
