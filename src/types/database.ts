@@ -1,0 +1,43 @@
+export type ListingType = "ad" | "service";
+export type ListingStatus = "active" | "archived" | "draft";
+
+export interface Profile {
+  id: string;
+  email: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  phone: string | null;
+  city: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Category {
+  id: number;
+  slug: string;
+  name: string;
+  type: ListingType;
+  icon: string;
+  sort_order: number;
+}
+
+export interface Listing {
+  id: string;
+  user_id: string;
+  category_id: number;
+  type: ListingType;
+  title: string;
+  description: string;
+  price: number | null;
+  currency: string;
+  location: string | null;
+  images: string[];
+  status: ListingStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ListingWithDetails extends Listing {
+  category: Pick<Category, "id" | "slug" | "name" | "icon"> | null;
+  author: Pick<Profile, "id" | "full_name" | "avatar_url" | "phone" | "city"> | null;
+}

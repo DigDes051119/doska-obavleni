@@ -1,0 +1,214 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Plus, Archive, Trash2, CheckCircle2 } from "lucide-react";
+import { AddListingModal } from "./AddListingModal";
+import type { ListingStatus, ListingWithDetails } from "@/types/database";
+
+type StatusFilter = "all" | ListingStatus;
+
+const STATUS_TABS: { id: StatusFilter; label: string }[] = [
+  { id: "all", label: "Все" },
+  { id: "active", label: "Активные" },
+  { id: "draft", label: "Черновики" },
+  { id: "archived", label: "Архив" },
+];
+
+export function MyListingsView() {
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [listings, setListings] = useState<ListingWithDetails[]>([]);
+  const [isAddOpen, setIsAddOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      setIsLoading(true);
+      try {
+        const params = new URLSearchParams();
+        if (statusFilter !== "all") params.set("status", statusFilter);
+        const res = await fetch(`/api/my-listings?${params.toString()}`);
+        if (res.ok) {
+          const json = await res.json();
+          if (!cancelled) setListings(json.listings ?? []);
+        }
+      } catch {
+        // Ignore when unauthenticated
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [statusFilter]);
+
+  async function updateStatus(id: string, status: ListingStatus) {
+    const res = await fetch(`/api/listings/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    if (res.ok) {
+      setListings((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, status } : item))
+      );
+    }
+  }
+
+  async function deleteListing(id: string) {
+    const res = await fetch(`/api/listings/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      setListings((prev) => prev.filter((item) => item.id !== id));
+    }
+  }
+
+  const visible =
+    statusFilter === "all"
+      ? listings
+      : listings.filter((item) => item.status === statusFilter);
+
+  return (
+    <div className="min-h-dvh pb-[104px]">
+      {/* Top Header */}
+      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md space-y-[12px]">
+        <div className="flex items-center justify-between">
+          <h1 className="text-[22px] font-semibold text-[#323232]">
+            Мои объявления
+          </h1>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.94 }}
+            onClick={() => setIsAddOpen(true)}
+            className="h-[42px] px-[16px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+          >
+            <Plus className="size-[17px]" strokeWidth={2.2} />
+            Добавить
+          </motion.button>
+        </div>
+
+        {/* Status Filter Pills */}
+        <div className="flex gap-[6px] overflow-x-auto no-scrollbar">
+          {STATUS_TABS.map((tab) => {
+            const isActive = statusFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setStatusFilter(tab.id)}
+                className={`relative px-[14px] py-[7px] rounded-full text-[12px] font-medium whitespace-nowrap transition-colors ${
+                  isActive ? "text-white" : "bg-white text-[#323232]"
+                }`}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="my-listings-status-pill"
+                    transition={{ type: "spring", stiffness: 450, damping: 34 }}
+                    className="absolute inset-0 bg-[#007de4] rounded-full -z-10"
+                  />
+                )}
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* Listings */}
+      <main className="px-[19px] pt-[4px] space-y-[10px]">
+        {!isLoading && visible.length === 0 && (
+          <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+            <p className="text-[15px] font-medium text-[#323232]">
+              Пока нет объявлений
+            </p>
+            <p className="text-[12px] text-[#8a94a6]">
+              Нажмите «Добавить», чтобы разместить товар или услугу
+            </p>
+          </div>
+        )}
+
+        {visible.map((item) => (
+          <motion.div
+            key={item.id}
+            layout
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-white rounded-[24px] p-[10px] flex gap-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+          >
+            <div className="size-[84px] rounded-[18px] overflow-hidden bg-[#f0f4fa] shrink-0">
+              <img
+                src={
+                  item.images?.[0] ||
+                  "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"
+                }
+                alt={item.title}
+                className="size-full object-cover"
+              />
+            </div>
+
+            <div className="flex-1 min-w-0 flex flex-col justify-between py-[2px]">
+              <div>
+                <div className="flex items-center justify-between gap-[6px]">
+                  <span className="text-[14px] font-medium text-[#323232] truncate">
+                    {item.title}
+                  </span>
+                  <span className="text-[10px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
+                    {item.status === "active"
+                      ? "Активно"
+                      : item.status === "draft"
+                      ? "Черновик"
+                      : "Архив"}
+                  </span>
+                </div>
+                <p className="text-[13px] font-semibold text-[#323232] mt-[2px]">
+                  {item.price !== null
+                    ? `${new Intl.NumberFormat("ru-RU").format(item.price)} ₸`
+                    : "Договорная"}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-[8px] pt-[4px]">
+                {item.status !== "active" && (
+                  <button
+                    type="button"
+                    onClick={() => updateStatus(item.id, "active")}
+                    className="text-[11px] font-medium text-[#007de4] flex items-center gap-[3px]"
+                  >
+                    <CheckCircle2 className="size-[13px]" />
+                    Активировать
+                  </button>
+                )}
+                {item.status === "active" && (
+                  <button
+                    type="button"
+                    onClick={() => updateStatus(item.id, "archived")}
+                    className="text-[11px] font-medium text-[#8a94a6] flex items-center gap-[3px]"
+                  >
+                    <Archive className="size-[13px]" />
+                    В архив
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => deleteListing(item.id)}
+                  className="text-[11px] font-medium text-red-500 flex items-center gap-[3px] ml-auto"
+                >
+                  <Trash2 className="size-[13px]" />
+                  Удалить
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </main>
+
+      <AddListingModal
+        isOpen={isAddOpen}
+        onClose={() => setIsAddOpen(false)}
+        onCreated={(created) => setListings((prev) => [created, ...prev])}
+      />
+    </div>
+  );
+}

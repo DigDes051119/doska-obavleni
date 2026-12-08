@@ -1,0 +1,350 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ImagePlus, Trash2, Loader2 } from "lucide-react";
+import type { Category, ListingStatus, ListingType, ListingWithDetails } from "@/types/database";
+
+interface AddListingModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onCreated: (listing: ListingWithDetails) => void;
+}
+
+const FALLBACK_CATEGORIES: Record<ListingType, Category[]> = {
+  ad: [
+    { id: 1, slug: "electronics", name: "Электроника", type: "ad", icon: "smartphone", sort_order: 1 },
+    { id: 2, slug: "real-estate", name: "Недвижимость", type: "ad", icon: "home", sort_order: 2 },
+    { id: 3, slug: "auto", name: "Транспорт", type: "ad", icon: "car", sort_order: 3 },
+    { id: 4, slug: "clothes", name: "Одежда", type: "ad", icon: "shirt", sort_order: 4 },
+    { id: 7, slug: "other-ads", name: "Другое", type: "ad", icon: "package", sort_order: 7 },
+  ],
+  service: [
+    { id: 8, slug: "repair", name: "Ремонт", type: "service", icon: "wrench", sort_order: 1 },
+    { id: 9, slug: "it-design", name: "IT и дизайн", type: "service", icon: "laptop", sort_order: 2 },
+    { id: 10, slug: "beauty", name: "Красота", type: "service", icon: "sparkles", sort_order: 3 },
+    { id: 11, slug: "education", name: "Репетиторы", type: "service", icon: "graduation-cap", sort_order: 4 },
+    { id: 14, slug: "other-services", name: "Другое", type: "service", icon: "briefcase", sort_order: 7 },
+  ],
+};
+
+export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalProps) {
+  const [type, setType] = useState<ListingType>("ad");
+  const [categories, setCategories] = useState<Category[]>(FALLBACK_CATEGORIES.ad);
+  const [categoryId, setCategoryId] = useState<number>(FALLBACK_CATEGORIES.ad[0].id);
+  const [title, setTitle] = useState("");
+  const [price, setPrice] = useState("");
+  const [location, setLocation] = useState("");
+  const [description, setDescription] = useState("");
+  const [images, setImages] = useState<string[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadCats() {
+      try {
+        const res = await fetch(`/api/categories?type=${type}`);
+        if (res.ok) {
+          const json = await res.json();
+          if (!cancelled && Array.isArray(json.categories) && json.categories.length > 0) {
+            setCategories(json.categories);
+            setCategoryId(json.categories[0].id);
+            return;
+          }
+        }
+      } catch {
+        // Fallback
+      }
+      if (!cancelled) {
+        setCategories(FALLBACK_CATEGORIES[type]);
+        setCategoryId(FALLBACK_CATEGORIES[type][0].id);
+      }
+    }
+    loadCats();
+    return () => {
+      cancelled = true;
+    };
+  }, [type]);
+
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files ?? []);
+    if (files.length === 0) return;
+
+    setIsUploading(true);
+    setError(null);
+
+    try {
+      const formData = new FormData();
+      files.slice(0, 8 - images.length).forEach((f) => formData.append("files", f));
+
+      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      if (res.ok) {
+        const json = await res.json();
+        setImages((prev) => [...prev, ...(json.urls ?? [])].slice(0, 8));
+      } else {
+        // Local preview fallback when not signed in
+        const previews = files.map((f) => URL.createObjectURL(f));
+        setImages((prev) => [...prev, ...previews].slice(0, 8));
+      }
+    } catch {
+      const previews = files.map((f) => URL.createObjectURL(f));
+      setImages((prev) => [...prev, ...previews].slice(0, 8));
+    } finally {
+      setIsUploading(false);
+    }
+  }
+
+  async function handleSubmit(status: ListingStatus) {
+    setError(null);
+    if (title.trim().length < 3) {
+      setError("Заголовок должен быть не менее 3 символов");
+      return;
+    }
+    if (description.trim().length < 10) {
+      setError("Описание должно быть не менее 10 символов");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const payload = {
+        type,
+        category_id: categoryId,
+        title: title.trim(),
+        description: description.trim(),
+        price: price ? Number(price) : null,
+        currency: "KZT",
+        location: location.trim() || null,
+        images: images.filter((u) => u.startsWith("http")),
+        status,
+      };
+
+      const res = await fetch("/api/listings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) {
+        const json = await res.json();
+        onCreated(json.listing);
+        resetAndClose();
+      } else {
+        const json = await res.json().catch(() => ({}));
+        setError(json.error || "Войдите через Gmail в разделе Профиль, чтобы публиковать");
+      }
+    } catch {
+      setError("Ошибка сети. Попробуйте позже.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  function resetAndClose() {
+    setTitle("");
+    setPrice("");
+    setLocation("");
+    setDescription("");
+    setImages([]);
+    setError(null);
+    onClose();
+  }
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={resetAndClose}
+            className="fixed inset-0 bg-black/30 backdrop-blur-[3px] z-50"
+          />
+          <motion.div
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{ type: "spring", stiffness: 360, damping: 32 }}
+            className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] max-h-[92dvh] bg-white rounded-t-[32px] z-50 flex flex-col overflow-hidden shadow-2xl"
+          >
+            <div className="pt-[10px] pb-[6px] flex justify-center shrink-0">
+              <div className="w-[36px] h-[4px] bg-[#e2e8f0] rounded-full" />
+            </div>
+
+            <div className="px-[20px] pb-[12px] flex items-center justify-between shrink-0">
+              <h2 className="text-[19px] font-semibold text-[#323232]">
+                Новое {type === "ad" ? "объявление" : "услуга"}
+              </h2>
+              <button
+                type="button"
+                onClick={resetAndClose}
+                className="size-[34px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232]"
+              >
+                <X className="size-[17px]" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto no-scrollbar px-[20px] pb-[28px] space-y-[14px]">
+              {/* Type Switcher */}
+              <div className="h-[42px] bg-[#f0f4fa] rounded-full p-[4px] flex items-center">
+                {(["ad", "service"] as const).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setType(t)}
+                    className={`flex-1 h-full rounded-full text-[13px] font-medium transition-colors ${
+                      type === t
+                        ? "bg-white text-[#007de4] shadow-sm"
+                        : "text-[#323232]"
+                    }`}
+                  >
+                    {t === "ad" ? "Объявление" : "Услуга"}
+                  </button>
+                ))}
+              </div>
+
+              {/* Photo Upload */}
+              <div>
+                <p className="text-[12px] font-medium text-[#8a94a6] mb-[8px]">
+                  Фотографии ({images.length}/8)
+                </p>
+                <div className="flex gap-[8px] overflow-x-auto no-scrollbar pb-[4px]">
+                  {images.length < 8 && (
+                    <label className="size-[76px] shrink-0 rounded-[18px] bg-[#f0f4fa] border border-dashed border-[#007de4]/40 flex flex-col items-center justify-center text-[#007de4] cursor-pointer">
+                      {isUploading ? (
+                        <Loader2 className="size-[20px] animate-spin" />
+                      ) : (
+                        <>
+                          <ImagePlus className="size-[20px]" />
+                          <span className="text-[10px] mt-[3px]">Добавить</span>
+                        </>
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={handleFileChange}
+                        className="hidden"
+                      />
+                    </label>
+                  )}
+
+                  {images.map((src, idx) => (
+                    <div
+                      key={idx}
+                      className="relative size-[76px] shrink-0 rounded-[18px] overflow-hidden bg-[#f0f4fa]"
+                    >
+                      <img src={src} alt="" className="size-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setImages((prev) => prev.filter((_, i) => i !== idx))
+                        }
+                        className="absolute top-[4px] right-[4px] size-[22px] rounded-full bg-black/55 text-white flex items-center justify-center"
+                      >
+                        <Trash2 className="size-[12px]" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Categories */}
+              <div>
+                <p className="text-[12px] font-medium text-[#8a94a6] mb-[8px]">
+                  Категория
+                </p>
+                <div className="flex flex-wrap gap-[6px]">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setCategoryId(cat.id)}
+                      className={`px-[12px] py-[6px] rounded-full text-[12px] font-medium transition-colors ${
+                        categoryId === cat.id
+                          ? "bg-[#007de4] text-white"
+                          : "bg-[#f0f4fa] text-[#323232]"
+                      }`}
+                    >
+                      {cat.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Title */}
+              <div>
+                <input
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder={
+                    type === "ad" ? "Название товара" : "Название услуги (напр. Педиатр)"
+                  }
+                  className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+                />
+              </div>
+
+              {/* Price & Location */}
+              <div className="grid grid-cols-2 gap-[8px]">
+                <input
+                  type="number"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  placeholder="Цена (₸)"
+                  className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+                />
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="Город / район"
+                  className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+                />
+              </div>
+
+              {/* Description */}
+              <div>
+                <textarea
+                  rows={3}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Подробное описание..."
+                  className="w-full p-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30 resize-none"
+                />
+              </div>
+
+              {error && (
+                <p className="text-[12px] text-red-500 px-[4px]">{error}</p>
+              )}
+
+              {/* Actions */}
+              <div className="flex gap-[8px] pt-[4px]">
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => handleSubmit("draft")}
+                  className="flex-1 h-[48px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-medium disabled:opacity-50"
+                >
+                  В черновики
+                </button>
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => handleSubmit("active")}
+                  className="flex-[1.5] h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium disabled:opacity-50 flex items-center justify-center gap-[6px]"
+                >
+                  {isSubmitting && <Loader2 className="size-[16px] animate-spin" />}
+                  Опубликовать
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}

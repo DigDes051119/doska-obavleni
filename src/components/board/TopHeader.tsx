@@ -1,0 +1,127 @@
+"use client";
+
+import { motion, AnimatePresence } from "framer-motion";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import type { ListingType } from "@/types/database";
+
+interface TopHeaderProps {
+  activeType: ListingType;
+  onTypeChange: (type: ListingType) => void;
+  searchQuery: string;
+  onSearchChange: (q: string) => void;
+  isSearchOpen: boolean;
+  onToggleSearch: () => void;
+  onOpenFilter: () => void;
+  hasActiveFilters?: boolean;
+}
+
+export function TopHeader({
+  activeType,
+  onTypeChange,
+  searchQuery,
+  onSearchChange,
+  isSearchOpen,
+  onToggleSearch,
+  onOpenFilter,
+  hasActiveFilters = false,
+}: TopHeaderProps) {
+  return (
+    <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <div className="flex items-center justify-between gap-[8px]">
+        {/* Search Button */}
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.92 }}
+          onClick={onToggleSearch}
+          aria-label="Поиск"
+          className="size-[45px] shrink-0 rounded-[32px] bg-white flex items-center justify-center p-[8px]"
+        >
+          {isSearchOpen ? (
+            <X className="size-[20px] text-[#323232]" strokeWidth={1.75} />
+          ) : (
+            <img src="/figma/dd6a4.svg" alt="Поиск" className="size-[24px]" />
+          )}
+        </motion.button>
+
+        {/* Segmented Control: Объявления / Услуги */}
+        <div className="flex-1 h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+          {(["ad", "service"] as const).map((tab) => {
+            const isActive = activeType === tab;
+            const label = tab === "ad" ? "Объявления" : "Услуги";
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => onTypeChange(tab)}
+                className={`relative flex-1 h-full rounded-full text-[13px] font-medium transition-colors z-10 ${
+                  isActive ? "text-[#007de4]" : "text-[#323232]"
+                }`}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="board-type-pill"
+                    transition={{ type: "spring", stiffness: 450, damping: 34 }}
+                    className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
+                  />
+                )}
+                {label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Filter Button */}
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.92 }}
+          onClick={onOpenFilter}
+          aria-label="Фильтр"
+          className="relative size-[45px] shrink-0 rounded-[32px] bg-white flex items-center justify-center p-[8px]"
+        >
+          <img src="/figma/7b371.svg" alt="Фильтр" className="size-[24px]" />
+          {hasActiveFilters && (
+            <span className="absolute top-[10px] right-[10px] size-[7px] rounded-full bg-[#007de4]" />
+          )}
+        </motion.button>
+      </div>
+
+      {/* Expandable Search Input */}
+      <AnimatePresence>
+        {isSearchOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0, marginTop: 0 }}
+            animate={{ opacity: 1, height: 42, marginTop: 10 }}
+            exit={{ opacity: 0, height: 0, marginTop: 0 }}
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            className="overflow-hidden"
+          >
+            <div className="h-[42px] bg-white rounded-full px-[14px] flex items-center gap-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+              <Search className="size-[16px] text-[#8a94a6] shrink-0" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder={
+                  activeType === "ad"
+                    ? "Поиск объявлений..."
+                    : "Поиск услуг..."
+                }
+                autoFocus
+                className="w-full bg-transparent text-[13px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange("")}
+                  className="text-[#8a94a6] hover:text-[#323232]"
+                >
+                  <X className="size-[15px]" />
+                </button>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

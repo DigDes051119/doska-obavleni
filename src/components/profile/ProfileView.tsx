@@ -1,0 +1,239 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { LogOut, Mail, Phone, MapPin, User as UserIcon, Check, Loader2 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import type { Profile } from "@/types/database";
+
+export function ProfileView() {
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadProfile() {
+      try {
+        const res = await fetch("/api/profile");
+        if (res.ok) {
+          const json = await res.json();
+          if (!cancelled && json.profile) {
+            setProfile(json.profile);
+            setFullName(json.profile.full_name ?? "");
+            setPhone(json.profile.phone ?? "");
+            setCity(json.profile.city ?? "");
+          }
+        }
+      } catch {
+        // Not signed in or env not configured
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    }
+    loadProfile();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function handleGoogleLogin() {
+    try {
+      const supabase = createClient();
+      await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/api/auth/callback`,
+        },
+      });
+    } catch {
+      alert("Добавьте NEXT_PUBLIC_SUPABASE_URL и NEXT_PUBLIC_SUPABASE_ANON_KEY в .env.local");
+    }
+  }
+
+  async function handleLogout() {
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      setProfile(null);
+    } catch {
+      // Ignore
+    }
+  }
+
+  async function handleSave() {
+    setIsSaving(true);
+    setSaved(false);
+    try {
+      const res = await fetch("/api/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: fullName.trim() || undefined,
+          phone: phone.trim() || null,
+          city: city.trim() || null,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        setProfile(json.profile);
+        setSaved(true);
+        setTimeout(() => setSaved(false), 2000);
+      }
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  return (
+    <div className="min-h-dvh pb-[104px] px-[19px] pt-[19px]">
+      <h1 className="text-[22px] font-semibold text-[#323232] mb-[16px]">
+        Профиль
+      </h1>
+
+      {isLoading ? (
+        <div className="bg-white rounded-[28px] p-[28px] flex justify-center">
+          <Loader2 className="size-[24px] animate-spin text-[#007de4]" />
+        </div>
+      ) : !profile ? (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+        >
+          <div className="size-[68px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
+            <UserIcon className="size-[30px]" strokeWidth={1.75} />
+          </div>
+
+          <div className="space-y-[6px]">
+            <h2 className="text-[18px] font-semibold text-[#323232]">
+              Вход через Gmail
+            </h2>
+            <p className="text-[13px] text-[#8a94a6] leading-[1.4]">
+              Авторизуйтесь, чтобы публиковать объявления и услуги, загружать фото и управлять своими карточками
+            </p>
+          </div>
+
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.96 }}
+            onClick={handleGoogleLogin}
+            className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+          >
+            <Mail className="size-[18px]" />
+            Войти через Google
+          </motion.button>
+        </motion.div>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="space-y-[12px]"
+        >
+          {/* User Card */}
+          <div className="bg-white rounded-[28px] p-[18px] flex items-center gap-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+            <div className="size-[58px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center overflow-hidden shrink-0">
+              {profile.avatar_url ? (
+                <img
+                  src={profile.avatar_url}
+                  alt={profile.full_name ?? "Avatar"}
+                  className="size-full object-cover"
+                />
+              ) : (
+                <UserIcon className="size-[26px]" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <p className="text-[16px] font-semibold text-[#323232] truncate">
+                {profile.full_name || "Пользователь"}
+              </p>
+              <p className="text-[12px] text-[#8a94a6] truncate">
+                {profile.email}
+              </p>
+            </div>
+          </div>
+
+          {/* Edit Form */}
+          <div className="bg-white rounded-[28px] p-[18px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+            <div>
+              <label className="text-[11px] font-medium text-[#8a94a6] ml-[4px]">
+                Имя
+              </label>
+              <input
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Ваше имя"
+                className="mt-[4px] w-full h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc] text-[14px] text-[#323232] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="text-[11px] font-medium text-[#8a94a6] ml-[4px]">
+                Телефон
+              </label>
+              <div className="mt-[4px] flex items-center gap-[8px] h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc]">
+                <Phone className="size-[15px] text-[#8a94a6]" />
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+7 (700) 000-00-00"
+                  className="w-full bg-transparent text-[14px] text-[#323232] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[11px] font-medium text-[#8a94a6] ml-[4px]">
+                Город
+              </label>
+              <div className="mt-[4px] flex items-center gap-[8px] h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc]">
+                <MapPin className="size-[15px] text-[#8a94a6]" />
+                <input
+                  type="text"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  placeholder="Алматы"
+                  className="w-full bg-transparent text-[14px] text-[#323232] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              disabled={isSaving}
+              onClick={handleSave}
+              className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[6px] mt-[4px]"
+            >
+              {isSaving ? (
+                <Loader2 className="size-[16px] animate-spin" />
+              ) : saved ? (
+                <>
+                  <Check className="size-[16px]" />
+                  Сохранено
+                </>
+              ) : (
+                "Сохранить изменения"
+              )}
+            </motion.button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="w-full h-[46px] rounded-full bg-white text-red-500 text-[13px] font-medium flex items-center justify-center gap-[6px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+          >
+            <LogOut className="size-[16px]" />
+            Выйти из аккаунта
+          </button>
+        </motion.div>
+      )}
+    </div>
+  );
+}

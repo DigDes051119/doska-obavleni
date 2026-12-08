@@ -1,0 +1,148 @@
+"use client";
+
+import { useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import type { ListingWithDetails } from "@/types/database";
+
+interface ListingCardProps {
+  listing: ListingWithDetails;
+  index: number;
+  onSelect?: (listing: ListingWithDetails) => void;
+}
+
+function formatPrice(price: number | null) {
+  if (price === null || price === undefined) return "Договорная";
+  return new Intl.NumberFormat("ru-RU").format(price);
+}
+
+export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
+  const [activeImage, setActiveImage] = useState(0);
+  const pointerStartX = useRef<number | null>(null);
+  const didSwipe = useRef(false);
+
+  const images =
+    listing.images && listing.images.length > 0
+      ? listing.images
+      : ["/figma/2a172.png"];
+
+  const indicatorCount = images.length;
+
+  function handlePointerDown(e: React.PointerEvent) {
+    pointerStartX.current = e.clientX;
+    didSwipe.current = false;
+  }
+
+  function handlePointerUp(e: React.PointerEvent) {
+    if (pointerStartX.current === null) return;
+    const diff = e.clientX - pointerStartX.current;
+    if (Math.abs(diff) > 28 && images.length > 1) {
+      didSwipe.current = true;
+      if (diff < 0) {
+        setActiveImage((prev) => (prev + 1) % images.length);
+      } else {
+        setActiveImage((prev) => (prev - 1 + images.length) % images.length);
+      }
+    }
+    pointerStartX.current = null;
+  }
+
+  function handleCardClick() {
+    if (didSwipe.current) {
+      didSwipe.current = false;
+      return;
+    }
+    onSelect?.(listing);
+  }
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 12, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{
+        type: "spring",
+        stiffness: 360,
+        damping: 28,
+        delay: Math.min(index * 0.03, 0.2),
+      }}
+      whileTap={{ scale: 0.97 }}
+      onClick={handleCardClick}
+      className="bg-white rounded-[28px] w-full h-[275px] p-[4px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] select-none"
+    >
+      {/* Image Container with Swipe */}
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        className="relative w-full h-[196px] rounded-[24px] overflow-hidden bg-[#f0f4fa] shrink-0 touch-pan-y"
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.img
+            key={activeImage}
+            src={images[activeImage] ?? images[0]}
+            alt={listing.title}
+            initial={{ opacity: 0.4, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0.4 }}
+            transition={{ duration: 0.18 }}
+            className="w-full h-full object-cover pointer-events-none"
+            loading="lazy"
+          />
+        </AnimatePresence>
+
+        {/* Top-right Arrow Button */}
+        <div className="absolute top-[4px] right-[4px] size-[45px] rounded-[32px] bg-[#deeaff] flex items-center justify-center p-[8px]">
+          <img
+            src="/figma/d5e0a.svg"
+            alt=""
+            className="size-[24px] rotate-180"
+          />
+        </div>
+
+        {/* Bottom Carousel Indicator Bars */}
+        {indicatorCount > 1 && (
+          <div className="absolute bottom-[8px] left-1/2 -translate-x-1/2 w-[100px] h-[6px] flex items-center gap-[2px]">
+            {Array.from({ length: indicatorCount }).map((_, idx) => (
+              <span
+                key={idx}
+                className={`h-[6px] rounded-[32px] bg-white transition-all duration-200 ${
+                  idx === activeImage ? "flex-1" : "w-[19px] opacity-70"
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Card Content */}
+      <div className="px-[8px] pt-[8px] pb-[8px] flex flex-col gap-[6px] flex-1 justify-between">
+        {listing.type === "ad" ? (
+          <div className="flex items-center justify-between gap-[4px]">
+            <div className="flex items-baseline gap-[3px] min-w-0">
+              <span className="text-[18px] font-medium leading-none text-[#323232] tracking-[-0.02em] truncate">
+                {formatPrice(listing.price)}
+              </span>
+              {listing.price !== null && (
+                <img src="/figma/90fcb.svg" alt="₸" className="size-[14px] shrink-0" />
+              )}
+            </div>
+
+            {listing.category && (
+              <span className="border border-[#007de4] rounded-[24px] px-[5px] py-[2px] text-[10px] leading-[1.1] text-[#007de4] whitespace-nowrap shrink-0">
+                {listing.category.name}
+              </span>
+            )}
+          </div>
+        ) : (
+          <div className="flex items-center justify-between gap-[4px]">
+            <h3 className="text-[15px] font-medium leading-[1.15] text-[#323232] truncate">
+              {listing.title}
+            </h3>
+          </div>
+        )}
+
+        <p className="text-[10px] leading-[1.25] text-[#323232] line-clamp-2 overflow-hidden">
+          {listing.description}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
