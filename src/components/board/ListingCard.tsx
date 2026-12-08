@@ -121,7 +121,11 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
                 {formatPrice(listing.price)}
               </span>
               {listing.price !== null && (
-                <img src="/figma/90fcb.svg" alt="₸" className="size-[14px] shrink-0" />
+                <img
+                  src="/figma/90fcb.svg"
+                  alt="сом"
+                  className="h-[13px] w-[9px] object-contain shrink-0"
+                />
               )}
             </div>
 
