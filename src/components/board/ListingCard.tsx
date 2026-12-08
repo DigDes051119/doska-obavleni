@@ -66,7 +66,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
       }}
       whileTap={{ scale: 0.97 }}
       onClick={handleCardClick}
-      className="bg-white rounded-[28px] w-full h-[275px] p-[4px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] select-none"
+      className="bg-white rounded-[28px] w-full min-h-[275px] p-[4px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] select-none"
     >
       {/* Image Container with Swipe */}
       <div
