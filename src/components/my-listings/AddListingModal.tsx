@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import type { Category, ListingStatus, ListingType, ListingWithDetails } from "@/types/database";
@@ -157,7 +158,9 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
     onClose();
   }
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <>
@@ -166,7 +169,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={resetAndClose}
-            className="fixed inset-0 bg-black/30 backdrop-blur-[3px] z-50"
+            className="fixed inset-0 bg-black/30 backdrop-blur-[3px] z-[100]"
           />
           <motion.div
             initial={{ y: "100%" }}
@@ -181,7 +184,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                 resetAndClose();
               }
             }}
-            className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] max-h-[92dvh] bg-white rounded-t-[32px] z-50 flex flex-col overflow-hidden shadow-2xl"
+            className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] max-h-[92dvh] bg-white rounded-t-[32px] z-[100] flex flex-col overflow-hidden shadow-2xl"
           >
             <div className="pt-[10px] pb-[6px] flex justify-center shrink-0">
               <div className="w-[36px] h-[4px] bg-[#e2e8f0] rounded-full" />
@@ -358,6 +361,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
           </motion.div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

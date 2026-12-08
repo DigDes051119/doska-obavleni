@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { TopHeader } from "./TopHeader";
@@ -130,32 +131,34 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
         )}
       </main>
 
-      {/* Filter Bottom Sheet (Apple-style spring) */}
-      <AnimatePresence>
-        {isFilterOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsFilterOpen(false)}
-              className="fixed inset-0 bg-black/25 backdrop-blur-[2px] z-50"
-            />
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", stiffness: 360, damping: 32 }}
-              drag="y"
-              dragConstraints={{ top: 0, bottom: 0 }}
-              dragElastic={{ top: 0, bottom: 0.45 }}
-              onDragEnd={(_, info) => {
-                if (info.offset.y > 100 || info.velocity.y > 400) {
-                  setIsFilterOpen(false);
-                }
-              }}
-              className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-white rounded-t-[28px] p-[20px] z-50 shadow-2xl touch-none"
-            >
+      {/* Filter Bottom Sheet (Portal to body so it's always above BottomNav) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {isFilterOpen && (
+              <>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setIsFilterOpen(false)}
+                  className="fixed inset-0 bg-black/25 backdrop-blur-[2px] z-[100]"
+                />
+                <motion.div
+                  initial={{ y: "100%" }}
+                  animate={{ y: 0 }}
+                  exit={{ y: "100%" }}
+                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                  drag="y"
+                  dragConstraints={{ top: 0, bottom: 0 }}
+                  dragElastic={{ top: 0, bottom: 0.45 }}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.y > 100 || info.velocity.y > 400) {
+                      setIsFilterOpen(false);
+                    }
+                  }}
+                  className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-white rounded-t-[28px] p-[20px] z-[100] shadow-2xl touch-none"
+                >
               <div className="w-[36px] h-[4px] bg-[#e2e8f0] rounded-full mx-auto mb-[16px]" />
               <div className="flex items-center justify-between mb-[16px]">
                 <h2 className="text-[18px] font-semibold text-[#323232]">Фильтры</h2>
@@ -239,9 +242,11 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
                 </button>
               </div>
             </motion.div>
-          </>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
 
       {!hideBottomNav && <BottomNav activeTab="board" />}
     </div>
