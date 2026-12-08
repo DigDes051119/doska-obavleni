@@ -164,9 +164,11 @@ export function ProfileView() {
           transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
         >
-          <div className="size-[68px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
-            <UiconUser className="size-[28px]" />
-          </div>
+          <img
+            src="/illustrations/empty-profile.jpg"
+            alt="Вход через Gmail"
+            className="size-[136px] mx-auto object-contain rounded-[20px]"
+          />
 
           <div className="space-y-[6px]">
             <h2 className="text-[18px] font-semibold text-[#323232]">

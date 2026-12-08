@@ -135,9 +135,11 @@ export function MyListingsView() {
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
           >
-            <div className="size-[60px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
-              <Lock className="size-[26px]" strokeWidth={1.75} />
-            </div>
+            <img
+              src="/illustrations/empty-profile.jpg"
+              alt="Войдите в аккаунт"
+              className="size-[128px] mx-auto object-contain rounded-[20px]"
+            />
             <div className="space-y-[6px]">
               <p className="text-[17px] font-semibold text-[#323232]">
                 Войдите в аккаунт
@@ -159,13 +161,20 @@ export function MyListingsView() {
         )}
 
         {!isLoading && isAuthenticated && visible.length === 0 && (
-          <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-            <p className="text-[15px] font-medium text-[#323232]">
-              Пока нет объявлений
-            </p>
-            <p className="text-[12px] text-[#8a94a6]">
-              Нажмите «Добавить», чтобы разместить товар или услугу
-            </p>
+          <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+            <img
+              src="/illustrations/empty-my-listings.jpg"
+              alt="Пока нет объявлений"
+              className="size-[136px] mx-auto object-contain rounded-[20px]"
+            />
+            <div className="space-y-[4px]">
+              <p className="text-[16px] font-semibold text-[#323232]">
+                Пока нет объявлений
+              </p>
+              <p className="text-[12px] text-[#8a94a6]">
+                Нажмите «Добавить», чтобы разместить товар или услугу
+              </p>
+            </div>
           </div>
         )}
 

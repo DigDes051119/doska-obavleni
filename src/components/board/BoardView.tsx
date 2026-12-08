@@ -123,8 +123,22 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
             </div>
 
             {visibleListings.length === 0 && (
-              <div className="py-16 text-center text-[13px] text-[#8a94a6]">
-                Ничего не найдено
+              <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+                <img
+                  src="/illustrations/empty-board.jpg"
+                  alt="Пока пусто"
+                  className="size-[136px] mx-auto object-contain rounded-[20px]"
+                />
+                <div className="space-y-[4px]">
+                  <p className="text-[16px] font-semibold text-[#323232]">
+                    Пока ничего нет
+                  </p>
+                  <p className="text-[12px] text-[#8a94a6]">
+                    {activeType === "ad"
+                      ? "Здесь появятся объявления от родителей"
+                      : "Здесь появятся проверенные услуги"}
+                  </p>
+                </div>
               </div>
             )}
           </>
