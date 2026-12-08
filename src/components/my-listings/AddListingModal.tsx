@@ -173,6 +173,14 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 360, damping: 32 }}
+            drag="y"
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 0.45 }}
+            onDragEnd={(_, info) => {
+              if (info.offset.y > 100 || info.velocity.y > 400) {
+                resetAndClose();
+              }
+            }}
             className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] max-h-[92dvh] bg-white rounded-t-[32px] z-50 flex flex-col overflow-hidden shadow-2xl"
           >
             <div className="pt-[10px] pb-[6px] flex justify-center shrink-0">
