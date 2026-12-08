@@ -45,13 +45,13 @@ export async function POST(request: NextRequest) {
       return badRequest(`Файл ${file.name} превышает 5 МБ`);
     }
 
-    const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const path = `${user.id}/${crypto.randomUUID()}.${ext}`;
+    const path = `${user.id}/${crypto.randomUUID()}.webp`;
 
     const { error: uploadError } = await supabase.storage
       .from("listing-images")
       .upload(path, file, {
-        contentType: file.type,
+        contentType: "image/webp",
+        cacheControl: "31536000",
         upsert: false,
       });
 

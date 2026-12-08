@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ImagePlus, Trash2, Loader2 } from "lucide-react";
+import { convertToWebp } from "@/lib/image/toWebp";
 import type { Category, ListingStatus, ListingType, ListingWithDetails } from "@/types/database";
 
 interface AddListingModalProps {
@@ -83,16 +84,20 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
     setError(null);
 
     try {
+      const toProcess = files.slice(0, 8 - images.length);
+      const webpFiles = await Promise.all(
+        toProcess.map((f) => convertToWebp(f, 1280, 0.8))
+      );
+
       const formData = new FormData();
-      files.slice(0, 8 - images.length).forEach((f) => formData.append("files", f));
+      webpFiles.forEach((f) => formData.append("files", f));
 
       const res = await fetch("/api/upload", { method: "POST", body: formData });
       if (res.ok) {
         const json = await res.json();
         setImages((prev) => [...prev, ...(json.urls ?? [])].slice(0, 8));
       } else {
-        // Local preview fallback when not signed in
-        const previews = files.map((f) => URL.createObjectURL(f));
+        const previews = webpFiles.map((f) => URL.createObjectURL(f));
         setImages((prev) => [...prev, ...previews].slice(0, 8));
       }
     } catch {
