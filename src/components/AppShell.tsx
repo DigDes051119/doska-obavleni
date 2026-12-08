@@ -10,6 +10,7 @@ import { MyListingsView } from "@/components/my-listings/MyListingsView";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
 import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
+import { SectionOnboarding } from "@/components/onboarding/SectionOnboarding";
 
 export function AppShell() {
   const [activeTab, setActiveTab] = useState<NavTab>("board");
@@ -80,6 +81,11 @@ export function AppShell() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <SectionOnboarding
+        section={activeTab}
+        isAuthenticated={isAuthenticated}
+      />
 
       <AuthPromptModal
         isOpen={isAuthModalOpen}
