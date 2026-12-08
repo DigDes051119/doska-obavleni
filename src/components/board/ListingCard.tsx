@@ -113,7 +113,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
       </div>
 
       {/* Card Content */}
-      <div className="px-[8px] pt-[8px] pb-[8px] flex flex-col gap-[6px] flex-1 justify-between">
+      <div className="px-[8px] pt-[10px] pb-[10px] flex flex-col gap-[10px] flex-1">
         {listing.type === "ad" ? (
           <div className="flex items-center justify-between gap-[4px]">
             <div className="flex items-baseline gap-[3px] min-w-0">
