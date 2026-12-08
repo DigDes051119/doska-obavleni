@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Plus, Archive, Trash2, CheckCircle2 } from "lucide-react";
+import { Plus, Archive, Trash2, CheckCircle2, Mail, Lock } from "lucide-react";
 import { AddListingModal } from "./AddListingModal";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
+import { createClient } from "@/lib/supabase/client";
 import type { ListingStatus, ListingWithDetails } from "@/types/database";
 
 type StatusFilter = "all" | ListingStatus;
@@ -21,6 +22,7 @@ export function MyListingsView() {
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -30,12 +32,20 @@ export function MyListingsView() {
         const params = new URLSearchParams();
         if (statusFilter !== "all") params.set("status", statusFilter);
         const res = await fetch(`/api/my-listings?${params.toString()}`);
-        if (res.ok) {
+        if (res.status === 401) {
+          if (!cancelled) {
+            setIsAuthenticated(false);
+            setListings([]);
+          }
+        } else if (res.ok) {
           const json = await res.json();
-          if (!cancelled) setListings(json.listings ?? []);
+          if (!cancelled) {
+            setIsAuthenticated(true);
+            setListings(json.listings ?? []);
+          }
         }
       } catch {
-        // Ignore when unauthenticated
+        // Ignore network errors
       } finally {
         if (!cancelled) setIsLoading(false);
       }
@@ -45,6 +55,16 @@ export function MyListingsView() {
       cancelled = true;
     };
   }, [statusFilter]);
+
+  async function handleGoogleLogin() {
+    const supabase = createClient();
+    await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/api/auth/callback`,
+      },
+    });
+  }
 
   async function updateStatus(id: string, status: ListingStatus) {
     const res = await fetch(`/api/listings/${id}`, {
@@ -107,7 +127,37 @@ export function MyListingsView() {
       <main className="px-[19px] pt-[4px] space-y-[10px]">
         {isLoading && <MyListingsSkeleton />}
 
-        {!isLoading && visible.length === 0 && (
+        {!isLoading && !isAuthenticated && (
+          <motion.div
+            initial={{ opacity: 0, filter: "blur(6px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+          >
+            <div className="size-[60px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
+              <Lock className="size-[26px]" strokeWidth={1.75} />
+            </div>
+            <div className="space-y-[6px]">
+              <p className="text-[17px] font-semibold text-[#323232]">
+                Войдите в аккаунт
+              </p>
+              <p className="text-[13px] text-[#8a94a6] leading-[1.4]">
+                Авторизуйтесь через Gmail, чтобы просматривать и размещать свои объявления и услуги
+              </p>
+            </div>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.96 }}
+              onClick={handleGoogleLogin}
+              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+            >
+              <Mail className="size-[18px]" />
+              Войти через Google
+            </motion.button>
+          </motion.div>
+        )}
+
+        {!isLoading && isAuthenticated && visible.length === 0 && (
           <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
             <p className="text-[15px] font-medium text-[#323232]">
               Пока нет объявлений
@@ -194,15 +244,17 @@ export function MyListingsView() {
       </main>
 
       {/* Floating Add Button above BottomNav */}
-      <motion.button
-        type="button"
-        whileTap={{ scale: 0.94 }}
-        onClick={() => setIsAddOpen(true)}
-        className="fixed bottom-[92px] left-1/2 -translate-x-1/2 z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)]"
-      >
-        <Plus className="size-[18px]" strokeWidth={2.2} />
-        Добавить
-      </motion.button>
+      {isAuthenticated && (
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.94 }}
+          onClick={() => setIsAddOpen(true)}
+          className="fixed bottom-[92px] left-1/2 -translate-x-1/2 z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)]"
+        >
+          <Plus className="size-[18px]" strokeWidth={2.2} />
+          Добавить
+        </motion.button>
+      )}
 
       <AddListingModal
         isOpen={isAddOpen}
