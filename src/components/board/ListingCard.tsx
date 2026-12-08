@@ -120,13 +120,18 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
               <span className="text-[18px] font-medium leading-none text-[#323232] tracking-[-0.02em] truncate">
                 {formatPrice(listing.price)}
               </span>
-              {listing.price !== null && (
-                <img
-                  src="/figma/90fcb.svg"
-                  alt="сом"
-                  className="h-[13px] w-[9px] object-contain shrink-0"
-                />
-              )}
+              {listing.price !== null &&
+                (listing.currency === "USD" ? (
+                  <span className="text-[16px] font-medium text-[#323232] leading-none">
+                    $
+                  </span>
+                ) : (
+                  <img
+                    src="/figma/90fcb.svg"
+                    alt="сом"
+                    className="h-[13px] w-[9px] object-contain shrink-0"
+                  />
+                ))}
             </div>
 
             {listing.category && (

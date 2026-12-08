@@ -70,7 +70,7 @@ export default function ListingDetailPage({
 
   const formattedPrice =
     listing.price !== null && listing.price !== undefined
-      ? `${new Intl.NumberFormat("ru-RU").format(listing.price)} ₸`
+      ? new Intl.NumberFormat("ru-RU").format(listing.price)
       : "Договорная";
 
   return (

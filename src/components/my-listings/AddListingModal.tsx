@@ -40,6 +40,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
   const [categoryId, setCategoryId] = useState<number>(FALLBACK_CATEGORIES.ad[0].id);
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
+  const [currency, setCurrency] = useState<"KGS" | "USD">("KGS");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
   const [images, setImages] = useState<string[]>([]);
@@ -121,7 +122,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
         title: title.trim(),
         description: description.trim(),
         price: price ? Number(price) : null,
-        currency: "KZT",
+        currency,
         location: location.trim() || null,
         images: images.filter((u) => u.startsWith("http")),
         status,
@@ -304,15 +305,47 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                 />
               </div>
 
-              {/* Price & Location */}
+              {/* Price + Currency & Location */}
               <div className="grid grid-cols-2 gap-[8px]">
-                <input
-                  type="number"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  placeholder="Цена (₸)"
-                  className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
-                />
+                <div className="h-[46px] pl-[14px] pr-[6px] rounded-[16px] bg-[#f4f7fc] flex items-center gap-[6px] focus-within:ring-2 focus-within:ring-[#007de4]/30">
+                  <input
+                    type="number"
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    placeholder="Цена"
+                    className="w-full min-w-0 bg-transparent text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+                  />
+                  <div className="flex items-center bg-white rounded-[11px] p-[2px] shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setCurrency("KGS")}
+                      aria-label="Сом"
+                      className={`h-[30px] w-[30px] rounded-[9px] flex items-center justify-center transition-colors ${
+                        currency === "KGS"
+                          ? "bg-[#deeaff] text-[#007de4]"
+                          : "text-[#8a94a6]"
+                      }`}
+                    >
+                      <img
+                        src="/figma/90fcb.svg"
+                        alt="сом"
+                        className="h-[13px] w-[9px] object-contain"
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCurrency("USD")}
+                      aria-label="Доллар"
+                      className={`h-[30px] w-[30px] rounded-[9px] text-[14px] font-semibold flex items-center justify-center transition-colors ${
+                        currency === "USD"
+                          ? "bg-[#deeaff] text-[#007de4]"
+                          : "text-[#8a94a6]"
+                      }`}
+                    >
+                      $
+                    </button>
+                  </div>
+                </div>
                 <input
                   type="text"
                   value={location}

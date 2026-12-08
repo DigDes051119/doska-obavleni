@@ -202,10 +202,23 @@ export function MyListingsView() {
                       : "Архив"}
                   </span>
                 </div>
-                <p className="text-[13px] font-semibold text-[#323232] mt-[2px]">
-                  {item.price !== null
-                    ? `${new Intl.NumberFormat("ru-RU").format(item.price)} ₸`
-                    : "Договорная"}
+                <p className="text-[13px] font-semibold text-[#323232] mt-[2px] flex items-center gap-[3px]">
+                  {item.price !== null ? (
+                    <>
+                      <span>{new Intl.NumberFormat("ru-RU").format(item.price)}</span>
+                      {item.currency === "USD" ? (
+                        <span>$</span>
+                      ) : (
+                        <img
+                          src="/figma/90fcb.svg"
+                          alt="сом"
+                          className="h-[11px] w-[8px] object-contain"
+                        />
+                      )}
+                    </>
+                  ) : (
+                    "Договорная"
+                  )}
                 </p>
               </div>
 
