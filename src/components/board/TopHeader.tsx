@@ -53,7 +53,7 @@ export function TopHeader({
                 key={tab}
                 type="button"
                 onClick={() => onTypeChange(tab)}
-                className={`relative flex-1 h-full rounded-full text-[13px] font-medium transition-colors z-10 ${
+                className={`relative flex-1 h-full rounded-full text-[14px] font-medium transition-colors z-10 ${
                   isActive ? "text-[#007de4]" : "text-[#323232]"
                 }`}
               >

@@ -98,7 +98,7 @@ export function MyListingsView() {
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`relative flex-1 h-full rounded-full text-[13px] font-medium whitespace-nowrap transition-colors z-10 ${
+                className={`relative flex-1 h-full rounded-full text-[14px] font-medium whitespace-nowrap transition-colors z-10 ${
                   isActive ? "text-[#007de4]" : "text-[#323232]"
                 }`}
               >
