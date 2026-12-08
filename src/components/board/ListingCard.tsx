@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { APPLE_SPRING, APPLE_SNAPPY } from "@/lib/motion";
 import type { ListingWithDetails } from "@/types/database";
 
 interface ListingCardProps {
@@ -17,6 +18,7 @@ function formatPrice(price: number | null) {
 
 export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
   const [activeImage, setActiveImage] = useState(0);
+  const [swipeDir, setSwipeDir] = useState(1);
   const pointerStartX = useRef<number | null>(null);
   const didSwipe = useRef(false);
 
@@ -38,8 +40,10 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
     if (Math.abs(diff) > 28 && images.length > 1) {
       didSwipe.current = true;
       if (diff < 0) {
+        setSwipeDir(1);
         setActiveImage((prev) => (prev + 1) % images.length);
       } else {
+        setSwipeDir(-1);
         setActiveImage((prev) => (prev - 1 + images.length) % images.length);
       }
     }
@@ -56,33 +60,32 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 12, scale: 0.98 }}
+      initial={{ opacity: 0, y: 16, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{
-        type: "spring",
-        stiffness: 360,
-        damping: 28,
-        delay: Math.min(index * 0.03, 0.2),
+        ...APPLE_SPRING,
+        delay: Math.min(index * 0.035, 0.22),
       }}
-      whileTap={{ scale: 0.97 }}
+      whileTap={{ scale: 0.965, transition: APPLE_SNAPPY }}
       onClick={handleCardClick}
       className="bg-white rounded-[28px] w-full min-h-[275px] p-[4px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] select-none"
     >
-      {/* Image Container with Swipe */}
+      {/* Image Container with Directional Swipe */}
       <div
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         className="relative w-full h-[196px] rounded-[24px] overflow-hidden bg-[#f0f4fa] shrink-0 touch-pan-y"
       >
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="popLayout" initial={false} custom={swipeDir}>
           <motion.img
             key={activeImage}
+            custom={swipeDir}
             src={images[activeImage] ?? images[0]}
             alt={listing.title}
-            initial={{ opacity: 0.4, scale: 1.02 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0.4 }}
-            transition={{ duration: 0.18 }}
+            initial={{ opacity: 0, x: swipeDir * 36, scale: 1.03 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: swipeDir * -36, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="w-full h-full object-cover pointer-events-none"
             loading="lazy"
           />

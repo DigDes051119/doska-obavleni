@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { APPLE_SNAPPY } from "@/lib/motion";
 
 export type NavTab = "board" | "my-listings" | "profile";
 
@@ -39,22 +40,32 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             {isActive && (
               <motion.div
                 layoutId="bottom-nav-pill"
-                transition={{ type: "spring", stiffness: 450, damping: 34 }}
+                transition={APPLE_SNAPPY}
                 className="absolute inset-0 bg-[#007de4] rounded-[52px] -z-10"
               />
             )}
-            <img
+            <motion.img
               src={tab.iconSrc}
               alt={tab.label}
+              animate={isActive ? { scale: [1, 1.14, 1] } : { scale: 1 }}
+              transition={{ duration: 0.25 }}
               className={`size-[20px] shrink-0 ${
                 isActive ? "brightness-0 invert" : "brightness-0 opacity-80"
               }`}
             />
-            {isActive && (
-              <span className="text-[14px] font-normal leading-none whitespace-nowrap">
-                {tab.label}
-              </span>
-            )}
+            <AnimatePresence mode="popLayout">
+              {isActive && (
+                <motion.span
+                  initial={{ opacity: 0, width: 0 }}
+                  animate={{ opacity: 1, width: "auto" }}
+                  exit={{ opacity: 0, width: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="text-[14px] font-normal leading-none whitespace-nowrap overflow-hidden"
+                >
+                  {tab.label}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </motion.button>
         );
       })}

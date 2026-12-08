@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { APPLE_EASE } from "@/lib/motion";
 import { BoardView } from "@/components/board/BoardView";
 import { MyListingsView } from "@/components/my-listings/MyListingsView";
 import { ProfileView } from "@/components/profile/ProfileView";
@@ -18,10 +19,10 @@ export function AppShell() {
         {activeTab === "board" && (
           <motion.div
             key="board"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.985 }}
+            transition={APPLE_EASE}
           >
             <BoardView
               onSelectListing={(listing) => router.push(`/listings/${listing.id}`)}
@@ -33,10 +34,10 @@ export function AppShell() {
         {activeTab === "my-listings" && (
           <motion.div
             key="my-listings"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.985 }}
+            transition={APPLE_EASE}
           >
             <MyListingsView />
           </motion.div>
@@ -45,10 +46,10 @@ export function AppShell() {
         {activeTab === "profile" && (
           <motion.div
             key="profile"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.985 }}
+            transition={APPLE_EASE}
           >
             <ProfileView />
           </motion.div>
