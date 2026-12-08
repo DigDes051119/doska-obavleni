@@ -28,10 +28,35 @@ export function ProfileView() {
             setFullName(json.profile.full_name ?? "");
             setPhone(json.profile.phone ?? "");
             setCity(json.profile.city ?? "");
+            return;
           }
         }
+
+        // Fallback: check client-side Supabase session directly
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!cancelled && user) {
+          const clientProfile: Profile = {
+            id: user.id,
+            email: user.email ?? "",
+            full_name:
+              (user.user_metadata?.full_name as string | undefined) ||
+              (user.user_metadata?.name as string | undefined) ||
+              "",
+            avatar_url:
+              (user.user_metadata?.avatar_url as string | undefined) ||
+              (user.user_metadata?.picture as string | undefined) ||
+              "",
+            phone: null,
+            city: null,
+            created_at: user.created_at,
+            updated_at: user.updated_at ?? user.created_at,
+          };
+          setProfile(clientProfile);
+          setFullName(clientProfile.full_name ?? "");
+        }
       } catch {
-        // Not signed in or env not configured
+        // Not signed in
       } finally {
         if (!cancelled) setIsLoading(false);
       }
