@@ -6,41 +6,6 @@ import { motion } from "framer-motion";
 import { ArrowLeft, MapPin, Phone, User as UserIcon, Loader2 } from "lucide-react";
 import type { ListingWithDetails } from "@/types/database";
 
-function getDemoListing(id: string): ListingWithDetails | null {
-  if (!id.startsWith("demo-")) return null;
-  const isService = id.startsWith("demo-service-");
-  return {
-    id,
-    user_id: "demo-user",
-    category_id: isService ? 8 : 1,
-    type: isService ? "service" : "ad",
-    title: isService ? "Педиатр" : "Коляска Тутис 2 в 1",
-    description:
-      "Продаем коляску Тутис 2 в 1 очень мягкая подвеска брали за 75к. В отличном состоянии, использовалась бережно.",
-    price: isService ? null : 75000,
-    currency: "KZT",
-    location: "Алматы",
-    images: [
-      "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80",
-      "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80",
-      "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80",
-    ],
-    status: "active",
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-    category: isService
-      ? { id: 8, slug: "health", name: "Здоровье", icon: "heart" }
-      : { id: 1, slug: "kids", name: "Детское", icon: "baby" },
-    author: {
-      id: "demo-user",
-      full_name: isService ? "Клиника" : "Алия",
-      avatar_url: null,
-      phone: "+7 700 000 00 00",
-      city: "Алматы",
-    },
-  };
-}
-
 export default function ListingDetailPage({
   params,
 }: {
@@ -48,14 +13,11 @@ export default function ListingDetailPage({
 }) {
   const { id } = use(params);
   const router = useRouter();
-  const [listing, setListing] = useState<ListingWithDetails | null>(() =>
-    getDemoListing(id)
-  );
+  const [listing, setListing] = useState<ListingWithDetails | null>(null);
   const [activeImage, setActiveImage] = useState(0);
-  const [isLoading, setIsLoading] = useState(!id.startsWith("demo-"));
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (id.startsWith("demo-")) return;
     let cancelled = false;
     async function load() {
       try {
