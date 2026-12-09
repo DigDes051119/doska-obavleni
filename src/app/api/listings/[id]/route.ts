@@ -139,19 +139,6 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     return unauthorized();
   }
 
-  const { data: profileRow } = await supabase
-    .from("profiles")
-    .select("plan")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (!getPlanConfig(profileRow?.plan).canEditOrDelete) {
-    return NextResponse.json(
-      { error: "На тарифе Free редактирование недоступно. Перейдите на Pro или Max." },
-      { status: 403 }
-    );
-  }
-
   const { error } = await supabase
     .from("listings")
     .delete()

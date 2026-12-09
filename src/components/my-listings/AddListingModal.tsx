@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import { convertToWebp } from "@/lib/image/toWebp";
+import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import type { Category, ListingStatus, ListingType, ListingWithDetails } from "@/types/database";
 
 interface AddListingModalProps {
@@ -50,6 +51,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [limitMessage, setLimitMessage] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -144,7 +146,11 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
       });
 
       const text = await res.text();
-      let json: { listing?: ListingWithDetails; error?: string } = {};
+      let json: {
+        listing?: ListingWithDetails;
+        error?: string;
+        details?: { limitReached?: boolean };
+      } = {};
       try {
         json = JSON.parse(text);
       } catch {
@@ -154,6 +160,8 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
       if (res.ok && json.listing) {
         onCreated(json.listing);
         resetAndClose();
+      } else if (json.details?.limitReached) {
+        setLimitMessage(json.error || "Достигнут лимит вашего тарифа.");
       } else {
         setError(
           json.error || `Ошибка сервера (${res.status}). Попробуйте ещё раз.`
@@ -450,6 +458,11 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
           </motion.div>
         </>
       )}
+      <LimitReachedModal
+        isOpen={Boolean(limitMessage)}
+        message={limitMessage ?? ""}
+        onClose={() => setLimitMessage(null)}
+      />
     </AnimatePresence>,
     document.body
   );

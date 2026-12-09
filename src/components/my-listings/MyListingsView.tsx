@@ -6,6 +6,7 @@ import { Archive, Trash2, CheckCircle2, Lock } from "lucide-react";
 import { UiconEnvelope, UiconPlus } from "@/components/ui/Uicons";
 import { AddListingModal } from "./AddListingModal";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
+import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import { createClient } from "@/lib/supabase/client";
 import type { ListingStatus, ListingWithDetails } from "@/types/database";
 
@@ -24,6 +25,7 @@ export function MyListingsView() {
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [limitMessage, setLimitMessage] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -76,6 +78,12 @@ export function MyListingsView() {
     if (res.ok) {
       setListings((prev) =>
         prev.map((item) => (item.id === id ? { ...item, status } : item))
+      );
+    } else if (res.status === 403) {
+      const json = await res.json().catch(() => ({}));
+      setLimitMessage(
+        json.error ||
+          "На тарифе Free редактирование и изменение статуса недоступно. Перейдите на Pro или Max."
       );
     }
   }
@@ -278,6 +286,12 @@ export function MyListingsView() {
           Добавить
         </motion.button>
       )}
+
+      <LimitReachedModal
+        isOpen={Boolean(limitMessage)}
+        message={limitMessage ?? ""}
+        onClose={() => setLimitMessage(null)}
+      />
 
       <AddListingModal
         isOpen={isAddOpen}

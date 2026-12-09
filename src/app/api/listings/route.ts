@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
   // Check user's tariff limits
   const { data: profileRow } = await supabase
     .from("profiles")
-    .select("plan")
+    .select("plan, ads_created_count, services_created_count")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -96,37 +96,42 @@ export async function POST(request: NextRequest) {
 
   if (parsed.data.images.length > plan.maxPhotos) {
     return badRequest(
-      `На тарифе ${plan.name} можно загрузить максимум ${plan.maxPhotos} фото`
+      `На тарифе ${plan.name} можно загрузить максимум ${plan.maxPhotos} фото`,
+      { limitReached: true, limitType: "photos" }
     );
   }
 
-  const { data: existingListings } = await supabase
-    .from("listings")
-    .select("id, type")
-    .eq("user_id", user.id);
-
-  const existing = existingListings ?? [];
-  const adCount = existing.filter((l) => l.type === "ad").length;
-  const serviceCount = existing.filter((l) => l.type === "service").length;
-
   if (plan.id === "free") {
-    if (parsed.data.type === "ad" && adCount >= (plan.maxAds ?? 2)) {
+    const lifetimeAds = profileRow?.ads_created_count ?? 0;
+    const lifetimeServices = profileRow?.services_created_count ?? 0;
+
+    if (parsed.data.type === "ad" && lifetimeAds >= (plan.maxAds ?? 2)) {
       return badRequest(
-        "На тарифе Free можно опубликовать максимум 2 объявления. Перейдите на Pro или Max."
+        "Лимит тарифа Free исчерпан (2 из 2 объявлений). Удаление карточек не сбрасывает лимит. Перейдите на Pro или Max.",
+        { limitReached: true, limitType: "ads" }
       );
     }
-    if (parsed.data.type === "service" && serviceCount >= (plan.maxServices ?? 1)) {
+    if (
+      parsed.data.type === "service" &&
+      lifetimeServices >= (plan.maxServices ?? 1)
+    ) {
       return badRequest(
-        "На тарифе Free можно опубликовать максимум 1 услугу. Перейдите на Pro или Max."
+        "Лимит тарифа Free исчерпан (1 из 1 услуги). Удаление карточек не сбрасывает лимит. Перейдите на Pro или Max.",
+        { limitReached: true, limitType: "services" }
       );
     }
-  } else if (
-    plan.maxTotalListings !== null &&
-    existing.length >= plan.maxTotalListings
-  ) {
-    return badRequest(
-      `На тарифе ${plan.name} достигнут лимит публикаций (${plan.maxTotalListings}). Перейдите на Max.`
-    );
+  } else if (plan.maxTotalListings !== null) {
+    const { count } = await supabase
+      .from("listings")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id);
+
+    if ((count ?? 0) >= plan.maxTotalListings) {
+      return badRequest(
+        `На тарифе ${plan.name} достигнут лимит публикаций (${plan.maxTotalListings}). Перейдите на Max.`,
+        { limitReached: true, limitType: "total" }
+      );
+    }
   }
 
   const { data, error } = await supabase
