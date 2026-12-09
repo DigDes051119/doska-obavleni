@@ -9,8 +9,43 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Доска объявлений и услуги",
-  description: "Мобильная доска объявлений и услуг",
+  title: {
+    default: "Kido — Доска объявлений и услуги для родителей",
+    template: "%s | Kido",
+  },
+  description:
+    "Kido — мобильная доска объявлений и проверенных услуг для родителей: детская одежда, коляски, подгузники, игрушки, отдам даром, педиатры и няни.",
+  applicationName: "Kido",
+  keywords: [
+    "Kido",
+    "детские товары",
+    "доска объявлений для родителей",
+    "коляски",
+    "детская одежда",
+    "отдам даром",
+    "услуги для детей",
+    "педиатр",
+    "няня",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    url: "https://doska-obavleni.312agent007.workers.dev",
+    siteName: "Kido",
+    title: "Kido — Доска объявлений и услуги для родителей",
+    description:
+      "Покупайте, продавайте и отдавайте даром детские вещи, находите проверенных педиатров, нянь и детские услуги в Kido.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kido — Доска объявлений и услуги для родителей",
+    description:
+      "Мобильная доска объявлений и услуг для родителей: детские товары, отдам даром, педиатры и няни.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {

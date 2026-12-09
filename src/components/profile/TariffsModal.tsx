@@ -118,7 +118,7 @@ export function TariffsModal({
                     ) : (
                       <a
                         href={`https://wa.me/996700000000?text=${encodeURIComponent(
-                          `Здравствуйте! Хочу подключить тариф ${cfg.name} на Доске объявлений.`
+                          `Здравствуйте! Хочу подключить тариф ${cfg.name} в Kido.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
