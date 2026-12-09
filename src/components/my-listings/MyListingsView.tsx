@@ -192,26 +192,26 @@ export function MyListingsView() {
             initial={{ opacity: 0, filter: "blur(6px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-white rounded-[24px] p-[10px] flex gap-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+            className="bg-white rounded-[24px] p-[12px] flex flex-col gap-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
           >
-            <div className="size-[84px] rounded-[18px] overflow-hidden bg-[#f0f4fa] shrink-0">
-              <img
-                src={
-                  item.images?.[0] ||
-                  "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"
-                }
-                alt={item.title}
-                className="size-full object-cover"
-              />
-            </div>
+            <div className="flex gap-[12px] items-center">
+              <div className="size-[76px] rounded-[18px] overflow-hidden bg-[#f0f4fa] shrink-0">
+                <img
+                  src={
+                    item.images?.[0] ||
+                    "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"
+                  }
+                  alt={item.title}
+                  className="size-full object-cover"
+                />
+              </div>
 
-            <div className="flex-1 min-w-0 flex flex-col justify-between py-[2px]">
-              <div>
+              <div className="flex-1 min-w-0 flex flex-col gap-[4px]">
                 <div className="flex items-center justify-between gap-[6px]">
-                  <span className="text-[14px] font-medium text-[#323232] truncate">
+                  <span className="text-[15px] font-medium text-[#323232] truncate">
                     {item.title}
                   </span>
-                  <span className="text-[12px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
+                  <span className="text-[11px] font-medium px-[8px] py-[3px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
                     {item.status === "active"
                       ? "Активно"
                       : item.status === "draft"
@@ -219,7 +219,7 @@ export function MyListingsView() {
                       : "Архив"}
                   </span>
                 </div>
-                <p className="text-[13px] font-semibold text-[#323232] mt-[2px] flex items-center gap-[3px]">
+                <p className="text-[15px] font-semibold text-[#323232] flex items-center gap-[3px]">
                   {item.price !== null ? (
                     <>
                       <span>{new Intl.NumberFormat("ru-RU").format(item.price)}</span>
@@ -229,7 +229,7 @@ export function MyListingsView() {
                         <img
                           src="/figma/90fcb.svg"
                           alt="сом"
-                          className="h-[11px] w-[8px] object-contain"
+                          className="h-[12px] w-[8px] object-contain"
                         />
                       )}
                     </>
@@ -238,45 +238,45 @@ export function MyListingsView() {
                   )}
                 </p>
               </div>
+            </div>
 
-              <div className="flex flex-wrap items-center gap-[6px] pt-[8px]">
+            <div className="grid grid-cols-3 gap-[6px] pt-[8px] border-t border-[#f0f4fa]">
+              <button
+                type="button"
+                onClick={() => router.push(`/my-listings/${item.id}/edit`)}
+                className="h-[34px] px-[8px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[12px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+              >
+                <Pencil className="size-[13px] shrink-0" />
+                <span className="truncate">Изменить</span>
+              </button>
+              {item.status !== "active" ? (
                 <button
                   type="button"
-                  onClick={() => router.push(`/my-listings/${item.id}/edit`)}
-                  className="h-[30px] px-[10px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[12px] font-medium flex items-center gap-[4px] active:scale-95 transition-transform"
+                  onClick={() => updateStatus(item.id, "active")}
+                  className="h-[34px] px-[8px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[12px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
                 >
-                  <Pencil className="size-[13px]" />
-                  Редактировать
+                  <CheckCircle2 className="size-[13px] shrink-0" />
+                  <span className="truncate">Активировать</span>
                 </button>
-                {item.status !== "active" ? (
-                  <button
-                    type="button"
-                    onClick={() => updateStatus(item.id, "active")}
-                    className="h-[30px] px-[10px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[12px] font-medium flex items-center gap-[4px] active:scale-95 transition-transform"
-                  >
-                    <CheckCircle2 className="size-[13px]" />
-                    Активировать
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => updateStatus(item.id, "archived")}
-                    className="h-[30px] px-[10px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[12px] font-medium flex items-center gap-[4px] active:scale-95 transition-transform"
-                  >
-                    <Archive className="size-[13px]" />
-                    В архив
-                  </button>
-                )}
+              ) : (
                 <button
                   type="button"
-                  onClick={() => deleteListing(item.id)}
-                  aria-label="Удалить объявление"
-                  className="h-[30px] px-[10px] rounded-[12px] bg-red-50 text-red-500 text-[12px] font-medium flex items-center gap-[4px] ml-auto active:scale-95 transition-transform"
+                  onClick={() => updateStatus(item.id, "archived")}
+                  className="h-[34px] px-[8px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[12px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
                 >
-                  <Trash2 className="size-[13px]" />
-                  Удалить
+                  <Archive className="size-[13px] shrink-0" />
+                  <span className="truncate">В архив</span>
                 </button>
-              </div>
+              )}
+              <button
+                type="button"
+                onClick={() => deleteListing(item.id)}
+                aria-label="Удалить объявление"
+                className="h-[34px] px-[8px] rounded-[12px] bg-red-50 text-red-500 text-[12px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+              >
+                <Trash2 className="size-[13px] shrink-0" />
+                <span className="truncate">Удалить</span>
+              </button>
             </div>
           </motion.div>
         ))}
