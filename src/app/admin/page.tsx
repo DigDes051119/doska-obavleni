@@ -49,6 +49,31 @@ export default function AdminPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [authState, setAuthState] = useState<"ok" | "unauth" | "forbidden">("ok");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+
+  async function handlePasswordLogin(e: React.FormEvent) {
+    e.preventDefault();
+    setLoginError(null);
+    setIsLoggingIn(true);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      if (res.ok) {
+        await loadData();
+      } else {
+        const json = await res.json().catch(() => ({}));
+        setLoginError(json.error || "Неверный логин или пароль");
+      }
+    } finally {
+      setIsLoggingIn(false);
+    }
+  }
 
   async function loadData() {
     setIsLoading(true);
@@ -119,32 +144,50 @@ export default function AdminPage() {
   if (authState === "unauth") {
     return (
       <div className="min-h-dvh px-[19px] flex flex-col items-center justify-center text-center">
-        <div className="bg-white rounded-[28px] p-[24px] space-y-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] max-w-[340px] w-full">
+        <form
+          onSubmit={handlePasswordLogin}
+          className="bg-white rounded-[28px] p-[24px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] max-w-[340px] w-full"
+        >
           <div className="size-[56px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
             <Lock className="size-[24px]" />
           </div>
           <h1 className="text-[18px] font-semibold text-[#323232]">
             Kido Admin
           </h1>
-          <p className="text-[13px] text-[#8a94a6]">
-            Войдите через Google-аккаунт администратора
+          <p className="text-[12px] text-[#8a94a6]">
+            Введите логин и пароль администратора
           </p>
+
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="Логин"
+            autoComplete="username"
+            className="w-full h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+          />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Пароль"
+            autoComplete="current-password"
+            className="w-full h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+          />
+
+          {loginError && (
+            <p className="text-[12px] text-red-500">{loginError}</p>
+          )}
+
           <button
-            type="button"
-            onClick={() =>
-              createClient().auth.signInWithOAuth({
-                provider: "google",
-                options: {
-                  redirectTo: `${window.location.origin}/api/auth/callback?next=/admin`,
-                },
-              })
-            }
-            className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px]"
+            type="submit"
+            disabled={isLoggingIn}
+            className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] disabled:opacity-50"
           >
-            <UiconEnvelope className="size-[16px]" />
-            Войти через Google
+            {isLoggingIn && <Loader2 className="size-[16px] animate-spin" />}
+            Войти
           </button>
-        </div>
+        </form>
       </div>
     );
   }

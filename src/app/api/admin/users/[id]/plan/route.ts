@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { isAdminEmail } from "@/lib/admin";
+import {
+  ADMIN_DB_SECRET,
+  isAdminEmail,
+  verifyAdminSessionCookie,
+} from "@/lib/admin";
 import { uuidSchema } from "@/lib/validations/listing";
 import { badRequest, notFound, ok, serverError, unauthorized } from "@/lib/api/response";
 
@@ -17,19 +21,23 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     return notFound("Пользователь не найден");
   }
 
+  const hasCookie = await verifyAdminSessionCookie();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
 
-  if (!user) {
-    return unauthorized();
-  }
-  if (!isAdminEmail(user.email)) {
-    return NextResponse.json(
-      { error: "Доступ запрещён (только для администратора)" },
-      { status: 403 }
-    );
+  if (!hasCookie) {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return unauthorized();
+    }
+    if (!isAdminEmail(user.email)) {
+      return NextResponse.json(
+        { error: "Доступ запрещён (только для администратора)" },
+        { status: 403 }
+      );
+    }
   }
 
   let body: unknown;
@@ -44,20 +52,16 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     return badRequest("Некорректный тариф");
   }
 
-  const { data, error } = await supabase
-    .from("profiles")
-    .update({
-      plan: parsed.data.plan,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", id)
-    .select("id, email, full_name, plan")
-    .single();
+  const { data, error } = await supabase.rpc("admin_set_user_plan", {
+    p_secret: ADMIN_DB_SECRET,
+    p_user_id: id,
+    p_plan: parsed.data.plan,
+  });
 
-  if (error || !data) {
+  if (error || !data || (Array.isArray(data) && data.length === 0)) {
     console.error("[PATCH /api/admin/users/[id]/plan] error:", error);
     return serverError("Не удалось обновить тариф пользователя");
   }
 
-  return ok({ user: data });
+  return ok({ user: Array.isArray(data) ? data[0] : data });
 }
