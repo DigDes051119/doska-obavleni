@@ -143,6 +143,27 @@ export function BoardView({
 
       {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px], top-[85px], rounded-t-[28px] scroll viewport) */}
       <main className="mt-[85px] mx-[19px] h-[calc(100dvh-85px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px]">
+        <nav
+          aria-label="Разделы Kido Desk в Бишкеке"
+          className="flex items-center gap-[6px] overflow-x-auto no-scrollbar pb-[10px]"
+        >
+          <Link
+            href="/map"
+            className="px-[12px] py-[6px] rounded-full bg-[#deeaff] text-[#007de4] text-[12px] font-medium whitespace-nowrap shrink-0"
+          >
+            Чистый воздух и парки
+          </Link>
+          {SEO_CATEGORIES.map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/category/${cat.slug}`}
+              className="px-[12px] py-[6px] rounded-full bg-white text-[#323232] text-[12px] font-medium whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+            >
+              {cat.name}
+            </Link>
+          ))}
+        </nav>
+
         {isLoading ? (
           <BoardSkeleton />
         ) : (
@@ -177,32 +198,6 @@ export function BoardView({
                 </div>
               </div>
             )}
-
-            <section
-              aria-label="Разделы Kido Desk в Бишкеке"
-              className="bg-white/75 rounded-[24px] p-[14px] mt-[14px] space-y-[8px]"
-            >
-              <h2 className="text-[12px] font-semibold text-[#6b7688]">
-                Популярные разделы в Бишкеке
-              </h2>
-              <div className="flex flex-wrap gap-[6px]">
-                <Link
-                  href="/map"
-                  className="px-[10px] py-[5px] rounded-full bg-[#deeaff] text-[#007de4] text-[11px] font-medium"
-                >
-                  Чистый воздух и парки Бишкека
-                </Link>
-                {SEO_CATEGORIES.map((cat) => (
-                  <Link
-                    key={cat.slug}
-                    href={`/category/${cat.slug}`}
-                    className="px-[10px] py-[5px] rounded-full bg-[#f0f4fa] text-[#323232] text-[11px] font-medium hover:bg-[#deeaff] hover:text-[#007de4] transition-colors"
-                  >
-                    {cat.name}
-                  </Link>
-                ))}
-              </div>
-            </section>
           </>
         )}
       </main>
