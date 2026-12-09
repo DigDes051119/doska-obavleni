@@ -153,15 +153,31 @@ export function BoardView({
           >
             Чистый воздух и парки
           </Link>
-          {SEO_CATEGORIES.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/category/${cat.slug}`}
-              className="px-[12px] py-[6px] rounded-full bg-white text-[#323232] text-[12px] font-medium whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
-            >
-              {cat.name}
-            </Link>
-          ))}
+          {SEO_CATEGORIES.map((cat) => {
+            const isSelected = selectedCategoryId === cat.id;
+            return (
+              <Link
+                key={cat.slug}
+                href={`/category/${cat.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (isSelected) {
+                    setSelectedCategoryId(null);
+                  } else {
+                    setActiveType(cat.type);
+                    setSelectedCategoryId(cat.id);
+                  }
+                }}
+                className={`px-[12px] py-[6px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  isSelected
+                    ? "bg-[#007de4] text-white"
+                    : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+                }`}
+              >
+                {cat.name}
+              </Link>
+            );
+          })}
         </nav>
 
         {isLoading ? (
