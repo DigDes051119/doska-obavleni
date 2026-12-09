@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Check, Loader2, Camera, ShieldCheck, Crown, ChevronRight } from "lucide-react";
+import { Check, Loader2, Camera, ShieldCheck, Crown, ChevronRight, Download } from "lucide-react";
 import {
   UiconEnvelope,
   UiconMarker,
@@ -28,6 +28,11 @@ export function ProfileView() {
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [installHint, setInstallHint] = useState(false);
+
+  async function handleInstallApp() {
+    setInstallHint((prev) => !prev);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -270,6 +275,38 @@ export function ProfileView() {
             </div>
             <ChevronRight className="size-[18px] text-[#8a94a6]" />
           </motion.button>
+
+          {/* Install App Button */}
+          <div className="space-y-[8px]">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              onClick={handleInstallApp}
+              className="w-full bg-white rounded-[24px] px-[18px] py-[14px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+            >
+              <div className="flex items-center gap-[12px]">
+                <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                  <Download className="size-[18px]" />
+                </div>
+                <div className="text-left">
+                  <p className="text-[14px] font-semibold text-[#323232]">
+                    Установить приложение
+                  </p>
+                  <p className="text-[12px] text-[#8a94a6]">
+                    На экран «Домой» для iPhone и Android
+                  </p>
+                </div>
+              </div>
+              <ChevronRight className="size-[18px] text-[#8a94a6]" />
+            </motion.button>
+
+            {installHint && (
+              <div className="bg-white rounded-[20px] px-[16px] py-[12px] text-[12px] text-[#323232] leading-[1.45] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+                • <b>iPhone (Safari):</b> нажмите «Поделиться» внизу экрана → «На экран „Домой“».
+                <br />• <b>Android (Chrome):</b> нажмите меню (⋮) → «Установить приложение».
+              </div>
+            )}
+          </div>
 
           {/* Telegram / iOS Grouped Settings Card */}
           <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
