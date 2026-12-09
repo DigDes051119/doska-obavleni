@@ -114,8 +114,10 @@ export default function AdminPage() {
         setUsers((prev) =>
           prev.map((u) => (u.id === userId ? { ...u, plan: newPlan } : u))
         );
-        // Refresh analytics counts
         loadData();
+      } else {
+        const json = await res.json().catch(() => ({}));
+        alert(json.error || `Ошибка обновления тарифа (${res.status})`);
       }
     } finally {
       setUpdatingId(null);
