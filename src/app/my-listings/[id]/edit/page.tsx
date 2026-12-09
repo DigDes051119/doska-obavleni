@@ -119,11 +119,13 @@ export default function EditListingPage({
       for (const file of files.slice(0, 5 - images.length)) {
         const webpFile = await convertToWebp(file);
         const formData = new FormData();
-        formData.append("file", webpFile);
+        formData.append("files", webpFile);
         const res = await fetch("/api/upload", { method: "POST", body: formData });
         if (res.ok) {
           const json = await res.json();
-          if (json.url) uploaded.push(json.url);
+          if (Array.isArray(json.urls)) {
+            uploaded.push(...json.urls);
+          }
         } else {
           const err = await res.json().catch(() => ({}));
           setError(err.error || "Не удалось загрузить фото");
