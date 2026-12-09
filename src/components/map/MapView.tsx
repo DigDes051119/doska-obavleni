@@ -132,7 +132,7 @@ export function MapView() {
       });
 
       L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         { maxZoom: 18 }
       ).addTo(map);
 
@@ -179,17 +179,17 @@ export function MapView() {
         let html = "";
         if (filter === "air" && spot.aqi !== undefined) {
           const { bg } = getAqiColor(spot.aqi);
-          html = `<div style="background:${bg};color:#fff;font-weight:600;font-size:12px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);border:2px solid #fff;white-space:nowrap;">AQI ${spot.aqi}</div>`;
+          html = `<div style="display:inline-block;width:max-content;background:${bg};color:#fff;font-weight:600;font-size:12px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);border:2px solid #fff;white-space:nowrap;">AQI ${spot.aqi}</div>`;
         } else if (filter === "parks") {
-          html = `<div style="background:#16a34a;color:#fff;font-weight:500;font-size:11px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);border:2px solid #fff;white-space:nowrap;">🌳 Парк</div>`;
+          html = `<div style="display:inline-block;width:max-content;background:#16a34a;color:#fff;font-weight:500;font-size:11px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);border:2px solid #fff;white-space:nowrap;">🌳 Парк</div>`;
         } else {
-          html = `<div style="background:#007de4;color:#fff;font-weight:500;font-size:11px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);border:2px solid #fff;white-space:nowrap;">🛝 Площадка</div>`;
+          html = `<div style="display:inline-block;width:max-content;background:#007de4;color:#fff;font-weight:500;font-size:11px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);border:2px solid #fff;white-space:nowrap;">🛝 Площадка</div>`;
         }
 
         const icon = L.divIcon({
           html,
           className: "kido-map-pin",
-          iconSize: [0, 0],
+          iconSize: undefined,
           iconAnchor: [35, 14],
         });
 
