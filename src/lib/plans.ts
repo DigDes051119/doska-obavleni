@@ -35,7 +35,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
   pro: {
     id: "pro",
     name: "Pro",
-    priceLabel: "490 с / мес",
+    priceLabel: "800 с / мес",
     maxAds: null,
     maxServices: null,
     maxTotalListings: 25,
@@ -53,7 +53,7 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
   max: {
     id: "max",
     name: "Max",
-    priceLabel: "990 с / мес",
+    priceLabel: "1200 с / мес",
     maxAds: null,
     maxServices: null,
     maxTotalListings: null,

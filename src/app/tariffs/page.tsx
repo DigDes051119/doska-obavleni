@@ -98,14 +98,16 @@ export default function TariffsPage() {
                 </div>
               ) : (
                 <a
-                  href={`https://wa.me/996700000000?text=${encodeURIComponent(
-                    `Здравствуйте! Хочу подключить тариф ${cfg.name} в Kido.`
+                  href={`https://wa.me/996778051119?text=${encodeURIComponent(
+                    planId === "pro"
+                      ? "Здравствуйте! Я хочу купить подписку Pro (800 с/мес) в Kido — 25 публикаций и статус «Проверен»."
+                      : "Здравствуйте! Я хочу купить подписку Max (1200 с/мес) в Kido — безлимитные публикации и статус «Проверен»."
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full h-[42px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center justify-center shadow-[0_4px_12px_rgba(0,125,228,0.24)]"
                 >
-                  Подключить {cfg.name}
+                  Купить {cfg.name}
                 </a>
               )}
             </div>
