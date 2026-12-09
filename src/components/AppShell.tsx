@@ -13,6 +13,7 @@ import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
 import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { SectionOnboarding } from "@/components/onboarding/SectionOnboarding";
 import { InstallPromptBanner } from "@/components/pwa/InstallPromptBanner";
+import { SplashLoader } from "@/components/ui/SplashLoader";
 
 export function AppShell() {
   const [activeTab, setActiveTab] = useState<NavTab>("board");
@@ -37,6 +38,7 @@ export function AppShell() {
 
   return (
     <div className="relative min-h-dvh">
+      <SplashLoader />
       <InstallPromptBanner />
       <AnimatePresence mode="wait">
         {activeTab === "board" && (
