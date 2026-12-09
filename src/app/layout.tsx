@@ -16,6 +16,12 @@ export const metadata: Metadata = {
   description:
     "Kido — мобильная доска объявлений и проверенных услуг для родителей: детская одежда, коляски, подгузники, игрушки, отдам даром, педиатры и няни.",
   applicationName: "Kido",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Kido",
+  },
   keywords: [
     "Kido",
     "детские товары",

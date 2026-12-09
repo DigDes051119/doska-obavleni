@@ -12,6 +12,7 @@ import { ProfileView } from "@/components/profile/ProfileView";
 import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
 import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { SectionOnboarding } from "@/components/onboarding/SectionOnboarding";
+import { InstallPromptBanner } from "@/components/pwa/InstallPromptBanner";
 
 export function AppShell() {
   const [activeTab, setActiveTab] = useState<NavTab>("board");
@@ -36,6 +37,7 @@ export function AppShell() {
 
   return (
     <div className="relative min-h-dvh">
+      <InstallPromptBanner />
       <AnimatePresence mode="wait">
         {activeTab === "board" && (
           <motion.div
