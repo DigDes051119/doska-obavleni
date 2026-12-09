@@ -82,9 +82,9 @@ export function InstallPromptBanner() {
         >
           <div className="flex items-center gap-[10px]">
             <img
-              src="/illustrations/empty-profile.jpg"
+              src="/favicon.png"
               alt="Kido"
-              className="size-[42px] rounded-[12px] object-cover shrink-0 bg-[#deeaff]"
+              className="size-[42px] rounded-[12px] object-cover shrink-0 bg-white border border-[#eef3fb]"
             />
 
             <div className="flex-1 min-w-0">
