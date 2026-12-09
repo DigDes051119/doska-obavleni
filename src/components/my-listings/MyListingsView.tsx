@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Archive, Trash2, CheckCircle2 } from "lucide-react";
+import { Archive, Trash2, CheckCircle2, Pencil } from "lucide-react";
 import { UiconEnvelope, UiconPlus } from "@/components/ui/Uicons";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
@@ -239,22 +239,29 @@ export function MyListingsView() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-[8px] pt-[4px]">
-                {item.status !== "active" && (
+              <div className="flex flex-wrap items-center gap-[6px] pt-[8px]">
+                <button
+                  type="button"
+                  onClick={() => router.push(`/my-listings/${item.id}/edit`)}
+                  className="h-[30px] px-[10px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[12px] font-medium flex items-center gap-[4px] active:scale-95 transition-transform"
+                >
+                  <Pencil className="size-[13px]" />
+                  Редактировать
+                </button>
+                {item.status !== "active" ? (
                   <button
                     type="button"
                     onClick={() => updateStatus(item.id, "active")}
-                    className="text-[11px] font-medium text-[#007de4] flex items-center gap-[3px]"
+                    className="h-[30px] px-[10px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[12px] font-medium flex items-center gap-[4px] active:scale-95 transition-transform"
                   >
                     <CheckCircle2 className="size-[13px]" />
                     Активировать
                   </button>
-                )}
-                {item.status === "active" && (
+                ) : (
                   <button
                     type="button"
                     onClick={() => updateStatus(item.id, "archived")}
-                    className="text-[11px] font-medium text-[#8a94a6] flex items-center gap-[3px]"
+                    className="h-[30px] px-[10px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[12px] font-medium flex items-center gap-[4px] active:scale-95 transition-transform"
                   >
                     <Archive className="size-[13px]" />
                     В архив
@@ -263,7 +270,8 @@ export function MyListingsView() {
                 <button
                   type="button"
                   onClick={() => deleteListing(item.id)}
-                  className="text-[11px] font-medium text-red-500 flex items-center gap-[3px] ml-auto"
+                  aria-label="Удалить объявление"
+                  className="h-[30px] px-[10px] rounded-[12px] bg-red-50 text-red-500 text-[12px] font-medium flex items-center gap-[4px] ml-auto active:scale-95 transition-transform"
                 >
                   <Trash2 className="size-[13px]" />
                   Удалить
