@@ -115,8 +115,13 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
       {/* Card Content */}
       <div className="px-[8px] pt-[10px] pb-[12px] flex flex-col gap-[10px] flex-1">
         {listing.type === "ad" ? (
-          <div className="flex items-center justify-between gap-[4px]">
-            <div className="flex items-baseline gap-[3px] min-w-0">
+          <div className="flex flex-col items-start gap-[6px]">
+            {listing.category && (
+              <span className="border border-[#007de4] rounded-[24px] px-[6px] py-[2px] text-[11px] leading-[1.1] text-[#007de4] truncate max-w-full">
+                {listing.category.name}
+              </span>
+            )}
+            <div className="flex items-baseline gap-[3px] min-w-0 w-full">
               <span className="text-[18px] font-medium leading-none text-[#323232] tracking-[-0.02em] truncate">
                 {formatPrice(listing.price)}
               </span>
@@ -133,12 +138,6 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
                   />
                 ))}
             </div>
-
-            {listing.category && (
-              <span className="border border-[#007de4] rounded-[24px] px-[5px] py-[2px] text-[12px] leading-[1.1] text-[#007de4] whitespace-nowrap shrink-0">
-                {listing.category.name}
-              </span>
-            )}
           </div>
         ) : (
           <div className="flex items-center justify-between gap-[4px]">
