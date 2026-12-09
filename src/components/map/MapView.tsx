@@ -179,6 +179,20 @@ export function MapView() {
         let html = "";
         if (filter === "air" && spot.aqi !== undefined) {
           const { bg } = getAqiColor(spot.aqi);
+          const zone = L.circle([spot.lat, spot.lon], {
+            radius: 2100,
+            color: bg,
+            fillColor: bg,
+            fillOpacity: 0.22,
+            weight: 1.5,
+            opacity: 0.45,
+          });
+          zone.on("click", () => {
+            setSelectedSpot(spot);
+            mapInstanceRef.current?.panTo([spot.lat, spot.lon], { animate: true });
+          });
+          zone.addTo(layer);
+
           html = `<div style="display:inline-block;width:max-content;background:${bg};color:#fff;font-weight:600;font-size:12px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);border:2px solid #fff;white-space:nowrap;">AQI ${spot.aqi}</div>`;
         } else if (filter === "parks") {
           html = `<div style="display:inline-block;width:max-content;background:#16a34a;color:#fff;font-weight:500;font-size:11px;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);border:2px solid #fff;white-space:nowrap;">🌳 Парк</div>`;
