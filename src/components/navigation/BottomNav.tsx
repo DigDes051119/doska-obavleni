@@ -32,10 +32,10 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             type="button"
             whileTap={{ scale: 0.94 }}
             onClick={() => onTabChange?.(tab.id)}
-            className={`relative rounded-[52px] px-[14px] py-[13px] flex items-center justify-center gap-[8px] transition-colors ${
+            className={`relative rounded-[52px] py-[13px] flex items-center justify-center gap-[6px] transition-colors ${
               isActive
-                ? "shrink-0 text-white"
-                : "flex-1 min-w-px text-[#323232]"
+                ? "px-[12px] shrink-0 text-white"
+                : "flex-1 px-[4px] text-[#323232]"
             }`}
           >
             {isActive && (
