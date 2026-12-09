@@ -13,15 +13,15 @@ interface BottomNavProps {
 export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   const tabs: { id: NavTab; label: string; iconSrc: string }[] = [
     { id: "board", label: "Доска", iconSrc: "/figma/71c68.svg" },
-    { id: "map", label: "Карта", iconSrc: "/figma/map-pin.svg" },
     { id: "my-listings", label: "Мои объявления", iconSrc: "/figma/86cf0.svg" },
     { id: "profile", label: "Профиль", iconSrc: "/figma/26487.svg" },
+    { id: "map", label: "Карта", iconSrc: "/figma/map-pin.svg" },
   ];
 
   return (
     <nav
       aria-label="Основная навигация"
-      className="fixed bottom-[20px] left-1/2 -translate-x-1/2 min-w-[295px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_180px_25px_rgba(0,0,0,0),0px_115px_23px_rgba(0,0,0,0.01),0px_65px_19.5px_rgba(0,0,0,0.04),0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
+      className="fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[305px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_180px_25px_rgba(0,0,0,0),0px_115px_23px_rgba(0,0,0,0.01),0px_65px_19.5px_rgba(0,0,0,0.04),0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
     >
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
