@@ -101,12 +101,11 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
         const json = await res.json();
         setImages((prev) => [...prev, ...(json.urls ?? [])].slice(0, 8));
       } else {
-        const previews = webpFiles.map((f) => URL.createObjectURL(f));
-        setImages((prev) => [...prev, ...previews].slice(0, 8));
+        const json = await res.json().catch(() => ({}));
+        setError(json.error || "Не удалось загрузить фото");
       }
     } catch {
-      const previews = files.map((f) => URL.createObjectURL(f));
-      setImages((prev) => [...prev, ...previews].slice(0, 8));
+      setError("Ошибка сети при загрузке фото");
     } finally {
       setIsUploading(false);
     }

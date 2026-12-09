@@ -3,7 +3,8 @@
 import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowLeft, MapPin, Phone, ShieldCheck, Loader2 } from "lucide-react";
+import { ArrowLeft, MapPin, Phone, ShieldCheck, Loader2, Lock } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 import { ListingCard } from "@/components/board/ListingCard";
 import { UiconUser } from "@/components/ui/Uicons";
 import { getPlanConfig } from "@/lib/plans";
@@ -18,6 +19,7 @@ export default function PublicUserProfilePage({
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
+  const [requiresAuth, setRequiresAuth] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -25,6 +27,10 @@ export default function PublicUserProfilePage({
     async function load() {
       try {
         const res = await fetch(`/api/users/${id}`);
+        if (res.status === 401) {
+          if (!cancelled) setRequiresAuth(true);
+          return;
+        }
         if (res.ok) {
           const json = await res.json();
           if (!cancelled) {
@@ -46,6 +52,45 @@ export default function PublicUserProfilePage({
     return (
       <div className="min-h-dvh flex items-center justify-center">
         <Loader2 className="size-[26px] animate-spin text-[#007de4]" />
+      </div>
+    );
+  }
+
+  if (requiresAuth) {
+    return (
+      <div className="min-h-dvh px-[19px] flex flex-col items-center justify-center text-center gap-[14px]">
+        <div className="bg-white rounded-[28px] p-[24px] space-y-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] max-w-[340px] w-full">
+          <div className="size-[56px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
+            <Lock className="size-[24px]" />
+          </div>
+          <p className="text-[17px] font-semibold text-[#323232]">
+            Нужна авторизация
+          </p>
+          <p className="text-[13px] text-[#8a94a6] leading-[1.45]">
+            Войдите через Google, чтобы просматривать профиль пользователя
+          </p>
+          <button
+            type="button"
+            onClick={() =>
+              createClient().auth.signInWithOAuth({
+                provider: "google",
+                options: {
+                  redirectTo: `${window.location.origin}/api/auth/callback?next=/users/${id}`,
+                },
+              })
+            }
+            className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium"
+          >
+            Войти с помощью Google
+          </button>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="w-full h-[40px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-medium"
+          >
+            Назад
+          </button>
+        </div>
       </div>
     );
   }

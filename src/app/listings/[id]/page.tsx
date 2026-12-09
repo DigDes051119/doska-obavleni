@@ -4,6 +4,7 @@ import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowLeft, MapPin, Phone, User as UserIcon, Loader2, ShieldCheck, Lock } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 import { getPlanConfig } from "@/lib/plans";
 import type { ListingWithDetails } from "@/types/database";
 
@@ -15,6 +16,7 @@ export default function ListingDetailPage({
   const { id } = use(params);
   const router = useRouter();
   const [listing, setListing] = useState<ListingWithDetails | null>(null);
+  const [requiresAuth, setRequiresAuth] = useState(false);
   const [limitError, setLimitError] = useState<string | null>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -24,6 +26,10 @@ export default function ListingDetailPage({
     async function load() {
       try {
         const res = await fetch(`/api/listings/${id}`);
+        if (res.status === 401) {
+          if (!cancelled) setRequiresAuth(true);
+          return;
+        }
         if (res.status === 403) {
           const json = await res.json().catch(() => ({}));
           if (!cancelled) {
@@ -54,6 +60,45 @@ export default function ListingDetailPage({
     return (
       <div className="min-h-dvh flex items-center justify-center">
         <Loader2 className="size-[26px] animate-spin text-[#007de4]" />
+      </div>
+    );
+  }
+
+  if (requiresAuth) {
+    return (
+      <div className="min-h-dvh px-[19px] flex flex-col items-center justify-center text-center gap-[14px]">
+        <div className="bg-white rounded-[28px] p-[24px] space-y-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] max-w-[340px] w-full">
+          <div className="size-[56px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
+            <Lock className="size-[24px]" />
+          </div>
+          <p className="text-[17px] font-semibold text-[#323232]">
+            Нужна авторизация
+          </p>
+          <p className="text-[13px] text-[#8a94a6] leading-[1.45]">
+            Войдите через Google, чтобы просматривать детали объявления и контакты
+          </p>
+          <button
+            type="button"
+            onClick={() =>
+              createClient().auth.signInWithOAuth({
+                provider: "google",
+                options: {
+                  redirectTo: `${window.location.origin}/api/auth/callback?next=/listings/${id}`,
+                },
+              })
+            }
+            className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium"
+          >
+            Войти с помощью Google
+          </button>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="w-full h-[40px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-medium"
+          >
+            Назад
+          </button>
+        </div>
       </div>
     );
   }

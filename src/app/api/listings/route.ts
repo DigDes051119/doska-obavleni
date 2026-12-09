@@ -4,6 +4,12 @@ import { createListingSchema, listingsQuerySchema } from "@/lib/validations/list
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 import { getPlanConfig } from "@/lib/plans";
 
+const PUBLIC_LISTING_SELECT = `
+  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, created_at, updated_at,
+  category:categories(id, slug, name, icon),
+  author:profiles(id, full_name, avatar_url, city, plan)
+`;
+
 export async function GET(request: NextRequest) {
   const rawParams = Object.fromEntries(request.nextUrl.searchParams.entries());
   const parsed = listingsQuerySchema.safeParse(rawParams);
@@ -20,14 +26,7 @@ export async function GET(request: NextRequest) {
 
   let query = supabase
     .from("listings")
-    .select(
-      `
-      *,
-      category:categories(id, slug, name, icon),
-      author:profiles(id, full_name, avatar_url, phone, city, plan)
-      `,
-      { count: "exact" }
-    )
+    .select(PUBLIC_LISTING_SELECT, { count: "exact" })
     .eq("status", "active");
 
   if (type) query = query.eq("type", type);
@@ -35,7 +34,10 @@ export async function GET(request: NextRequest) {
   if (minPrice !== undefined) query = query.gte("price", minPrice);
   if (maxPrice !== undefined) query = query.lte("price", maxPrice);
   if (q) {
-    query = query.or(`title.ilike.%${q}%,description.ilike.%${q}%`);
+    const safeQ = q.replace(/[%_\\,()"']/g, " ").trim();
+    if (safeQ.length > 0) {
+      query = query.or(`title.ilike.%${safeQ}%,description.ilike.%${safeQ}%`);
+    }
   }
 
   if (sort === "price_asc") {
@@ -49,7 +51,8 @@ export async function GET(request: NextRequest) {
   const { data, count, error } = await query.range(from, to);
 
   if (error) {
-    return serverError(error.message);
+    console.error("[GET /api/listings] error:", error);
+    return serverError("Не удалось загрузить объявления");
   }
 
   return ok({
@@ -85,12 +88,48 @@ export async function POST(request: NextRequest) {
     return badRequest("Ошибка валидации", parsed.error.flatten());
   }
 
-  // Check user's tariff limits
-  const { data: profileRow } = await supabase
+  // Verify category exists and matches the selected listing type
+  const { data: cat } = await supabase
+    .from("categories")
+    .select("id, type")
+    .eq("id", parsed.data.category_id)
+    .maybeSingle();
+
+  if (!cat || cat.type !== parsed.data.type) {
+    return badRequest("Некорректная категория для выбранного типа");
+  }
+
+  // Ensure profile row exists and fetch tariff limits
+  let { data: profileRow } = await supabase
     .from("profiles")
     .select("plan, ads_created_count, services_created_count")
     .eq("id", user.id)
     .maybeSingle();
+
+  if (!profileRow) {
+    const { data: createdProfile, error: insertProfileError } = await supabase
+      .from("profiles")
+      .insert({
+        id: user.id,
+        email: user.email ?? "",
+        full_name:
+          (user.user_metadata?.full_name as string | undefined) ||
+          (user.user_metadata?.name as string | undefined) ||
+          "",
+        avatar_url:
+          (user.user_metadata?.avatar_url as string | undefined) ||
+          (user.user_metadata?.picture as string | undefined) ||
+          null,
+      })
+      .select("plan, ads_created_count, services_created_count")
+      .single();
+
+    if (insertProfileError) {
+      console.error("[POST /api/listings] profile insert error:", insertProfileError);
+      return serverError("Не удалось подготовить профиль пользователя");
+    }
+    profileRow = createdProfile;
+  }
 
   const plan = getPlanConfig(profileRow?.plan);
 
@@ -150,7 +189,8 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) {
-    return serverError(error.message);
+    console.error("[POST /api/listings] insert error:", error);
+    return serverError("Не удалось создать объявление");
   }
 
   return ok({ listing: data }, 201);

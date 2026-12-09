@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { updateListingSchema } from "@/lib/validations/listing";
+import { updateListingSchema, uuidSchema } from "@/lib/validations/listing";
 import { badRequest, notFound, ok, serverError, unauthorized } from "@/lib/api/response";
 import { getPlanConfig } from "@/lib/plans";
 
@@ -8,7 +8,18 @@ type RouteContext = { params: Promise<{ id: string }> };
 
 export async function GET(_request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
+  if (!uuidSchema.safeParse(id).success) {
+    return notFound("Объявление не найдено");
+  }
+
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return unauthorized();
+  }
 
   const { data, error } = await supabase
     .from("listings")
@@ -26,12 +37,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
     return notFound("Объявление не найдено");
   }
 
-  // Enforce Free plan weekly views limit (10 unique listings / 7 days)
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (user && data.user_id !== user.id) {
+  if (data.user_id !== user.id) {
     const { data: viewerProfile } = await supabase
       .from("profiles")
       .select("plan")
@@ -71,8 +77,11 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
-  const supabase = await createClient();
+  if (!uuidSchema.safeParse(id).success) {
+    return notFound("Объявление не найдено");
+  }
 
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -115,7 +124,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       `
       *,
       category:categories(id, slug, name, icon),
-      author:profiles(id, full_name, avatar_url, phone, city)
+      author:profiles(id, full_name, avatar_url, phone, city, plan)
       `
     )
     .single();
@@ -129,8 +138,11 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
-  const supabase = await createClient();
+  if (!uuidSchema.safeParse(id).success) {
+    return notFound("Объявление не найдено");
+  }
 
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -146,7 +158,8 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     .eq("user_id", user.id);
 
   if (error) {
-    return serverError(error.message);
+    console.error("[DELETE /api/listings/[id]] error:", error);
+    return serverError("Не удалось удалить объявление");
   }
 
   return ok({ deleted: true });

@@ -1,7 +1,60 @@
 import { z } from "zod";
 
+const SUPABASE_HOST = new URL(
+  process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    "https://jviuszguhthelxwvkzkd.supabase.co"
+).hostname;
+
+export const uuidSchema = z.string().uuid("Некорректный идентификатор");
 export const listingTypeSchema = z.enum(["ad", "service"]);
 export const listingStatusSchema = z.enum(["active", "archived", "draft"]);
+
+const phoneSchema = z
+  .string()
+  .trim()
+  .max(30)
+  .transform((v) => (v === "" ? null : v))
+  .refine(
+    (v) => v === null || /^\+?[0-9\s\-()]{6,25}$/.test(v),
+    "Некорректный формат телефона"
+  )
+  .nullable()
+  .optional();
+
+const listingImageUrlSchema = z
+  .string()
+  .url("Некорректный URL изображения")
+  .refine((val) => {
+    try {
+      const parsed = new URL(val);
+      return (
+        parsed.protocol === "https:" &&
+        parsed.hostname === SUPABASE_HOST &&
+        parsed.pathname.startsWith("/storage/v1/object/public/listing-images/")
+      );
+    } catch {
+      return false;
+    }
+  }, "Изображение должно быть загружено в хранилище приложения");
+
+const avatarUrlSchema = z
+  .string()
+  .url("Некорректный URL аватара")
+  .refine((val) => {
+    try {
+      const parsed = new URL(val);
+      return (
+        parsed.protocol === "https:" &&
+        ((parsed.hostname === SUPABASE_HOST &&
+          parsed.pathname.startsWith(
+            "/storage/v1/object/public/listing-images/"
+          )) ||
+          parsed.hostname === "lh3.googleusercontent.com")
+      );
+    } catch {
+      return false;
+    }
+  }, "Недопустимый источник аватара");
 
 export const createListingSchema = z.object({
   type: listingTypeSchema,
@@ -16,12 +69,19 @@ export const createListingSchema = z.object({
     .trim()
     .min(10, "Описание должно быть не менее 10 символов")
     .max(3000, "Описание не должно превышать 3000 символов"),
-  price: z.number().nonnegative("Цена не может быть отрицательной").nullable().optional(),
-  currency: z.string().trim().min(1).max(10).default("KGS"),
+  price: z
+    .number()
+    .nonnegative("Цена не может быть отрицательной")
+    .nullable()
+    .optional(),
+  currency: z.enum(["KGS", "USD"]).default("KGS"),
   location: z.string().trim().max(120).nullable().optional(),
-  contact_phone: z.string().trim().max(30).nullable().optional(),
+  contact_phone: phoneSchema,
   contact_type: z.enum(["phone", "whatsapp"]).default("phone"),
-  images: z.array(z.string().url()).max(8, "Максимум 8 фотографий").default([]),
+  images: z
+    .array(listingImageUrlSchema)
+    .max(8, "Максимум 8 фотографий")
+    .default([]),
   status: listingStatusSchema.default("active"),
 });
 
@@ -40,7 +100,7 @@ export const listingsQuerySchema = z.object({
 
 export const updateProfileSchema = z.object({
   full_name: z.string().trim().min(1).max(100).optional(),
-  phone: z.string().trim().max(30).nullable().optional(),
+  phone: phoneSchema,
   city: z.string().trim().max(80).nullable().optional(),
-  avatar_url: z.string().url().nullable().optional(),
+  avatar_url: avatarUrlSchema.nullable().optional(),
 });

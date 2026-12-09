@@ -1,14 +1,55 @@
 import { NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
+import { getPlanConfig } from "@/lib/plans";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
-const ALLOWED_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/heic",
-]);
+
+function detectImageMime(
+  bytes: Uint8Array
+): "image/webp" | "image/jpeg" | "image/png" | null {
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return "image/webp";
+  }
+  if (
+    bytes.length >= 3 &&
+    bytes[0] === 0xff &&
+    bytes[1] === 0xd8 &&
+    bytes[2] === 0xff
+  ) {
+    return "image/jpeg";
+  }
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return "image/png";
+  }
+  return null;
+}
+
+const MIME_EXT: Record<"image/webp" | "image/jpeg" | "image/png", string> = {
+  "image/webp": "webp",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+};
 
 export async function POST(request: NextRequest) {
   const supabase = await createClient();
@@ -27,36 +68,55 @@ export async function POST(request: NextRequest) {
     return badRequest("Ожидается multipart/form-data");
   }
 
-  const files = formData.getAll("files").filter((f): f is File => f instanceof File);
+  const files = formData
+    .getAll("files")
+    .filter((f): f is File => f instanceof File);
   if (files.length === 0) {
     return badRequest("Файлы не выбраны");
   }
-  if (files.length > 8) {
-    return badRequest("Можно загрузить максимум 8 фотографий");
+
+  const { data: profileRow } = await supabase
+    .from("profiles")
+    .select("plan")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  const plan = getPlanConfig(profileRow?.plan);
+  if (files.length > plan.maxPhotos) {
+    return badRequest(
+      `На тарифе ${plan.name} можно загрузить максимум ${plan.maxPhotos} фотографий`
+    );
   }
 
   const urls: string[] = [];
 
   for (const file of files) {
-    if (!ALLOWED_TYPES.has(file.type)) {
-      return badRequest(`Неподдерживаемый формат файла: ${file.type}`);
-    }
     if (file.size > MAX_FILE_SIZE) {
       return badRequest(`Файл ${file.name} превышает 5 МБ`);
     }
 
-    const path = `${user.id}/${crypto.randomUUID()}.webp`;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const detectedMime = detectImageMime(bytes);
+    if (!detectedMime) {
+      return badRequest(
+        "Файл повреждён или не является изображением (WebP/JPEG/PNG)"
+      );
+    }
+
+    const ext = MIME_EXT[detectedMime];
+    const path = `${user.id}/${crypto.randomUUID()}.${ext}`;
 
     const { error: uploadError } = await supabase.storage
       .from("listing-images")
-      .upload(path, file, {
-        contentType: "image/webp",
+      .upload(path, bytes, {
+        contentType: detectedMime,
         cacheControl: "31536000",
         upsert: false,
       });
 
     if (uploadError) {
-      return serverError(`Ошибка загрузки: ${uploadError.message}`);
+      console.error("[POST /api/upload] error:", uploadError);
+      return serverError("Ошибка загрузки изображения");
     }
 
     const { data: publicUrlData } = supabase.storage

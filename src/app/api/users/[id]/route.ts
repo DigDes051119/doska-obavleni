@@ -1,12 +1,24 @@
 import { NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { notFound, ok, serverError } from "@/lib/api/response";
+import { uuidSchema } from "@/lib/validations/listing";
+import { notFound, ok, serverError, unauthorized } from "@/lib/api/response";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function GET(_request: NextRequest, context: RouteContext) {
   const { id } = await context.params;
+  if (!uuidSchema.safeParse(id).success) {
+    return notFound("Пользователь не найден");
+  }
+
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return unauthorized();
+  }
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
@@ -15,7 +27,8 @@ export async function GET(_request: NextRequest, context: RouteContext) {
     .maybeSingle();
 
   if (profileError) {
-    return serverError(profileError.message);
+    console.error("[GET /api/users/[id]] profile error:", profileError);
+    return serverError("Не удалось загрузить профиль");
   }
   if (!profile) {
     return notFound("Пользователь не найден");
@@ -35,7 +48,8 @@ export async function GET(_request: NextRequest, context: RouteContext) {
     .order("created_at", { ascending: false });
 
   if (listingsError) {
-    return serverError(listingsError.message);
+    console.error("[GET /api/users/[id]] listings error:", listingsError);
+    return serverError("Не удалось загрузить объявления пользователя");
   }
 
   return ok({

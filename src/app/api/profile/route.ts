@@ -3,6 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { updateProfileSchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 
+const PROFILE_COLS =
+  "id, full_name, avatar_url, phone, city, plan, created_at, updated_at";
+
 export async function GET() {
   const supabase = await createClient();
   const {
@@ -15,12 +18,13 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from("profiles")
-    .select("*")
+    .select(PROFILE_COLS)
     .eq("id", user.id)
     .maybeSingle();
 
   if (error) {
-    return serverError(error.message);
+    console.error("[GET /api/profile] error:", error);
+    return serverError("Не удалось загрузить профиль");
   }
 
   if (!data) {
@@ -34,16 +38,17 @@ export async function GET() {
       avatar_url:
         (user.user_metadata?.avatar_url as string | undefined) ||
         (user.user_metadata?.picture as string | undefined) ||
-        "",
+        null,
       phone: null,
       city: null,
+      plan: "free" as const,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
     return ok({ profile: fallbackProfile });
   }
 
-  return ok({ profile: data });
+  return ok({ profile: { ...data, email: user.email ?? "" } });
 }
 
 export async function PATCH(request: NextRequest) {
@@ -68,19 +73,45 @@ export async function PATCH(request: NextRequest) {
     return badRequest("Ошибка валидации", parsed.error.flatten());
   }
 
-  const { data, error } = await supabase
+  const { data: existing } = await supabase
     .from("profiles")
-    .update({
-      ...parsed.data,
-      updated_at: new Date().toISOString(),
-    })
+    .select("id")
     .eq("id", user.id)
-    .select("*")
-    .single();
+    .maybeSingle();
 
-  if (error) {
-    return serverError(error.message);
+  let data;
+  let error;
+
+  if (!existing) {
+    const res = await supabase
+      .from("profiles")
+      .insert({
+        id: user.id,
+        email: user.email ?? "",
+        ...parsed.data,
+      })
+      .select(PROFILE_COLS)
+      .single();
+    data = res.data;
+    error = res.error;
+  } else {
+    const res = await supabase
+      .from("profiles")
+      .update({
+        ...parsed.data,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", user.id)
+      .select(PROFILE_COLS)
+      .single();
+    data = res.data;
+    error = res.error;
   }
 
-  return ok({ profile: data });
+  if (error || !data) {
+    console.error("[PATCH /api/profile] error:", error);
+    return serverError("Не удалось обновить профиль");
+  }
+
+  return ok({ profile: { ...data, email: user.email ?? "" } });
 }
