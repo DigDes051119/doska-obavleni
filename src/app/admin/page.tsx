@@ -24,9 +24,14 @@ interface AdminAnalytics {
   maxUsers: number;
   totalListings: number;
   activeListings: number;
+  draftListings: number;
+  archivedListings: number;
   adsCount: number;
   servicesCount: number;
   totalViews: number;
+  citiesBreakdown: { name: string; count: number }[];
+  categoriesBreakdown: { name: string; count: number }[];
+  dailyActivity: { label: string; users: number; listings: number }[];
 }
 
 interface AdminUser {
@@ -297,6 +302,94 @@ export default function AdminPage() {
                 Max: <b className="text-[#16a34a]">{analytics.maxUsers}</b>
               </span>
             </div>
+
+            {/* 7-Day Activity Bar Chart */}
+            <div className="bg-white rounded-[24px] p-[16px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+              <div className="flex items-center justify-between">
+                <h2 className="text-[14px] font-semibold text-[#323232]">
+                  Активность за 7 дней
+                </h2>
+                <span className="text-[11px] text-[#8a94a6]">
+                  Юзеры + Объявления
+                </span>
+              </div>
+              <div className="flex items-end justify-between gap-[6px] h-[72px] pt-[6px]">
+                {analytics.dailyActivity.map((day) => {
+                  const total = day.users + day.listings;
+                  const maxVal = Math.max(
+                    1,
+                    ...analytics.dailyActivity.map((d) => d.users + d.listings)
+                  );
+                  const heightPct = Math.max(12, Math.round((total / maxVal) * 100));
+                  return (
+                    <div
+                      key={day.label}
+                      className="flex-1 flex flex-col items-center gap-[4px] h-full justify-end"
+                    >
+                      <div
+                        style={{ height: `${heightPct}%` }}
+                        className="w-full max-w-[26px] rounded-t-[8px] bg-[#007de4]/85 transition-all"
+                        title={`${day.label}: ${day.users} юз., ${day.listings} об.`}
+                      />
+                      <span className="text-[9px] text-[#8a94a6]">
+                        {day.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Cities & Geography */}
+            {analytics.citiesBreakdown.length > 0 && (
+              <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+                <h2 className="text-[14px] font-semibold text-[#323232]">
+                  География (города)
+                </h2>
+                <div className="space-y-[8px]">
+                  {analytics.citiesBreakdown.map((city) => {
+                    const maxCity = analytics.citiesBreakdown[0]?.count || 1;
+                    const pct = Math.round((city.count / maxCity) * 100);
+                    return (
+                      <div key={city.name} className="space-y-[3px]">
+                        <div className="flex items-center justify-between text-[12px]">
+                          <span className="text-[#323232]">{city.name}</span>
+                          <span className="font-semibold text-[#007de4]">
+                            {city.count}
+                          </span>
+                        </div>
+                        <div className="h-[6px] w-full rounded-full bg-[#f0f4fa] overflow-hidden">
+                          <div
+                            style={{ width: `${pct}%` }}
+                            className="h-full rounded-full bg-[#007de4]"
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Top Categories */}
+            {analytics.categoriesBreakdown.length > 0 && (
+              <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+                <h2 className="text-[14px] font-semibold text-[#323232]">
+                  Популярные категории
+                </h2>
+                <div className="flex flex-wrap gap-[6px]">
+                  {analytics.categoriesBreakdown.map((cat) => (
+                    <span
+                      key={cat.name}
+                      className="px-[10px] py-[5px] rounded-full bg-[#f0f4fa] text-[12px] text-[#323232]"
+                    >
+                      {cat.name}{" "}
+                      <b className="text-[#007de4]">{cat.count}</b>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </>
         )}
 
