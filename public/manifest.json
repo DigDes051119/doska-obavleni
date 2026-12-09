@@ -1,7 +1,7 @@
 {
-  "name": "Kido — Доска объявлений и услуги",
-  "short_name": "Kido",
-  "description": "Мобильная доска объявлений и услуг для родителей",
+  "name": "Kido Desk — Детские товары, услуги и карта Бишкека",
+  "short_name": "Kido Desk",
+  "description": "Мобильная доска детских объявлений, проверенных услуг и карта чистого воздуха Бишкека",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#e9f0fb",

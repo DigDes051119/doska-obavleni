@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
@@ -8,14 +9,22 @@ import { TopHeader } from "./TopHeader";
 import { ListingCard } from "./ListingCard";
 import { BoardSkeleton } from "@/components/ui/Skeletons";
 import { BottomNav } from "@/components/navigation/BottomNav";
+import { SEO_CATEGORIES } from "@/lib/seo";
 import type { Category, ListingType, ListingWithDetails } from "@/types/database";
 
 interface BoardViewProps {
   onSelectListing?: (listing: ListingWithDetails) => void;
   hideBottomNav?: boolean;
+  initialListings?: ListingWithDetails[];
+  initialCategories?: Category[];
 }
 
-export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewProps = {}) {
+export function BoardView({
+  onSelectListing,
+  hideBottomNav = false,
+  initialListings,
+  initialCategories,
+}: BoardViewProps = {}) {
   const [activeType, setActiveType] = useState<ListingType>("ad");
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -23,11 +32,33 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const [sortOrder, setSortOrder] = useState<"newest" | "price_asc" | "price_desc">("newest");
 
-  const [listings, setListings] = useState<ListingWithDetails[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const hasInitialListings = Boolean(initialListings && initialListings.length > 0);
+  const hasInitialCategories = Boolean(
+    initialCategories && initialCategories.length > 0
+  );
+  const usedInitialDataRef = useRef(hasInitialListings);
+  const usedInitialCatRef = useRef(hasInitialCategories);
+
+  const [listings, setListings] = useState<ListingWithDetails[]>(
+    initialListings ?? []
+  );
+  const [categories, setCategories] = useState<Category[]>(
+    initialCategories ?? []
+  );
+  const [isLoading, setIsLoading] = useState(!hasInitialListings);
 
   useEffect(() => {
+    if (
+      usedInitialDataRef.current &&
+      activeType === "ad" &&
+      !searchQuery.trim() &&
+      selectedCategoryId === null &&
+      sortOrder === "newest"
+    ) {
+      usedInitialDataRef.current = false;
+      return;
+    }
+
     let cancelled = false;
     setIsLoading(true);
     async function load() {
@@ -39,11 +70,11 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
         const res = await fetch(`/api/listings?${params.toString()}`);
         if (!res.ok) return;
         const json = await res.json();
-        if (!cancelled && Array.isArray(json.listings) && json.listings.length > 0) {
+        if (!cancelled && Array.isArray(json.listings)) {
           setListings(json.listings);
         }
       } catch {
-        // Keep demo listings when backend env is not yet configured
+        // Ignore transient network errors
       } finally {
         if (!cancelled) setIsLoading(false);
       }
@@ -55,6 +86,11 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
   }, [activeType, searchQuery, selectedCategoryId, sortOrder]);
 
   useEffect(() => {
+    if (usedInitialCatRef.current && activeType === "ad") {
+      usedInitialCatRef.current = false;
+      return;
+    }
+
     let cancelled = false;
     async function loadCategories() {
       try {
@@ -141,6 +177,32 @@ export function BoardView({ onSelectListing, hideBottomNav = false }: BoardViewP
                 </div>
               </div>
             )}
+
+            <section
+              aria-label="Разделы Kido Desk в Бишкеке"
+              className="bg-white/75 rounded-[24px] p-[14px] mt-[14px] space-y-[8px]"
+            >
+              <h2 className="text-[12px] font-semibold text-[#6b7688]">
+                Популярные разделы в Бишкеке
+              </h2>
+              <div className="flex flex-wrap gap-[6px]">
+                <Link
+                  href="/map"
+                  className="px-[10px] py-[5px] rounded-full bg-[#deeaff] text-[#007de4] text-[11px] font-medium"
+                >
+                  Чистый воздух и парки Бишкека
+                </Link>
+                {SEO_CATEGORIES.map((cat) => (
+                  <Link
+                    key={cat.slug}
+                    href={`/category/${cat.slug}`}
+                    className="px-[10px] py-[5px] rounded-full bg-[#f0f4fa] text-[#323232] text-[11px] font-medium hover:bg-[#deeaff] hover:text-[#007de4] transition-colors"
+                  >
+                    {cat.name}
+                  </Link>
+                ))}
+              </div>
+            </section>
           </>
         )}
       </main>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { APPLE_EASE } from "@/lib/motion";
@@ -14,9 +14,24 @@ import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { SectionOnboarding } from "@/components/onboarding/SectionOnboarding";
 import { InstallPromptBanner } from "@/components/pwa/InstallPromptBanner";
 import { SplashLoader } from "@/components/ui/SplashLoader";
+import type { Category, ListingWithDetails } from "@/types/database";
 
-export function AppShell() {
-  const [activeTab, setActiveTab] = useState<NavTab>("board");
+interface AppShellProps {
+  initialTab?: NavTab;
+  initialListings?: ListingWithDetails[];
+  initialCategories?: Category[];
+  skipSplash?: boolean;
+  seoFooter?: ReactNode;
+}
+
+export function AppShell({
+  initialTab = "board",
+  initialListings,
+  initialCategories,
+  skipSplash = false,
+  seoFooter,
+}: AppShellProps) {
+  const [activeTab, setActiveTab] = useState<NavTab>(initialTab);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const router = useRouter();
@@ -38,7 +53,7 @@ export function AppShell() {
 
   return (
     <div className="relative min-h-dvh">
-      <SplashLoader />
+      {!skipSplash && <SplashLoader />}
       <InstallPromptBanner />
       <AnimatePresence mode="wait">
         {activeTab === "board" && (
@@ -50,6 +65,8 @@ export function AppShell() {
             transition={APPLE_EASE}
           >
             <BoardView
+              initialListings={initialListings}
+              initialCategories={initialCategories}
               onSelectListing={(listing) => {
                 if (!isAuthenticated) {
                   setIsAuthModalOpen(true);
@@ -98,6 +115,8 @@ export function AppShell() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {activeTab === initialTab && seoFooter}
 
       <SectionOnboarding
         section={activeTab}

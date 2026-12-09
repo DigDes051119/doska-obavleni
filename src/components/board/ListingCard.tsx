@@ -88,14 +88,19 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
           />
         </AnimatePresence>
 
-        {/* Top-right Arrow Button */}
-        <div className="absolute top-[4px] right-[4px] size-[45px] rounded-[32px] bg-[#deeaff] flex items-center justify-center p-[8px]">
+        {/* Top-right Arrow Button (real anchor for SEO crawlability) */}
+        <a
+          href={`/listings/${listing.id}`}
+          onClick={(e) => e.preventDefault()}
+          aria-label={listing.title}
+          className="absolute top-[4px] right-[4px] size-[45px] rounded-[32px] bg-[#deeaff] flex items-center justify-center p-[8px]"
+        >
           <img
             src="/figma/d5e0a.svg"
             alt=""
             className="size-[24px] rotate-180"
           />
-        </div>
+        </a>
 
         {/* Bottom Carousel Indicator Bars */}
         {indicatorCount > 1 && (
