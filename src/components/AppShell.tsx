@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { APPLE_EASE } from "@/lib/motion";
 import { createClient } from "@/lib/supabase/client";
 import { BoardView } from "@/components/board/BoardView";
+import { MapView } from "@/components/map/MapView";
 import { MyListingsView } from "@/components/my-listings/MyListingsView";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
@@ -54,6 +55,18 @@ export function AppShell() {
               }}
               hideBottomNav
             />
+          </motion.div>
+        )}
+
+        {activeTab === "map" && (
+          <motion.div
+            key="map"
+            initial={{ opacity: 0, filter: "blur(6px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(4px)" }}
+            transition={APPLE_EASE}
+          >
+            <MapView />
           </motion.div>
         )}
 

@@ -40,6 +40,14 @@ const SECTION_STEPS: Record<NavTab, OnboardingStep[]> = {
       image: "/illustrations/empty-my-listings.jpg",
     },
   ],
+  map: [
+    {
+      title: "Карта Бишкека для родителей",
+      description:
+        "Проверяйте качество воздуха (AQI) в реальном времени, находите зелёные парки и детские площадки.",
+      image: "/illustrations/empty-board.jpg",
+    },
+  ],
   profile: [
     {
       title: "Заполните контакты",

@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { APPLE_SNAPPY } from "@/lib/motion";
 
-export type NavTab = "board" | "my-listings" | "profile";
+export type NavTab = "board" | "map" | "my-listings" | "profile";
 
 interface BottomNavProps {
   activeTab: NavTab;
@@ -13,6 +13,7 @@ interface BottomNavProps {
 export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   const tabs: { id: NavTab; label: string; iconSrc: string }[] = [
     { id: "board", label: "Доска", iconSrc: "/figma/71c68.svg" },
+    { id: "map", label: "Карта", iconSrc: "/figma/map-pin.svg" },
     { id: "my-listings", label: "Мои объявления", iconSrc: "/figma/86cf0.svg" },
     { id: "profile", label: "Профиль", iconSrc: "/figma/26487.svg" },
   ];
