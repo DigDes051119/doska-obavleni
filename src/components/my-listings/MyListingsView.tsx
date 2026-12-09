@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Archive, Trash2, CheckCircle2, Lock } from "lucide-react";
+import { Archive, Trash2, CheckCircle2 } from "lucide-react";
 import { UiconEnvelope, UiconPlus } from "@/components/ui/Uicons";
-import { AddListingModal } from "./AddListingModal";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import { createClient } from "@/lib/supabase/client";
@@ -20,9 +20,9 @@ const STATUS_TABS: { id: StatusFilter; label: string }[] = [
 ];
 
 export function MyListingsView() {
+  const router = useRouter();
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
-  const [isAddOpen, setIsAddOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [limitMessage, setLimitMessage] = useState<string | null>(null);
@@ -279,7 +279,7 @@ export function MyListingsView() {
         <motion.button
           type="button"
           whileTap={{ scale: 0.94 }}
-          onClick={() => setIsAddOpen(true)}
+          onClick={() => router.push("/my-listings/new")}
           className="fixed bottom-[92px] left-1/2 -translate-x-1/2 z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)]"
         >
           <UiconPlus className="size-[15px]" />
@@ -291,12 +291,6 @@ export function MyListingsView() {
         isOpen={Boolean(limitMessage)}
         message={limitMessage ?? ""}
         onClose={() => setLimitMessage(null)}
-      />
-
-      <AddListingModal
-        isOpen={isAddOpen}
-        onClose={() => setIsAddOpen(false)}
-        onCreated={(created) => setListings((prev) => [created, ...prev])}
       />
     </div>
   );

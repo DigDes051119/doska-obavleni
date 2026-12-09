@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Check, Loader2, Camera, ShieldCheck, Crown, ChevronRight } from "lucide-react";
 import {
@@ -13,11 +14,11 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { convertToWebp } from "@/lib/image/toWebp";
 import { ProfileSkeleton } from "@/components/ui/Skeletons";
-import { TariffsModal } from "./TariffsModal";
 import { getPlanConfig } from "@/lib/plans";
 import type { Profile } from "@/types/database";
 
 export function ProfileView() {
+  const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [fullName, setFullName] = useState("");
@@ -27,7 +28,6 @@ export function ProfileView() {
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [isTariffsOpen, setIsTariffsOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -250,7 +250,7 @@ export function ProfileView() {
           <motion.button
             type="button"
             whileTap={{ scale: 0.98 }}
-            onClick={() => setIsTariffsOpen(true)}
+            onClick={() => router.push("/tariffs")}
             className="w-full bg-white rounded-[24px] px-[18px] py-[14px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
           >
             <div className="flex items-center gap-[12px]">
@@ -270,12 +270,6 @@ export function ProfileView() {
             </div>
             <ChevronRight className="size-[18px] text-[#8a94a6]" />
           </motion.button>
-
-          <TariffsModal
-            isOpen={isTariffsOpen}
-            currentPlan={profile.plan ?? "free"}
-            onClose={() => setIsTariffsOpen(false)}
-          />
 
           {/* Telegram / iOS Grouped Settings Card */}
           <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">

@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Crown } from "lucide-react";
-import { TariffsModal } from "./TariffsModal";
 import type { UserPlan } from "@/types/database";
 
 interface LimitReachedModalProps {
@@ -19,16 +18,13 @@ export function LimitReachedModal({
   isOpen,
   title = "Достигнут лимит тарифа",
   message,
-  currentPlan = "free",
   onClose,
 }: LimitReachedModalProps) {
-  const [isTariffsOpen, setIsTariffsOpen] = useState(false);
+  const router = useRouter();
 
   if (typeof document === "undefined") return null;
 
-  return (
-    <>
-      {createPortal(
+  return createPortal(
         <AnimatePresence>
           {isOpen && (
             <>
@@ -75,7 +71,7 @@ export function LimitReachedModal({
                     whileTap={{ scale: 0.96 }}
                     onClick={() => {
                       onClose();
-                      setIsTariffsOpen(true);
+                      router.push("/tariffs");
                     }}
                     className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
                   >
@@ -94,13 +90,5 @@ export function LimitReachedModal({
           )}
         </AnimatePresence>,
         document.body
-      )}
-
-      <TariffsModal
-        isOpen={isTariffsOpen}
-        currentPlan={currentPlan}
-        onClose={() => setIsTariffsOpen(false)}
-      />
-    </>
-  );
+      );
 }
