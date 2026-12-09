@@ -1,5 +1,6 @@
 export type ListingType = "ad" | "service";
 export type ListingStatus = "active" | "archived" | "draft";
+export type UserPlan = "free" | "pro" | "max";
 
 export interface Profile {
   id: string;
@@ -8,6 +9,7 @@ export interface Profile {
   avatar_url: string | null;
   phone: string | null;
   city: string | null;
+  plan?: UserPlan;
   created_at: string;
   updated_at: string;
 }
@@ -41,5 +43,5 @@ export interface Listing {
 
 export interface ListingWithDetails extends Listing {
   category: Pick<Category, "id" | "slug" | "name" | "icon"> | null;
-  author: Pick<Profile, "id" | "full_name" | "avatar_url" | "phone" | "city"> | null;
+  author: Pick<Profile, "id" | "full_name" | "avatar_url" | "phone" | "city" | "plan"> | null;
 }

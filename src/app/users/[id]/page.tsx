@@ -1,0 +1,163 @@
+"use client";
+
+import { useState, useEffect, use } from "react";
+import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+import { ArrowLeft, MapPin, Phone, ShieldCheck, Loader2 } from "lucide-react";
+import { ListingCard } from "@/components/board/ListingCard";
+import { UiconUser } from "@/components/ui/Uicons";
+import { getPlanConfig } from "@/lib/plans";
+import type { ListingWithDetails, Profile } from "@/types/database";
+
+export default function PublicUserProfilePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = use(params);
+  const router = useRouter();
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [listings, setListings] = useState<ListingWithDetails[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        const res = await fetch(`/api/users/${id}`);
+        if (res.ok) {
+          const json = await res.json();
+          if (!cancelled) {
+            setProfile(json.profile ?? null);
+            setListings(json.listings ?? []);
+          }
+        }
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-dvh flex items-center justify-center">
+        <Loader2 className="size-[26px] animate-spin text-[#007de4]" />
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <div className="min-h-dvh px-[19px] flex flex-col items-center justify-center text-center gap-[12px]">
+        <p className="text-[16px] font-medium text-[#323232]">
+          Пользователь не найден
+        </p>
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className="px-[18px] py-[10px] rounded-full bg-[#007de4] text-white text-[13px] font-medium"
+        >
+          Вернуться назад
+        </button>
+      </div>
+    );
+  }
+
+  const isVerified = getPlanConfig(profile.plan).isVerified;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, filter: "blur(6px)" }}
+      animate={{ opacity: 1, filter: "blur(0px)" }}
+      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+      className="min-h-dvh pb-[40px]"
+    >
+      {/* Top Bar */}
+      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[10px] flex items-center">
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.92 }}
+          onClick={() => router.back()}
+          aria-label="Назад"
+          className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)]"
+        >
+          <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+        </motion.button>
+      </header>
+
+      <main className="px-[19px] space-y-[18px]">
+        {/* User Hero */}
+        <div className="bg-white rounded-[28px] p-[22px] flex flex-col items-center text-center shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+          <div className="size-[88px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center overflow-hidden shadow-sm">
+            {profile.avatar_url ? (
+              <img
+                src={profile.avatar_url}
+                alt={profile.full_name ?? "Пользователь"}
+                className="size-full object-cover"
+              />
+            ) : (
+              <UiconUser className="size-[34px]" />
+            )}
+          </div>
+
+          <div className="mt-[12px] flex items-center gap-[6px]">
+            <h1 className="text-[20px] font-semibold text-[#323232]">
+              {profile.full_name || "Пользователь"}
+            </h1>
+            {isVerified && (
+              <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[11px] font-medium">
+                <ShieldCheck className="size-[12px]" />
+                Проверен
+              </span>
+            )}
+          </div>
+
+          {profile.city && (
+            <div className="mt-[4px] flex items-center gap-[4px] text-[12px] text-[#8a94a6]">
+              <MapPin className="size-[13px]" />
+              <span>{profile.city}</span>
+            </div>
+          )}
+
+          {profile.phone && (
+            <a
+              href={`tel:${profile.phone}`}
+              className="mt-[14px] h-[42px] px-[20px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px] shadow-[0_4px_12px_rgba(0,125,228,0.24)]"
+            >
+              <Phone className="size-[14px]" />
+              Позвонить
+            </a>
+          )}
+        </div>
+
+        {/* User's Listings */}
+        <div className="space-y-[10px]">
+          <h2 className="text-[16px] font-semibold text-[#323232] px-[4px]">
+            Объявления пользователя ({listings.length})
+          </h2>
+
+          {listings.length === 0 ? (
+            <div className="bg-white rounded-[24px] p-[24px] text-center text-[13px] text-[#8a94a6]">
+              Активных объявлений пока нет
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-[7px]">
+              {listings.map((item, idx) => (
+                <ListingCard
+                  key={item.id}
+                  listing={item}
+                  index={idx}
+                  onSelect={(l) => router.push(`/listings/${l.id}`)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+    </motion.div>
+  );
+}

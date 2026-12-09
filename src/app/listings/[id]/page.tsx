@@ -3,7 +3,8 @@
 import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowLeft, MapPin, Phone, User as UserIcon, Loader2 } from "lucide-react";
+import { ArrowLeft, MapPin, Phone, User as UserIcon, Loader2, ShieldCheck, Lock } from "lucide-react";
+import { getPlanConfig } from "@/lib/plans";
 import type { ListingWithDetails } from "@/types/database";
 
 export default function ListingDetailPage({
@@ -14,6 +15,7 @@ export default function ListingDetailPage({
   const { id } = use(params);
   const router = useRouter();
   const [listing, setListing] = useState<ListingWithDetails | null>(null);
+  const [limitError, setLimitError] = useState<string | null>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -22,6 +24,16 @@ export default function ListingDetailPage({
     async function load() {
       try {
         const res = await fetch(`/api/listings/${id}`);
+        if (res.status === 403) {
+          const json = await res.json().catch(() => ({}));
+          if (!cancelled) {
+            setLimitError(
+              json.error ||
+                "Достигнут недельный лимит просмотров на тарифе Free."
+            );
+          }
+          return;
+        }
         if (res.ok) {
           const json = await res.json();
           if (!cancelled && json.listing) {
@@ -42,6 +54,31 @@ export default function ListingDetailPage({
     return (
       <div className="min-h-dvh flex items-center justify-center">
         <Loader2 className="size-[26px] animate-spin text-[#007de4]" />
+      </div>
+    );
+  }
+
+  if (limitError) {
+    return (
+      <div className="min-h-dvh px-[19px] flex flex-col items-center justify-center text-center gap-[14px]">
+        <div className="bg-white rounded-[28px] p-[24px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] max-w-[340px]">
+          <div className="size-[56px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
+            <Lock className="size-[24px]" />
+          </div>
+          <p className="text-[16px] font-semibold text-[#323232]">
+            Лимит просмотров исчерпан
+          </p>
+          <p className="text-[13px] text-[#8a94a6] leading-[1.45]">
+            {limitError}
+          </p>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="w-full h-[44px] rounded-full bg-[#007de4] text-white text-[14px] font-medium"
+          >
+            Назад
+          </button>
+        </div>
       </div>
     );
   }
@@ -160,10 +197,18 @@ export default function ListingDetailPage({
           </p>
         </div>
 
-        {/* Author Card */}
+        {/* Author Card (clickable -> opens /users/[id]) */}
         <div className="bg-white rounded-[24px] p-[14px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-          <div className="flex items-center gap-[10px]">
-            <div className="size-[42px] rounded-full bg-[#deeaff] flex items-center justify-center text-[#007de4] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => {
+              if (listing.author?.id) {
+                router.push(`/users/${listing.author.id}`);
+              }
+            }}
+            className="flex items-center gap-[10px] text-left min-w-0"
+          >
+            <div className="size-[42px] rounded-full bg-[#deeaff] flex items-center justify-center text-[#007de4] overflow-hidden shrink-0">
               {listing.author?.avatar_url ? (
                 <img
                   src={listing.author.avatar_url}
@@ -174,15 +219,23 @@ export default function ListingDetailPage({
                 <UserIcon className="size-[19px]" />
               )}
             </div>
-            <div>
-              <p className="text-[14px] font-medium text-[#323232]">
-                {listing.author?.full_name || "Пользователь"}
-              </p>
-              <p className="text-[11px] text-[#8a94a6]">
-                {listing.author?.city || listing.location || "На сайте"}
+            <div className="min-w-0">
+              <div className="flex items-center gap-[5px]">
+                <p className="text-[14px] font-medium text-[#323232] truncate">
+                  {listing.author?.full_name || "Пользователь"}
+                </p>
+                {getPlanConfig(listing.author?.plan).isVerified && (
+                  <span className="inline-flex items-center gap-[3px] px-[6px] py-[1px] rounded-full bg-[#deeaff] text-[#007de4] text-[10px] font-medium shrink-0">
+                    <ShieldCheck className="size-[10px]" />
+                    Проверен
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-[#007de4]">
+                Смотреть профиль →
               </p>
             </div>
-          </div>
+          </button>
 
           {(listing.contact_phone || listing.author?.phone) && (() => {
             const rawPhone = listing.contact_phone || listing.author?.phone || "";

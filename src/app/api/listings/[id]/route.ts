@@ -1,7 +1,8 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { updateListingSchema } from "@/lib/validations/listing";
 import { badRequest, notFound, ok, serverError, unauthorized } from "@/lib/api/response";
+import { getPlanConfig } from "@/lib/plans";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -15,7 +16,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
       `
       *,
       category:categories(id, slug, name, icon),
-      author:profiles(id, full_name, avatar_url, phone, city)
+      author:profiles(id, full_name, avatar_url, phone, city, plan)
       `
     )
     .eq("id", id)
@@ -23,6 +24,46 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
   if (error || !data) {
     return notFound("Объявление не найдено");
+  }
+
+  // Enforce Free plan weekly views limit (10 unique listings / 7 days)
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user && data.user_id !== user.id) {
+    const { data: viewerProfile } = await supabase
+      .from("profiles")
+      .select("plan")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const plan = getPlanConfig(viewerProfile?.plan);
+    if (plan.weeklyViewsLimit !== null) {
+      const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      const { data: recentViews } = await supabase
+        .from("listing_views")
+        .select("listing_id")
+        .eq("viewer_id", user.id)
+        .gte("viewed_at", weekAgo);
+
+      const uniqueIds = new Set((recentViews ?? []).map((v) => v.listing_id));
+      if (!uniqueIds.has(id)) {
+        if (uniqueIds.size >= plan.weeklyViewsLimit) {
+          return NextResponse.json(
+            {
+              error: `Вы достигли недельного лимита просмотров (${plan.weeklyViewsLimit}/нед) на тарифе Free. Перейдите на Pro или Max для безлимитного просмотра.`,
+              limitReached: true,
+            },
+            { status: 403 }
+          );
+        }
+        await supabase.from("listing_views").insert({
+          viewer_id: user.id,
+          listing_id: id,
+        });
+      }
+    }
   }
 
   return ok({ listing: data });
@@ -38,6 +79,19 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
   if (!user) {
     return unauthorized();
+  }
+
+  const { data: profileRow } = await supabase
+    .from("profiles")
+    .select("plan")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!getPlanConfig(profileRow?.plan).canEditOrDelete) {
+    return NextResponse.json(
+      { error: "На тарифе Free редактирование недоступно. Перейдите на Pro или Max." },
+      { status: 403 }
+    );
   }
 
   let body: unknown;
@@ -83,6 +137,19 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
 
   if (!user) {
     return unauthorized();
+  }
+
+  const { data: profileRow } = await supabase
+    .from("profiles")
+    .select("plan")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!getPlanConfig(profileRow?.plan).canEditOrDelete) {
+    return NextResponse.json(
+      { error: "На тарифе Free редактирование недоступно. Перейдите на Pro или Max." },
+      { status: 403 }
+    );
   }
 
   const { error } = await supabase

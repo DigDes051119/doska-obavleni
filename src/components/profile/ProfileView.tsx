@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Check, Loader2, Camera } from "lucide-react";
+import { Check, Loader2, Camera, ShieldCheck, Crown, ChevronRight } from "lucide-react";
 import {
   UiconEnvelope,
   UiconMarker,
@@ -13,6 +13,8 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { convertToWebp } from "@/lib/image/toWebp";
 import { ProfileSkeleton } from "@/components/ui/Skeletons";
+import { TariffsModal } from "./TariffsModal";
+import { getPlanConfig } from "@/lib/plans";
 import type { Profile } from "@/types/database";
 
 export function ProfileView() {
@@ -25,6 +27,7 @@ export function ProfileView() {
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [isTariffsOpen, setIsTariffsOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -227,13 +230,52 @@ export function ProfileView() {
               />
             </label>
 
-            <h2 className="mt-[12px] text-[20px] font-semibold text-[#323232] leading-tight">
-              {fullName || "Пользователь"}
-            </h2>
+            <div className="mt-[12px] flex items-center gap-[6px]">
+              <h2 className="text-[20px] font-semibold text-[#323232] leading-tight">
+                {fullName || "Пользователь"}
+              </h2>
+              {getPlanConfig(profile.plan).isVerified && (
+                <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[11px] font-medium">
+                  <ShieldCheck className="size-[12px]" />
+                  Проверен
+                </span>
+              )}
+            </div>
             <p className="mt-[2px] text-[13px] text-[#8a94a6]">
               {profile.email}
             </p>
           </div>
+
+          {/* Current Tariff Banner */}
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.98 }}
+            onClick={() => setIsTariffsOpen(true)}
+            className="w-full bg-white rounded-[24px] px-[18px] py-[14px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+          >
+            <div className="flex items-center gap-[12px]">
+              <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                <Crown className="size-[18px]" />
+              </div>
+              <div className="text-left">
+                <p className="text-[14px] font-semibold text-[#323232]">
+                  Тариф {getPlanConfig(profile.plan).name}
+                </p>
+                <p className="text-[12px] text-[#8a94a6]">
+                  {profile.plan === "max"
+                    ? "Всё безлимитно"
+                    : "Посмотреть тарифы и лимиты"}
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="size-[18px] text-[#8a94a6]" />
+          </motion.button>
+
+          <TariffsModal
+            isOpen={isTariffsOpen}
+            currentPlan={profile.plan ?? "free"}
+            onClose={() => setIsTariffsOpen(false)}
+          />
 
           {/* Telegram / iOS Grouped Settings Card */}
           <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
