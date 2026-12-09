@@ -24,11 +24,11 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
     maxTotalListings: 3,
     maxPhotos: 3,
     canEditOrDelete: false,
-    weeklyViewsLimit: 10,
+    weeklyViewsLimit: null,
     isVerified: false,
     features: [
       "До 2 объявлений и 1 услуги (до 3 фото)",
-      "До 10 просмотров деталей объявлений в неделю",
+      "Безлимитные просмотры деталей объявлений",
       "Удаление карточек без сброса лимита (без редактирования)",
     ],
   },
