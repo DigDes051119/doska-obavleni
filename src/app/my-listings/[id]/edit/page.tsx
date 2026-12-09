@@ -165,12 +165,16 @@ export default function EditListingPage({
           location: location.trim() || null,
           contact_phone: contactPhone.trim() || null,
           contact_type: contactType,
-          images,
+          images: images.filter((u) => u.startsWith("http")),
         }),
       });
 
       if (res.ok) {
-        router.push("/my-listings");
+        if (typeof window !== "undefined" && window.history.length > 1) {
+          router.back();
+        } else {
+          router.push("/my-listings");
+        }
         router.refresh();
       } else if (res.status === 403) {
         const json = await res.json().catch(() => ({}));
