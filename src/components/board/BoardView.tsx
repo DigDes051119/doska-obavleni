@@ -153,7 +153,7 @@ export function BoardView({
           >
             Чистый воздух и парки
           </Link>
-          {SEO_CATEGORIES.map((cat) => {
+          {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
             const isSelected = selectedCategoryId === cat.id;
             return (
               <Link
