@@ -161,84 +161,120 @@ export function ListingDetailClient({
           </p>
         </div>
 
-        {/* Author & Contact Card */}
-        <div className="bg-white rounded-[24px] p-[14px] flex items-center justify-between gap-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-          <button
-            type="button"
-            onClick={() => {
-              if (!isAuthenticated) {
-                handleGoogleLogin();
-                return;
-              }
-              if (listing.author?.id) {
-                router.push(`/users/${listing.author.id}`);
-              }
-            }}
-            className="flex items-center gap-[10px] text-left min-w-0"
-          >
-            <div className="size-[42px] rounded-full bg-[#deeaff] flex items-center justify-center text-[#007de4] overflow-hidden shrink-0">
-              {listing.author?.avatar_url ? (
-                <img
-                  src={listing.author.avatar_url}
-                  alt={listing.author.full_name ?? "Автор"}
-                  className="size-full object-cover"
-                />
+        {/* Author & Contact Card (for ads show author + contact; for services hide author profile and show contact button only) */}
+        {listing.type === "service" ? (
+          <div className="pt-[2px]">
+            {!isAuthenticated ? (
+              <button
+                type="button"
+                onClick={handleGoogleLogin}
+                className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
+              >
+                <Lock className="size-[15px]" />
+                Войти, чтобы связаться
+              </button>
+            ) : (
+              rawPhone &&
+              (isWhatsapp ? (
+                <a
+                  href={`https://wa.me/${digits}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full h-[48px] rounded-[20px] bg-[#16a34a] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(22,163,74,0.24)] active:scale-95 transition-transform"
+                >
+                  <Phone className="size-[16px]" />
+                  Написать WhatsApp
+                </a>
               ) : (
-                <UserIcon className="size-[19px]" />
-              )}
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-[5px]">
-                <p className="text-[14px] font-medium text-[#323232] truncate">
-                  {listing.author?.full_name || "Пользователь"}
-                </p>
-                {getPlanConfig(listing.author?.plan).isVerified && (
-                  <span className="inline-flex items-center gap-[3px] px-[6px] py-[1px] rounded-full bg-[#deeaff] text-[#007de4] text-[10px] font-medium shrink-0">
-                    <ShieldCheck className="size-[10px]" />
-                    Проверен
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-[#007de4]">
-                {isAuthenticated
-                  ? "Смотреть профиль →"
-                  : "Войти для просмотра профиля →"}
-              </p>
-            </div>
-          </button>
-
-          {!isAuthenticated ? (
+                <a
+                  href={`tel:${rawPhone}`}
+                  className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
+                >
+                  <Phone className="size-[16px]" />
+                  Позвонить
+                </a>
+              ))
+            )}
+          </div>
+        ) : (
+          <div className="bg-white rounded-[24px] p-[14px] flex items-center justify-between gap-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
             <button
               type="button"
-              onClick={handleGoogleLogin}
-              className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[12px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
+              onClick={() => {
+                if (!isAuthenticated) {
+                  handleGoogleLogin();
+                  return;
+                }
+                if (listing.author?.id) {
+                  router.push(`/users/${listing.author.id}`);
+                }
+              }}
+              className="flex items-center gap-[10px] text-left min-w-0"
             >
-              <Lock className="size-[13px]" />
-              Войти, чтобы связаться
+              <div className="size-[42px] rounded-full bg-[#deeaff] flex items-center justify-center text-[#007de4] overflow-hidden shrink-0">
+                {listing.author?.avatar_url ? (
+                  <img
+                    src={listing.author.avatar_url}
+                    alt={listing.author.full_name ?? "Автор"}
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <UserIcon className="size-[19px]" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-[5px]">
+                  <p className="text-[14px] font-medium text-[#323232] truncate">
+                    {listing.author?.full_name || "Пользователь"}
+                  </p>
+                  {getPlanConfig(listing.author?.plan).isVerified && (
+                    <span className="inline-flex items-center gap-[3px] px-[6px] py-[1px] rounded-full bg-[#deeaff] text-[#007de4] text-[10px] font-medium shrink-0">
+                      <ShieldCheck className="size-[10px]" />
+                      Проверен
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-[#007de4]">
+                  {isAuthenticated
+                    ? "Смотреть профиль →"
+                    : "Войти для просмотра профиля →"}
+                </p>
+              </div>
             </button>
-          ) : (
-            rawPhone &&
-            (isWhatsapp ? (
-              <a
-                href={`https://wa.me/${digits}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[13px] font-medium flex items-center gap-[6px] shrink-0"
+
+            {!isAuthenticated ? (
+              <button
+                type="button"
+                onClick={handleGoogleLogin}
+                className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[12px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
               >
-                <Phone className="size-[14px]" />
-                WhatsApp
-              </a>
+                <Lock className="size-[13px]" />
+                Войти, чтобы связаться
+              </button>
             ) : (
-              <a
-                href={`tel:${rawPhone}`}
-                className="h-[40px] px-[16px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px] shrink-0"
-              >
-                <Phone className="size-[14px]" />
-                Позвонить
-              </a>
-            ))
-          )}
-        </div>
+              rawPhone &&
+              (isWhatsapp ? (
+                <a
+                  href={`https://wa.me/${digits}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[13px] font-medium flex items-center gap-[6px] shrink-0"
+                >
+                  <Phone className="size-[14px]" />
+                  WhatsApp
+                </a>
+              ) : (
+                <a
+                  href={`tel:${rawPhone}`}
+                  className="h-[40px] px-[16px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px] shrink-0"
+                >
+                  <Phone className="size-[14px]" />
+                  Позвонить
+                </a>
+              ))
+            )}
+          </div>
+        )}
       </main>
     </motion.div>
   );
