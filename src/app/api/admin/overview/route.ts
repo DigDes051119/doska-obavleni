@@ -27,8 +27,10 @@ export async function GET() {
     }
   }
 
-  const [usersRes, listingsRes, viewsRes] = await Promise.all([
+  const since30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const [usersRes, visitsRes, listingsRes, viewsRes] = await Promise.all([
     supabase.rpc("admin_get_users", { p_secret: ADMIN_DB_SECRET }),
+    supabase.rpc("admin_get_visits", { p_secret: ADMIN_DB_SECRET, p_since: since30 }),
     supabase
       .from("listings")
       .select("id, type, status, location, created_at, category:categories(name)"),
@@ -112,7 +114,67 @@ export async function GET() {
     });
   }
 
+  // Site traffic (last 30 days)
+  const visits = (visitsRes.data ?? []) as Array<{
+    visitor_id: string;
+    path: string;
+    device: string;
+    os: string;
+    browser: string;
+    referrer: string | null;
+    created_at: string;
+  }>;
+
+  const countBy = (key: "device" | "os" | "browser" | "path" | "referrer", unique = true) => {
+    const map = new Map<string, Set<string> | number>();
+    for (const v of visits) {
+      const k = (v[key] as string | null) || (key === "referrer" ? "Прямой заход" : "—");
+      if (unique) {
+        const s = (map.get(k) as Set<string>) ?? new Set<string>();
+        s.add(v.visitor_id);
+        map.set(k, s);
+      } else {
+        map.set(k, ((map.get(k) as number) ?? 0) + 1);
+      }
+    }
+    return Array.from(map.entries())
+      .map(([name, val]) => ({ name, count: typeof val === "number" ? val : val.size }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 6);
+  };
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const uniq = (arr: typeof visits) => new Set(arr.map((v) => v.visitor_id)).size;
+
+  const dailyVisits: { label: string; visitors: number; views: number }[] = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const dayVisits = visits.filter((v) => v.created_at.slice(0, 10) === key);
+    dailyVisits.push({
+      label: d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" }),
+      visitors: uniq(dayVisits),
+      views: dayVisits.length,
+    });
+  }
+
+  const traffic = {
+    visitorsToday: uniq(visits.filter((v) => v.created_at.slice(0, 10) === todayKey)),
+    visitors7d: uniq(visits.filter((v) => new Date(v.created_at).getTime() >= weekAgo)),
+    visitors30d: uniq(visits),
+    pageviews30d: visits.length,
+    devices: countBy("device"),
+    os: countBy("os"),
+    browsers: countBy("browser"),
+    topPages: countBy("path", false),
+    referrers: countBy("referrer"),
+    dailyVisits,
+  };
+
   const analytics = {
+    traffic,
     totalUsers: users.length,
     freeUsers: users.filter((u) => !u.plan || u.plan === "free").length,
     proUsers: users.filter((u) => u.plan === "pro").length,

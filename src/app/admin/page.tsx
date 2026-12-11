@@ -12,12 +12,62 @@ import {
   Loader2,
   RefreshCw,
   Lock,
+  BarChart3,
+  Smartphone,
+  Tablet,
+  Monitor,
+  Globe,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { UiconEnvelope, UiconUser } from "@/components/ui/Uicons";
 import type { UserPlan } from "@/types/database";
 
+type Bucket = { name: string; count: number };
+
+interface TrafficStats {
+  visitorsToday: number;
+  visitors7d: number;
+  visitors30d: number;
+  pageviews30d: number;
+  devices: Bucket[];
+  os: Bucket[];
+  browsers: Bucket[];
+  topPages: Bucket[];
+  referrers: Bucket[];
+  dailyVisits: { label: string; visitors: number; views: number }[];
+}
+
+const DEVICE_LABELS: Record<string, string> = {
+  mobile: "Телефон",
+  tablet: "Планшет",
+  desktop: "Компьютер",
+};
+
+function BarList({ title, items, labelMap }: { title: string; items: Bucket[]; labelMap?: Record<string, string> }) {
+  if (items.length === 0) return null;
+  const max = items[0]?.count || 1;
+  return (
+    <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+      <h2 className="text-[14px] font-semibold text-[#323232]">{title}</h2>
+      <div className="space-y-[8px]">
+        {items.map((it) => (
+          <div key={it.name} className="space-y-[3px]">
+            <div className="flex items-center justify-between gap-[8px] text-[12px]">
+              <span className="text-[#323232] truncate">{labelMap?.[it.name] ?? it.name}</span>
+              <span className="font-semibold text-[#007de4] shrink-0">{it.count}</span>
+            </div>
+            <div className="h-[6px] w-full rounded-full bg-[#f0f4fa] overflow-hidden">
+              <div style={{ width: `${Math.round((it.count / max) * 100)}%` }} className="h-full rounded-full bg-[#007de4]" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 interface AdminAnalytics {
+  traffic?: TrafficStats;
   totalUsers: number;
   freeUsers: number;
   proUsers: number;
@@ -58,6 +108,7 @@ export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [tab, setTab] = useState<"analytics" | "users">("analytics");
 
   async function handlePasswordLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -219,7 +270,7 @@ export default function AdminPage() {
       initial={{ opacity: 0, filter: "blur(6px)" }}
       animate={{ opacity: 1, filter: "blur(0px)" }}
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-      className="min-h-dvh pb-[40px]"
+      className="min-h-dvh pb-[110px]"
     >
       {/* Top Bar */}
       <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center justify-between">
@@ -227,7 +278,9 @@ export default function AdminPage() {
           <h1 className="text-[20px] font-semibold text-[#323232] leading-tight">
             Kido Admin
           </h1>
-          <p className="text-[12px] text-[#8a94a6]">Аналитика и подписки</p>
+          <p className="text-[12px] text-[#8a94a6]">
+            {tab === "analytics" ? "Аналитика и посещаемость" : `Пользователи • ${users.length}`}
+          </p>
         </div>
         <motion.button
           type="button"
@@ -241,9 +294,82 @@ export default function AdminPage() {
       </header>
 
       <main className="px-[19px] space-y-[14px]">
-        {/* Analytics 2x2 Grid */}
-        {analytics && (
+        {/* Analytics Tab */}
+        {tab === "analytics" && analytics && (
           <>
+            {analytics.traffic && (
+              <>
+                <div className="bg-white rounded-[24px] p-[16px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+                  <div className="flex items-center gap-[8px]">
+                    <div className="size-[30px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center">
+                      <Globe className="size-[15px]" />
+                    </div>
+                    <h2 className="text-[14px] font-semibold text-[#323232]">Посещаемость сайта</h2>
+                  </div>
+                  <div className="grid grid-cols-2 gap-[8px]">
+                    {[
+                      { label: "Сегодня", value: analytics.traffic.visitorsToday },
+                      { label: "За 7 дней", value: analytics.traffic.visitors7d },
+                      { label: "За 30 дней", value: analytics.traffic.visitors30d },
+                      { label: "Просмотров страниц", value: analytics.traffic.pageviews30d },
+                    ].map((s) => (
+                      <div key={s.label} className="bg-[#f4f7fc] rounded-[18px] p-[12px]">
+                        <p className="text-[20px] font-semibold text-[#323232] leading-none">{s.value}</p>
+                        <p className="text-[11px] text-[#8a94a6] mt-[4px]">{s.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-[#8a94a6]">Уникальные посетители по устройству (просмотры — за 30 дней)</p>
+                </div>
+
+                <div className="bg-white rounded-[24px] p-[16px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-[14px] font-semibold text-[#323232]">Посетители за 7 дней</h2>
+                    <span className="text-[11px] text-[#8a94a6]">уникальные</span>
+                  </div>
+                  <div className="flex items-end justify-between gap-[6px] h-[90px] pt-[6px]">
+                    {analytics.traffic.dailyVisits.map((day) => {
+                      const maxVal = Math.max(1, ...analytics.traffic!.dailyVisits.map((d) => d.visitors));
+                      const h = Math.max(8, Math.round((day.visitors / maxVal) * 100));
+                      return (
+                        <div key={day.label} className="flex-1 flex flex-col items-center gap-[4px] h-full justify-end">
+                          <span className="text-[9px] font-semibold text-[#007de4]">{day.visitors}</span>
+                          <div style={{ height: `${h}%` }} className="w-full max-w-[26px] rounded-t-[8px] bg-[#007de4]/85" />
+                          <span className="text-[9px] text-[#8a94a6]">{day.label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {analytics.traffic.devices.length > 0 && (
+                  <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+                    <h2 className="text-[14px] font-semibold text-[#323232]">Устройства</h2>
+                    <div className="grid grid-cols-3 gap-[8px]">
+                      {(["mobile", "tablet", "desktop"] as const).map((d) => {
+                        const Icon = d === "mobile" ? Smartphone : d === "tablet" ? Tablet : Monitor;
+                        const count = analytics.traffic!.devices.find((x) => x.name === d)?.count ?? 0;
+                        const total = analytics.traffic!.devices.reduce((s, x) => s + x.count, 0) || 1;
+                        return (
+                          <div key={d} className="bg-[#f4f7fc] rounded-[18px] p-[10px] text-center">
+                            <Icon className="size-[18px] text-[#007de4] mx-auto" />
+                            <p className="text-[16px] font-semibold text-[#323232] mt-[4px]">{Math.round((count / total) * 100)}%</p>
+                            <p className="text-[10px] text-[#8a94a6]">{DEVICE_LABELS[d]} • {count}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <BarList title="Операционные системы" items={analytics.traffic.os} />
+                <BarList title="Браузеры и приложения" items={analytics.traffic.browsers} />
+                <BarList title="Источники переходов" items={analytics.traffic.referrers} />
+                <BarList title="Популярные страницы" items={analytics.traffic.topPages} />
+              </>
+            )}
+
+            <h2 className="text-[13px] font-semibold text-[#6b7688] pt-[4px] px-[4px]">Контент и пользователи</h2>
             <div className="grid grid-cols-2 gap-[8px]">
               <div className="bg-white rounded-[24px] p-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                 <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[10px]">
@@ -393,6 +519,8 @@ export default function AdminPage() {
           </>
         )}
 
+        {tab === "users" && (
+        <>
         {/* Search Users */}
         <div className="h-[44px] bg-white rounded-full px-[14px] flex items-center gap-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
           <Search className="size-[16px] text-[#8a94a6] shrink-0" />
@@ -469,7 +597,46 @@ export default function AdminPage() {
             </div>
           ))}
         </div>
+        </>
+        )}
       </main>
+
+      {/* Admin Bottom Bar */}
+      <nav
+        aria-label="Навигация админки"
+        className="fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[260px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
+      >
+        {([
+          { id: "analytics", label: "Аналитика", Icon: BarChart3 },
+          { id: "users", label: "Пользователи", Icon: Users },
+        ] as const).map(({ id, label, Icon }) => {
+          const isActive = tab === id;
+          return (
+            <motion.button
+              key={id}
+              type="button"
+              whileTap={{ scale: 0.94 }}
+              onClick={() => {
+                setTab(id);
+                window.scrollTo({ top: 0 });
+              }}
+              className={`relative flex-1 rounded-[52px] py-[13px] flex items-center justify-center gap-[6px] text-[13px] transition-colors ${
+                isActive ? "text-white" : "text-[#323232]"
+              }`}
+            >
+              {isActive && (
+                <motion.div
+                  layoutId="admin-nav-pill"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 bg-[#007de4] rounded-[52px] -z-10"
+                />
+              )}
+              <Icon className="size-[17px] shrink-0" />
+              <span className="leading-none">{label}</span>
+            </motion.button>
+          );
+        })}
+      </nav>
     </motion.div>
   );
 }

@@ -1,0 +1,75 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+
+function detect(ua: string) {
+  const isTablet = /iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua);
+  const isMobile = !isTablet && /Mobi|iPhone|iPod|Android|IEMobile|Opera Mini/i.test(ua);
+  const device = isTablet ? "tablet" : isMobile ? "mobile" : "desktop";
+
+  let os = "Другая";
+  if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+  else if (/Android/i.test(ua)) os = "Android";
+  else if (/Windows/i.test(ua)) os = "Windows";
+  else if (/Mac OS X|Macintosh/i.test(ua)) os = "macOS";
+  else if (/Linux/i.test(ua)) os = "Linux";
+
+  let browser = "Другой";
+  if (/Instagram/i.test(ua)) browser = "Instagram";
+  else if (/Threads|Barcelona/i.test(ua)) browser = "Threads";
+  else if (/FBAN|FBAV/i.test(ua)) browser = "Facebook";
+  else if (/Telegram/i.test(ua)) browser = "Telegram";
+  else if (/YaBrowser/i.test(ua)) browser = "Яндекс";
+  else if (/Edg\//i.test(ua)) browser = "Edge";
+  else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
+  else if (/SamsungBrowser/i.test(ua)) browser = "Samsung";
+  else if (/CriOS|Chrome/i.test(ua)) browser = "Chrome";
+  else if (/FxiOS|Firefox/i.test(ua)) browser = "Firefox";
+  else if (/Safari/i.test(ua)) browser = "Safari";
+
+  return { device, os, browser };
+}
+
+export function VisitTracker() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!pathname || pathname.startsWith("/admin")) return;
+    if (typeof window === "undefined") return;
+    if (window.location.hostname.startsWith("admin.")) return;
+    if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+
+    let visitorId = window.localStorage.getItem("kido_vid");
+    if (!visitorId) {
+      visitorId =
+        (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`).slice(0, 64);
+      window.localStorage.setItem("kido_vid", visitorId);
+    }
+
+    const { device, os, browser } = detect(navigator.userAgent);
+    let referrer: string | null = null;
+    try {
+      if (document.referrer && new URL(document.referrer).host !== window.location.host) {
+        referrer = new URL(document.referrer).host.slice(0, 300);
+      }
+    } catch {
+      referrer = null;
+    }
+
+    createClient()
+      .from("page_visits")
+      .insert({
+        visitor_id: visitorId,
+        path: pathname.slice(0, 300),
+        device,
+        os,
+        browser,
+        referrer,
+      })
+      .then(() => {});
+  }, [pathname]);
+
+  return null;
+}

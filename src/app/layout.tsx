@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
 import { SITE_NAME, SITE_URL, safeJsonLd } from "@/lib/seo";
+import { VisitTracker } from "@/components/analytics/VisitTracker";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -122,6 +123,7 @@ export default function RootLayout({
         <div className="relative w-full max-w-[393px] min-h-dvh bg-[#e9f0fb] overflow-x-hidden">
           {children}
         </div>
+        <VisitTracker />
       </body>
     </html>
   );
