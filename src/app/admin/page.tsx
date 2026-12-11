@@ -266,6 +266,7 @@ export default function AdminPage() {
   }
 
   return (
+    <>
     <motion.div
       initial={{ opacity: 0, filter: "blur(6px)" }}
       animate={{ opacity: 1, filter: "blur(0px)" }}
@@ -600,8 +601,9 @@ export default function AdminPage() {
         </>
         )}
       </main>
+    </motion.div>
 
-      {/* Admin Bottom Bar */}
+      {/* Admin Bottom Bar (outside motion.div so position:fixed is anchored to viewport) */}
       <nav
         aria-label="Навигация админки"
         className="fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[260px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
@@ -637,6 +639,6 @@ export default function AdminPage() {
           );
         })}
       </nav>
-    </motion.div>
+    </>
   );
 }
