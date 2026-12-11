@@ -141,44 +141,40 @@ export function BoardView({
         hasActiveFilters={selectedCategoryId !== null || sortOrder !== "newest"}
       />
 
-      {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px], top-[85px], rounded-t-[28px] scroll viewport) */}
-      <main className="mt-[85px] mx-[19px] h-[calc(100dvh-85px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px]">
-        <nav
-          aria-label="Разделы Kido Desk в Бишкеке"
-          className="flex items-center gap-[6px] overflow-x-auto no-scrollbar pb-[10px]"
-        >
-          <Link
-            href="/map"
-            className="px-[12px] py-[6px] rounded-full bg-[#deeaff] text-[#007de4] text-[12px] font-medium whitespace-nowrap shrink-0"
-          >
-            Чистый воздух и парки
-          </Link>
-          {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
-            const isSelected = selectedCategoryId === cat.id;
-            return (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (isSelected) {
-                    setSelectedCategoryId(null);
-                  } else {
-                    setActiveType(cat.type);
-                    setSelectedCategoryId(cat.id);
-                  }
-                }}
-                className={`px-[12px] py-[6px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors ${
-                  isSelected
-                    ? "bg-[#007de4] text-white"
-                    : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
-                }`}
-              >
-                {cat.name}
-              </Link>
-            );
-          })}
-        </nav>
+      {/* Fixed Horizontal Category Pills under TopHeader (for both Ads and Services) */}
+      <nav
+        aria-label="Разделы Kido Desk в Бишкеке"
+        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[393px] z-20 bg-[#e9f0fb] px-[19px] pt-[6px] pb-[8px] flex items-center gap-[6px] overflow-x-auto no-scrollbar"
+      >
+        {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
+          const isSelected = selectedCategoryId === cat.id;
+          return (
+            <Link
+              key={cat.slug}
+              href={`/category/${cat.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                if (isSelected) {
+                  setSelectedCategoryId(null);
+                } else {
+                  setActiveType(cat.type);
+                  setSelectedCategoryId(cat.id);
+                }
+              }}
+              className={`px-[12px] py-[6px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                isSelected
+                  ? "bg-[#007de4] text-white"
+                  : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+              }`}
+            >
+              {cat.name}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px], top-[116px], rounded-t-[28px] scroll viewport) */}
+      <main className="mt-[116px] mx-[19px] h-[calc(100dvh-116px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px]">
 
         {isLoading ? (
           <BoardSkeleton />
