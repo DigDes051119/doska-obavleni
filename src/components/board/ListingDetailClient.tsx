@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -59,6 +59,29 @@ export function ListingDetailClient({
   const rawPhone = listing.contact_phone || listing.author?.phone || "";
   const digits = rawPhone.replace(/\D/g, "");
   const isWhatsapp = listing.contact_type === "whatsapp";
+
+  const rawIg = listing.author?.instagram_url?.trim() || "";
+  const igHref = rawIg
+    ? rawIg.startsWith("http")
+      ? rawIg
+      : `https://instagram.com/${rawIg.replace(/^@/, "")}`
+    : "";
+
+  useEffect(() => {
+    fetch(`/api/listings/${listing.id}/metric`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ metric: "view" }),
+    }).catch(() => {});
+  }, [listing.id]);
+
+  function trackContactClick() {
+    fetch(`/api/listings/${listing.id}/metric`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ metric: "contact_click" }),
+    }).catch(() => {});
+  }
 
   return (
     <motion.div
@@ -156,6 +179,25 @@ export function ListingDetailClient({
             </div>
           )}
 
+          {listing.type === "service" && listing.home_visit && (
+            <div className="inline-flex items-center gap-[5px] px-[10px] py-[4px] rounded-full bg-[#e8f8ee] text-[#15803d] text-[11px] font-medium">
+              Возможен выезд на дом
+            </div>
+          )}
+
+          {igHref && getPlanConfig(listing.author?.plan).canAddSocialLink && (
+            <div>
+              <a
+                href={igHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full bg-[#f4f7fc] text-[#007de4] text-[12px] font-medium"
+              >
+                Instagram: {rawIg.startsWith("http") ? "профиль" : `@${rawIg.replace(/^@/, "")}`}
+              </a>
+            </div>
+          )}
+
           <p className="text-[14px] leading-[1.45] text-[#323232] whitespace-pre-line">
             {listing.description}
           </p>
@@ -180,6 +222,7 @@ export function ListingDetailClient({
                   href={`https://wa.me/${digits}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={trackContactClick}
                   className="w-full h-[48px] rounded-[20px] bg-[#16a34a] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(22,163,74,0.24)] active:scale-95 transition-transform"
                 >
                   <Phone className="size-[16px]" />
@@ -188,6 +231,7 @@ export function ListingDetailClient({
               ) : (
                 <a
                   href={`tel:${rawPhone}`}
+                  onClick={trackContactClick}
                   className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
                 >
                   <Phone className="size-[16px]" />

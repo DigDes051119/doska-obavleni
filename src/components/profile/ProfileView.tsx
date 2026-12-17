@@ -24,6 +24,7 @@ export function ProfileView() {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
+  const [instagramUrl, setInstagramUrl] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -46,6 +47,7 @@ export function ProfileView() {
             setFullName(json.profile.full_name ?? "");
             setPhone(json.profile.phone ?? "");
             setCity(json.profile.city ?? "");
+            setInstagramUrl(json.profile.instagram_url ?? "");
             setAvatarUrl(json.profile.avatar_url ?? null);
             return;
           }
@@ -147,6 +149,7 @@ export function ProfileView() {
           full_name: fullName.trim() || undefined,
           phone: phone.trim() || null,
           city: city.trim() || null,
+          instagram_url: instagramUrl.trim() || null,
           avatar_url: avatarUrl,
         }),
       });
@@ -361,6 +364,21 @@ export function ProfileView() {
                 />
               </div>
             </div>
+
+            {getPlanConfig(profile.plan).canAddSocialLink && (
+              <div className="px-[16px] py-[12px] border-t border-[#f0f4fa]">
+                <label className="text-[11px] font-medium text-[#8a94a6] block mb-[2px]">
+                  Instagram (для клиентов)
+                </label>
+                <input
+                  type="text"
+                  value={instagramUrl}
+                  onChange={(e) => setInstagramUrl(e.target.value)}
+                  placeholder="@username или ссылка"
+                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                />
+              </div>
+            )}
           </div>
 
           {/* Save & Logout Actions */}

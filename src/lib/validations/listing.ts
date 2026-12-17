@@ -83,6 +83,7 @@ export const createListingSchema = z.object({
     .max(8, "Максимум 8 фотографий")
     .default([]),
   status: listingStatusSchema.default("active"),
+  home_visit: z.boolean().optional().default(false),
 });
 
 export const updateListingSchema = createListingSchema.partial();
@@ -102,5 +103,7 @@ export const updateProfileSchema = z.object({
   full_name: z.string().trim().min(1).max(100).optional(),
   phone: phoneSchema,
   city: z.string().trim().max(80).nullable().optional(),
+  instagram_url: z.string().trim().max(160).nullable().optional(),
+  address_2gis: z.string().trim().max(250).nullable().optional(),
   avatar_url: avatarUrlSchema.nullable().optional(),
 });

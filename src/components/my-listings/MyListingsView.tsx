@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Archive, Trash2, CheckCircle2, Pencil } from "lucide-react";
+import { Archive, Trash2, CheckCircle2, Pencil, Eye, Phone } from "lucide-react";
 import { UiconEnvelope, UiconPlus } from "@/components/ui/Uicons";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
@@ -237,6 +237,18 @@ export function MyListingsView() {
                     "Договорная"
                   )}
                 </p>
+                {((item.views_count ?? 0) > 0 || (item.contact_clicks ?? 0) > 0) && (
+                  <div className="flex items-center gap-[10px] text-[11px] text-[#8a94a6] mt-[4px]">
+                    <span className="inline-flex items-center gap-[3px]">
+                      <Eye className="size-[11px]" />
+                      {item.views_count ?? 0}
+                    </span>
+                    <span className="inline-flex items-center gap-[3px]">
+                      <Phone className="size-[11px]" />
+                      {item.contact_clicks ?? 0}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 

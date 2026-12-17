@@ -5,9 +5,9 @@ import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 import { getPlanConfig } from "@/lib/plans";
 
 const PUBLIC_LISTING_SELECT = `
-  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, created_at, updated_at,
+  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, views_count, contact_clicks, created_at, updated_at,
   category:categories(id, slug, name, icon),
-  author:profiles(id, full_name, avatar_url, city, plan)
+  author:profiles(id, full_name, avatar_url, city, instagram_url, address_2gis, plan)
 `;
 
 export async function GET(request: NextRequest) {
@@ -55,8 +55,22 @@ export async function GET(request: NextRequest) {
     return serverError("Не удалось загрузить объявления");
   }
 
+  const rawListings = (data ?? []) as unknown as Array<{
+    author?: { plan?: string | null } | Array<{ plan?: string | null }> | null;
+    [key: string]: unknown;
+  }>;
+
+  const sortedListings =
+    sort === "newest"
+      ? [...rawListings].sort((a, b) => {
+          const planA = Array.isArray(a.author) ? a.author[0]?.plan : a.author?.plan;
+          const planB = Array.isArray(b.author) ? b.author[0]?.plan : b.author?.plan;
+          return getPlanConfig(planB).priorityWeight - getPlanConfig(planA).priorityWeight;
+        })
+      : rawListings;
+
   return ok({
-    listings: data ?? [],
+    listings: sortedListings,
     pagination: {
       page,
       limit,

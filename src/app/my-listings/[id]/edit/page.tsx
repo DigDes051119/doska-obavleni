@@ -51,6 +51,7 @@ export default function EditListingPage({
   const [contactPhone, setContactPhone] = useState("");
   const [contactType, setContactType] = useState<"phone" | "whatsapp">("whatsapp");
   const [description, setDescription] = useState("");
+  const [homeVisit, setHomeVisit] = useState(false);
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -80,6 +81,7 @@ export default function EditListingPage({
         setContactPhone(listing.contact_phone ?? "");
         setContactType(listing.contact_type === "phone" ? "phone" : "whatsapp");
         setDescription(listing.description ?? "");
+        setHomeVisit(Boolean(listing.home_visit));
         setImages(Array.isArray(listing.images) ? listing.images : []);
         if (listing.category_id) {
           setCategoryId(Number(listing.category_id));
@@ -165,6 +167,7 @@ export default function EditListingPage({
           location: location.trim() || null,
           contact_phone: contactPhone.trim() || null,
           contact_type: contactType,
+          home_visit: type === "service" ? homeVisit : false,
           images: images.filter((u) => u.startsWith("http")),
         }),
       });
@@ -359,6 +362,20 @@ export default function EditListingPage({
               className="w-full rounded-[16px] bg-[#f4f7fc] p-[14px] text-[14px] text-[#323232] outline-none resize-none"
             />
           </div>
+
+          {type === "service" && (
+            <label className="flex items-center justify-between px-[14px] py-[12px] rounded-[16px] bg-[#f4f7fc] cursor-pointer">
+              <span className="text-[14px] font-medium text-[#323232]">
+                Возможен выезд на дом
+              </span>
+              <input
+                type="checkbox"
+                checked={homeVisit}
+                onChange={(e) => setHomeVisit(e.target.checked)}
+                className="size-[18px] accent-[#007de4]"
+              />
+            </label>
+          )}
 
           {/* Photos */}
           <div>

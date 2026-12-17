@@ -46,6 +46,7 @@ export default function NewListingPage() {
   const [contactPhone, setContactPhone] = useState("");
   const [contactType, setContactType] = useState<"phone" | "whatsapp">("whatsapp");
   const [description, setDescription] = useState("");
+  const [homeVisit, setHomeVisit] = useState(false);
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -135,6 +136,7 @@ export default function NewListingPage() {
         contact_type: contactType,
         images: images.filter((u) => u.startsWith("http")),
         status,
+        home_visit: type === "service" ? homeVisit : false,
       };
 
       const res = await fetch("/api/listings", {

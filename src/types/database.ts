@@ -9,6 +9,8 @@ export interface Profile {
   avatar_url: string | null;
   phone: string | null;
   city: string | null;
+  instagram_url?: string | null;
+  address_2gis?: string | null;
   plan?: UserPlan;
   created_at: string;
   updated_at: string;
@@ -37,11 +39,14 @@ export interface Listing {
   contact_type: "phone" | "whatsapp";
   images: string[];
   status: ListingStatus;
+  home_visit?: boolean;
+  views_count?: number;
+  contact_clicks?: number;
   created_at: string;
   updated_at: string;
 }
 
 export interface ListingWithDetails extends Listing {
   category: Pick<Category, "id" | "slug" | "name" | "icon"> | null;
-  author: Pick<Profile, "id" | "full_name" | "avatar_url" | "phone" | "city" | "plan"> | null;
+  author: Pick<Profile, "id" | "full_name" | "avatar_url" | "phone" | "city" | "instagram_url" | "address_2gis" | "plan"> | null;
 }

@@ -102,6 +102,23 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
           />
         </a>
 
+        {/* Top-left VIP / Home Visit Badge */}
+        {(listing.author?.plan === "max" ||
+          (listing.type === "service" && listing.home_visit)) && (
+          <div className="absolute top-[8px] left-[8px] flex flex-col gap-[4px]">
+            {listing.author?.plan === "max" && (
+              <span className="px-[8px] py-[3px] rounded-full bg-[#007de4] text-white text-[10px] font-semibold shadow-sm">
+                Рекомендуем
+              </span>
+            )}
+            {listing.type === "service" && listing.home_visit && (
+              <span className="px-[8px] py-[3px] rounded-full bg-white/95 text-[#007de4] text-[10px] font-semibold shadow-sm">
+                Выезд на дом
+              </span>
+            )}
+          </div>
+        )}
+
         {/* Bottom Carousel Indicator Bars */}
         {indicatorCount > 1 && (
           <div className="absolute bottom-[8px] left-1/2 -translate-x-1/2 w-[100px] h-[6px] flex items-center gap-[2px]">

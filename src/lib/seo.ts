@@ -13,9 +13,9 @@ const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp2aXVzemd1aHRoZWx4d3ZremtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NTIxOTEsImV4cCI6MjExMjMyODE5MX0.ww6eGSgYxuYhxh0Z385lfC-3eI6STMcVSXaWMumvJmY";
 
 export const PUBLIC_LISTING_SELECT = `
-  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, created_at, updated_at,
+  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, views_count, contact_clicks, created_at, updated_at,
   category:categories(id, slug, name, icon),
-  author:profiles(id, full_name, avatar_url, city, plan)
+  author:profiles(id, full_name, avatar_url, city, instagram_url, address_2gis, plan)
 `;
 
 export function createPublicSupabaseClient() {
@@ -223,6 +223,9 @@ export function normalizePublicListing(row: Record<string, any>): ListingWithDet
     contact_type: row.contact_type === "phone" ? "phone" : "whatsapp",
     images: Array.isArray(row.images) ? row.images : [],
     status: row.status ?? "active",
+    home_visit: Boolean(row.home_visit),
+    views_count: Number(row.views_count ?? 0),
+    contact_clicks: Number(row.contact_clicks ?? 0),
     created_at: String(row.created_at ?? ""),
     updated_at: String(row.updated_at ?? ""),
     category: rawCategory
@@ -240,6 +243,8 @@ export function normalizePublicListing(row: Record<string, any>): ListingWithDet
           avatar_url: rawAuthor.avatar_url ?? null,
           phone: rawAuthor.phone ?? null,
           city: rawAuthor.city ?? null,
+          instagram_url: rawAuthor.instagram_url ?? null,
+          address_2gis: rawAuthor.address_2gis ?? null,
           plan: rawAuthor.plan,
         }
       : null,

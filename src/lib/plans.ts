@@ -11,6 +11,12 @@ export interface PlanConfig {
   canEditOrDelete: boolean;
   weeklyViewsLimit: number | null; // null = unlimited
   isVerified: boolean;
+  canAddSocialLink: boolean;
+  hasCardStats: boolean;
+  hasHomeVisitBadge: boolean;
+  priorityWeight: number; // 0 = free, 1 = pro, 2 = max
+  hasVipBadge: boolean;
+  hasMapPin: boolean;
   features: string[];
 }
 
@@ -26,10 +32,16 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
     canEditOrDelete: false,
     weeklyViewsLimit: null,
     isVerified: false,
+    canAddSocialLink: false,
+    hasCardStats: false,
+    hasHomeVisitBadge: false,
+    priorityWeight: 0,
+    hasVipBadge: false,
+    hasMapPin: false,
     features: [
       "До 2 объявлений и 1 услуги (до 3 фото)",
       "Безлимитные просмотры деталей объявлений",
-      "Удаление карточек без сброса лимита (без редактирования)",
+      "Удаление карточек без сброса лимита",
     ],
   },
   pro: {
@@ -43,11 +55,18 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
     canEditOrDelete: true,
     weeklyViewsLimit: null,
     isVerified: true,
+    canAddSocialLink: true,
+    hasCardStats: true,
+    hasHomeVisitBadge: true,
+    priorityWeight: 1,
+    hasVipBadge: false,
+    hasMapPin: false,
     features: [
-      "До 25 публикаций (объявления и услуги)",
-      "Статус профиля «Проверен»",
-      "Безлимитные просмотры деталей объявлений",
-      "Редактирование, архив и удаление карточек",
+      "До 25 публикаций (объявления и услуги, до 8 фото)",
+      "Статус «Проверен» и ссылка на Instagram",
+      "Статистика просмотров и кликов по карточке",
+      "Бейдж «Выезд на дом» для услуг и приоритет в поиске",
+      "Автоподнятие 1 раз в 3 дня, редактирование и архив",
     ],
   },
   max: {
@@ -61,11 +80,18 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
     canEditOrDelete: true,
     weeklyViewsLimit: null,
     isVerified: true,
+    canAddSocialLink: true,
+    hasCardStats: true,
+    hasHomeVisitBadge: true,
+    priorityWeight: 2,
+    hasVipBadge: true,
+    hasMapPin: true,
     features: [
-      "Безлимитные публикации (объявления и услуги)",
-      "Статус профиля «Проверен»",
-      "Безлимитные просмотры деталей объявлений",
-      "Полное управление карточками без ограничений",
+      "Безлимитные публикации (до 8 фото)",
+      "Всё из Pro + закрепление в топе («Рекомендуем»)",
+      "Точка клиники / магазина на карте Бишкека",
+      "Ежедневное автоподнятие и витрина магазина",
+      "1 рекламный пост в соцсетях Kido Desk в месяц",
     ],
   },
 };
