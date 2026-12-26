@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Wind, Trees, Baby, Coffee, LocateFixed, X } from "lucide-react";
+import { Wind, Trees, Baby, Coffee, LocateFixed, RefreshCw, X } from "lucide-react";
 import type { AirStation } from "@/app/api/air-quality/route";
 import "leaflet/dist/leaflet.css";
 
@@ -15,6 +15,9 @@ interface MapSpot {
   lat: number;
   lon: number;
   aqi?: number;
+  pm25?: number;
+  sourceLabel?: string;
+  updatedAt?: string;
   tags?: string[];
   polygon?: [number, number][];
 }
@@ -208,35 +211,61 @@ function getAqiColor(aqi: number) {
 export function MapView() {
   const [filter, setFilter] = useState<MapFilter>("air");
   const [airStations, setAirStations] = useState<AirStation[]>([]);
+  const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [selectedSpot, setSelectedSpot] = useState<MapSpot | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<import("leaflet").Map | null>(null);
   const markersLayerRef = useRef<import("leaflet").LayerGroup | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/air-quality")
-      .then((r) => r.json())
-      .then((json) => {
-        if (!cancelled && Array.isArray(json.stations)) {
-          setAirStations(json.stations);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
+  const loadAirQuality = useCallback(async (forceRefresh = false) => {
+    setIsRefreshing(true);
+    try {
+      const r = await fetch(
+        forceRefresh ? "/api/air-quality?refresh=1" : "/api/air-quality",
+        { cache: "no-store" }
+      );
+      if (!r.ok) return;
+      const json = await r.json();
+      if (Array.isArray(json.stations)) {
+        setAirStations(json.stations);
+      }
+      if (typeof json.updatedAt === "string") {
+        setLastUpdated(json.updatedAt);
+      }
+    } catch {
+      // keep previous stations on transient network failure
+    } finally {
+      setIsRefreshing(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadAirQuality(false);
+    const intervalId = setInterval(() => {
+      void loadAirQuality(false);
+    }, 5 * 60 * 1000);
+    return () => clearInterval(intervalId);
+  }, [loadAirQuality]);
 
   const walkBanner = useMemo(() => {
     if (airStations.length === 0) return null;
     const cleanest = [...airStations].sort((a, b) => a.aqi - b.aqi)[0];
     if (!cleanest) return null;
+    const timeSuffix = lastUpdated
+      ? (() => {
+          const dt = new Date(lastUpdated);
+          if (Number.isNaN(dt.getTime())) return "";
+          const hh = String(dt.getHours()).padStart(2, "0");
+          const mm = String(dt.getMinutes()).padStart(2, "0");
+          return ` · Обновлено ${hh}:${mm}`;
+        })()
+      : "";
     if (cleanest.aqi <= 55) {
-      return `Сейчас чище всего: ${cleanest.name} (AQI ${cleanest.aqi}) — можно гулять`;
+      return `Чище всего: ${cleanest.name} (AQI ${cleanest.aqi})${timeSuffix}`;
     }
-    return `Лучший воздух сейчас: ${cleanest.name} (AQI ${cleanest.aqi})`;
-  }, [airStations]);
+    return `Лучший воздух: ${cleanest.name} (AQI ${cleanest.aqi})${timeSuffix}`;
+  }, [airStations, lastUpdated]);
 
   useEffect(() => {
     let mounted = true;
@@ -280,14 +309,30 @@ export function MapView() {
 
       let spots: MapSpot[] = [];
       if (filter === "air") {
-        spots = airStations.map((s) => ({
-          id: `air-${s.uid}`,
-          name: s.name,
-          subtitle: getAqiColor(s.aqi).label,
-          lat: s.lat,
-          lon: s.lon,
-          aqi: s.aqi,
-        }));
+        spots = airStations.map((s) => {
+          const sourceLabel =
+            s.source === "waqi" || s.source === "sensor.community"
+              ? "Уличный датчик"
+              : s.source === "open-meteo"
+                ? "Метеомодель"
+                : "Резервные данные";
+          const tags = [sourceLabel];
+          if (typeof s.pm25 === "number") {
+            tags.push(`PM2.5: ${s.pm25} мкг/м³`);
+          }
+          return {
+            id: `air-${s.uid}`,
+            name: s.name,
+            subtitle: getAqiColor(s.aqi).label,
+            lat: s.lat,
+            lon: s.lon,
+            aqi: s.aqi,
+            pm25: s.pm25,
+            sourceLabel,
+            updatedAt: s.updatedAt,
+            tags,
+          };
+        });
       } else if (filter === "parks") {
         spots = BISHKEK_PARKS;
         // Draw stroller-friendly routes
@@ -311,7 +356,7 @@ export function MapView() {
         if (filter === "air" && spot.aqi !== undefined) {
           const { bg } = getAqiColor(spot.aqi);
           const zone = L.circle([spot.lat, spot.lon], {
-            radius: 1750,
+            radius: 850,
             color: bg,
             fillColor: bg,
             fillOpacity: 0.22,
@@ -428,6 +473,20 @@ export function MapView() {
 
       {/* Full-screen Map */}
       <div ref={mapContainerRef} className="w-full h-full z-10" />
+
+      {/* Refresh Air Quality Button */}
+      {filter === "air" && (
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.92 }}
+          onClick={() => void loadAirQuality(true)}
+          disabled={isRefreshing}
+          aria-label="Обновить данные о воздухе"
+          className="fixed bottom-[148px] right-[19px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
+        >
+          <RefreshCw className={`size-[18px] ${isRefreshing ? "animate-spin" : ""}`} />
+        </motion.button>
+      )}
 
       {/* Locate Me Button */}
       <motion.button
