@@ -7,6 +7,20 @@ import {
 } from "@/lib/admin";
 import { ok, serverError, unauthorized } from "@/lib/api/response";
 
+export const dynamic = "force-dynamic";
+
+const BISHKEK_OFFSET_MS = 6 * 60 * 60 * 1000;
+
+function toBishkekDateKey(date: Date | string): string {
+  const ms = typeof date === "string" ? Date.parse(date) : date.getTime();
+  return new Date(ms + BISHKEK_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+function formatDayLabel(dateKey: string): string {
+  const [, month, day] = dateKey.split("-");
+  return `${day}.${month}`;
+}
+
 export async function GET() {
   const hasCookie = await verifyAdminSessionCookie();
   const supabase = await createClient();
@@ -45,6 +59,10 @@ export async function GET() {
       listingsError: listingsRes.error,
     });
     return serverError("Не удалось загрузить аналитику");
+  }
+
+  if (visitsRes.error) {
+    console.error("[GET /api/admin/overview] visitsError:", visitsRes.error);
   }
 
   const users = (usersRes.data ?? []) as Array<{
@@ -100,17 +118,14 @@ export async function GET() {
     .sort((a, b) => b.count - a.count)
     .slice(0, 6);
 
-  // Last 7 days activity
+  // Last 7 days activity (Asia/Bishkek, UTC+6)
   const dailyActivity: { label: string; users: number; listings: number }[] = [];
   for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    const label = d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" });
+    const key = toBishkekDateKey(new Date(Date.now() - i * 24 * 60 * 60 * 1000));
     dailyActivity.push({
-      label,
-      users: users.filter((u) => u.created_at.slice(0, 10) === key).length,
-      listings: listings.filter((l) => l.created_at.slice(0, 10) === key).length,
+      label: formatDayLabel(key),
+      users: users.filter((u) => toBishkekDateKey(u.created_at) === key).length,
+      listings: listings.filter((l) => toBishkekDateKey(l.created_at) === key).length,
     });
   }
 
@@ -143,25 +158,23 @@ export async function GET() {
       .slice(0, 6);
   };
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = toBishkekDateKey(new Date());
   const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
   const uniq = (arr: typeof visits) => new Set(arr.map((v) => v.visitor_id)).size;
 
   const dailyVisits: { label: string; visitors: number; views: number }[] = [];
   for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    const dayVisits = visits.filter((v) => v.created_at.slice(0, 10) === key);
+    const key = toBishkekDateKey(new Date(Date.now() - i * 24 * 60 * 60 * 1000));
+    const dayVisits = visits.filter((v) => toBishkekDateKey(v.created_at) === key);
     dailyVisits.push({
-      label: d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" }),
+      label: formatDayLabel(key),
       visitors: uniq(dayVisits),
       views: dayVisits.length,
     });
   }
 
   const traffic = {
-    visitorsToday: uniq(visits.filter((v) => v.created_at.slice(0, 10) === todayKey)),
+    visitorsToday: uniq(visits.filter((v) => toBishkekDateKey(v.created_at) === todayKey)),
     visitors7d: uniq(visits.filter((v) => new Date(v.created_at).getTime() >= weekAgo)),
     visitors30d: uniq(visits),
     pageviews30d: visits.length,

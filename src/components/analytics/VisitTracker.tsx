@@ -32,6 +32,39 @@ function detect(ua: string) {
   return { device, os, browser };
 }
 
+let fallbackVisitorId: string | null = null;
+
+function generateVisitorId(): string {
+  return (
+    crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
+  ).slice(0, 64);
+}
+
+function getVisitorId(): string {
+  try {
+    let id = window.localStorage.getItem("kido_vid");
+    if (!id) {
+      id = generateVisitorId();
+      window.localStorage.setItem("kido_vid", id);
+    }
+    return id;
+  } catch {
+    try {
+      let id = window.sessionStorage.getItem("kido_vid");
+      if (!id) {
+        id = generateVisitorId();
+        window.sessionStorage.setItem("kido_vid", id);
+      }
+      return id;
+    } catch {
+      if (!fallbackVisitorId) {
+        fallbackVisitorId = generateVisitorId();
+      }
+      return fallbackVisitorId;
+    }
+  }
+}
+
 export function VisitTracker() {
   const pathname = usePathname();
 
@@ -41,12 +74,7 @@ export function VisitTracker() {
     if (window.location.hostname.startsWith("admin.")) return;
     if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
 
-    let visitorId = window.localStorage.getItem("kido_vid");
-    if (!visitorId) {
-      visitorId =
-        (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`).slice(0, 64);
-      window.localStorage.setItem("kido_vid", visitorId);
-    }
+    const visitorId = getVisitorId();
 
     const { device, os, browser } = detect(navigator.userAgent);
     let referrer: string | null = null;
