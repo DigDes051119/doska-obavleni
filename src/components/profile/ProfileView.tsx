@@ -1,9 +1,21 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Check, Loader2, Camera, ShieldCheck, Crown, ChevronRight, Download } from "lucide-react";
+import {
+  Check,
+  Loader2,
+  Camera,
+  ShieldCheck,
+  Crown,
+  ChevronRight,
+  Download,
+  FileText,
+  Cookie,
+  ScanSearch,
+} from "lucide-react";
 import {
   UiconEnvelope,
   UiconMarker,
@@ -16,6 +28,78 @@ import { convertToWebp } from "@/lib/image/toWebp";
 import { ProfileSkeleton } from "@/components/ui/Skeletons";
 import { getPlanConfig } from "@/lib/plans";
 import type { Profile } from "@/types/database";
+
+const PROFILE_LEGAL_ITEMS = [
+  {
+    href: "/legal/privacy",
+    label: "Политика конфиденциальности",
+    desc: "Какие данные мы храним",
+    icon: ShieldCheck,
+  },
+  {
+    href: "/legal/terms",
+    label: "Пользовательское соглашение",
+    desc: "Правила площадки",
+    icon: FileText,
+  },
+  {
+    href: "/legal/cookies",
+    label: "Политика Cookie",
+    desc: "Настройка согласия",
+    icon: Cookie,
+  },
+  {
+    href: "/legal/sdk",
+    label: "Проверка SDK",
+    desc: "Трекеры и хранилище",
+    icon: ScanSearch,
+    badge: "OK",
+  },
+];
+
+function LegalLinksSection() {
+  return (
+    <div className="space-y-[8px]">
+      <h3 className="px-[6px] text-[12px] font-semibold text-[#8a94a6] uppercase tracking-wider">
+        Документы и приватность
+      </h3>
+      <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
+        {PROFILE_LEGAL_ITEMS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="px-[18px] py-[13px] flex items-center justify-between gap-[12px] hover:bg-[#f7faff] transition-colors"
+            >
+              <div className="flex items-center gap-[12px] min-w-0">
+                <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                  <Icon className="size-[16px]" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[14px] font-medium text-[#323232] truncate">
+                    {item.label}
+                  </p>
+                  <p className="text-[11.5px] text-[#8a94a6] truncate">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-[6px] shrink-0">
+                {item.badge && (
+                  <span className="px-[7px] py-[2px] rounded-full bg-[#e7f8ee] text-[#16a34a] text-[10px] font-semibold">
+                    {item.badge}
+                  </span>
+                )}
+                <ChevronRight className="size-[16px] text-[#8a94a6]" />
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function ProfileView() {
   const router = useRouter();
@@ -199,6 +283,19 @@ export function ProfileView() {
             <UiconEnvelope className="size-[17px]" />
             Войти через Google
           </motion.button>
+
+          <div className="pt-[4px] text-left">
+            <p className="text-[11px] text-[#8a94a6] text-center leading-[1.4]">
+              Входя в сервис, вы принимаете{" "}
+              <Link href="/legal/terms" className="text-[#007de4] underline underline-offset-2">
+                Соглашение
+              </Link>{" "}
+              и{" "}
+              <Link href="/legal/privacy" className="text-[#007de4] underline underline-offset-2">
+                Политику конфиденциальности
+              </Link>
+            </p>
+          </div>
         </motion.div>
       ) : (
         <motion.div
@@ -413,6 +510,12 @@ export function ProfileView() {
             </motion.button>
           </div>
         </motion.div>
+      )}
+
+      {!isLoading && (
+        <div className="mt-[18px]">
+          <LegalLinksSection />
+        </div>
       )}
     </div>
   );

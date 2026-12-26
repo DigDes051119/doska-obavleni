@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { isAnalyticsAllowed } from "@/lib/cookie-consent";
 
 function detect(ua: string) {
   const isTablet = /iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua);
@@ -73,6 +74,7 @@ export function VisitTracker() {
     if (typeof window === "undefined") return;
     if (window.location.hostname.startsWith("admin.")) return;
     if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+    if (!isAnalyticsAllowed()) return;
 
     const visitorId = getVisitorId();
 

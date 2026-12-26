@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
 import { SITE_NAME, SITE_URL, safeJsonLd } from "@/lib/seo";
 import { VisitTracker } from "@/components/analytics/VisitTracker";
+import { CookieBanner } from "@/components/legal/CookieBanner";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -124,6 +125,7 @@ export default function RootLayout({
           {children}
         </div>
         <VisitTracker />
+        <CookieBanner />
       </body>
     </html>
   );
