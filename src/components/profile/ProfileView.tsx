@@ -16,6 +16,8 @@ import {
   Cookie,
   ScanSearch,
   Bell,
+  Trash2,
+  Ban,
 } from "lucide-react";
 import {
   getPushUiState,
@@ -207,6 +209,9 @@ export function ProfileView() {
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [installHint, setInstallHint] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [profileError, setProfileError] = useState<string | null>(null);
 
   async function handleInstallApp() {
     setInstallHint((prev) => !prev);
@@ -283,6 +288,30 @@ export function ProfileView() {
     setProfile(null);
   }
 
+  async function handleDeleteAccount() {
+    setIsDeletingAccount(true);
+    setProfileError(null);
+    try {
+      const res = await fetch("/api/profile", { method: "DELETE" });
+      if (!res.ok) {
+        const json = await res.json().catch(() => ({}));
+        setProfileError(json.error || "Не удалось удалить аккаунт");
+        setShowDeleteModal(false);
+        return;
+      }
+      const supabase = createClient();
+      await supabase.auth.signOut().catch(() => {});
+      setShowDeleteModal(false);
+      setProfile(null);
+      router.push("/");
+    } catch {
+      setProfileError("Ошибка сети при удалении аккаунта");
+      setShowDeleteModal(false);
+    } finally {
+      setIsDeletingAccount(false);
+    }
+  }
+
   async function handleAvatarChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -318,6 +347,7 @@ export function ProfileView() {
   async function handleSave() {
     setIsSaving(true);
     setSaved(false);
+    setProfileError(null);
     try {
       const res = await fetch("/api/profile", {
         method: "PATCH",
@@ -335,6 +365,9 @@ export function ProfileView() {
         setProfile(json.profile);
         setSaved(true);
         setTimeout(() => setSaved(false), 2000);
+      } else {
+        const json = await res.json().catch(() => ({}));
+        setProfileError(json.error || "Не удалось сохранить изменения");
       }
     } finally {
       setIsSaving(false);
@@ -399,6 +432,30 @@ export function ProfileView() {
         >
           {/* Left Column: Identity + Tariff + App + Push */}
           <div className="space-y-[18px] md:space-y-[16px] md:col-span-5">
+          {profile.is_banned && (
+            <div className="bg-red-50 border border-red-200 rounded-[24px] p-[16px] flex items-start gap-[12px] text-red-700">
+              <div className="size-[34px] rounded-full bg-red-100 flex items-center justify-center shrink-0">
+                <Ban className="size-[17px]" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[15px] font-semibold leading-tight">
+                  Аккаунт заблокирован
+                </p>
+                {profile.ban_reason && (
+                  <p className="text-[13.5px] mt-[4px] leading-[1.4]">
+                    Причина: {profile.ban_reason}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {profileError && (
+            <div className="bg-red-50 border border-red-200 rounded-[18px] px-[16px] py-[11px] text-[14px] text-red-700">
+              {profileError}
+            </div>
+          )}
+
           {/* Telegram-style Centered Avatar Hero */}
           <div className="flex flex-col items-center pt-[12px] pb-[4px] md:bg-white md:rounded-[28px] md:p-[20px] md:shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
             <label className="relative cursor-pointer group">
@@ -628,9 +685,65 @@ export function ProfileView() {
               <UiconSignOut className="size-[15px]" />
               Выйти из аккаунта
             </motion.button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setShowDeleteModal(true)}
+              className="w-full h-[48px] md:h-[52px] rounded-full bg-red-50 text-red-600 text-[16px] font-medium flex items-center justify-center gap-[8px] hover:bg-red-100 transition-colors"
+            >
+              <Trash2 className="size-[16px]" />
+              Удалить аккаунт
+            </motion.button>
           </div>
           </div>
         </motion.div>
+      )}
+
+      {showDeleteModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[4px] flex items-center justify-center p-[19px]"
+          onClick={() => !isDeletingAccount && setShowDeleteModal(false)}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[380px] bg-white rounded-[28px] p-[24px] space-y-[14px] shadow-[0_20px_50px_rgba(0,30,80,0.2)]"
+          >
+            <div className="size-[48px] rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+              <Trash2 className="size-[22px]" />
+            </div>
+            <div className="text-center space-y-[6px]">
+              <h3 className="text-[19px] font-semibold text-[#323232]">
+                Удалить аккаунт навсегда?
+              </h3>
+              <p className="text-[14px] text-[#8a94a6] leading-[1.45]">
+                Все ваши объявления, услуги, подписки и данные профиля будут удалены без возможности восстановления.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-[10px] pt-[4px]">
+              <button
+                type="button"
+                disabled={isDeletingAccount}
+                onClick={() => setShowDeleteModal(false)}
+                className="h-[44px] rounded-full bg-[#f0f4fa] text-[#323232] text-[15px] font-medium"
+              >
+                Отмена
+              </button>
+              <button
+                type="button"
+                disabled={isDeletingAccount}
+                onClick={handleDeleteAccount}
+                className="h-[44px] rounded-full bg-red-600 text-white text-[15px] font-medium flex items-center justify-center gap-[6px] disabled:opacity-60"
+              >
+                {isDeletingAccount && <Loader2 className="size-[15px] animate-spin" />}
+                Удалить
+              </button>
+            </div>
+          </motion.div>
+        </div>
       )}
 
       {!isLoading && !profile && (

@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createListingSchema, listingsQuerySchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
@@ -116,9 +116,18 @@ export async function POST(request: NextRequest) {
   // Ensure profile row exists and fetch tariff limits
   let { data: profileRow } = await supabase
     .from("profiles")
-    .select("plan, ads_created_count, services_created_count")
+    .select("plan, ads_created_count, services_created_count, is_banned, ban_reason")
     .eq("id", user.id)
     .maybeSingle();
+
+  if (profileRow?.is_banned) {
+    return NextResponse.json(
+      {
+        error: `Ваш аккаунт заблокирован${profileRow.ban_reason ? `: ${profileRow.ban_reason}` : ""}`,
+      },
+      { status: 403 }
+    );
+  }
 
   if (!profileRow) {
     const { data: createdProfile, error: insertProfileError } = await supabase
@@ -135,7 +144,7 @@ export async function POST(request: NextRequest) {
           (user.user_metadata?.picture as string | undefined) ||
           null,
       })
-      .select("plan, ads_created_count, services_created_count")
+      .select("plan, ads_created_count, services_created_count, is_banned, ban_reason")
       .single();
 
     if (insertProfileError) {

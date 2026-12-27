@@ -18,6 +18,9 @@ import {
   Monitor,
   Globe,
   Send,
+  Ban,
+  Trash2,
+  CheckCircle2,
 } from "lucide-react";
 import { AdminFunnelTab } from "@/components/admin/AdminFunnelTab";
 import { createClient } from "@/lib/supabase/client";
@@ -96,6 +99,9 @@ interface AdminUser {
   plan: UserPlan;
   ads_created_count?: number;
   services_created_count?: number;
+  is_banned?: boolean;
+  ban_reason?: string | null;
+  banned_at?: string | null;
   created_at: string;
 }
 
@@ -106,6 +112,7 @@ export default function AdminPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [authState, setAuthState] = useState<"ok" | "unauth" | "forbidden">("ok");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [banReasons, setBanReasons] = useState<Record<string, string>>({});
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -176,6 +183,71 @@ export default function AdminPage() {
       } else {
         const json = await res.json().catch(() => ({}));
         alert(json.error || `Ошибка обновления тарифа (${res.status})`);
+      }
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
+  async function handleBanToggle(u: AdminUser) {
+    const nextBanned = !u.is_banned;
+    const reason = nextBanned ? (banReasons[u.id] ?? u.ban_reason ?? "").trim() : "";
+    setUpdatingId(u.id);
+    try {
+      const res = await fetch(`/api/admin/users/${u.id}/ban`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ banned: nextBanned, reason }),
+      });
+      if (res.ok) {
+        setUsers((prev) =>
+          prev.map((item) =>
+            item.id === u.id
+              ? {
+                  ...item,
+                  is_banned: nextBanned,
+                  ban_reason: nextBanned ? reason || null : null,
+                  banned_at: nextBanned ? new Date().toISOString() : null,
+                }
+              : item
+          )
+        );
+        if (!nextBanned) {
+          setBanReasons((prev) => {
+            const next = { ...prev };
+            delete next[u.id];
+            return next;
+          });
+        }
+        loadData();
+      } else {
+        const json = await res.json().catch(() => ({}));
+        alert(json.error || `Ошибка блокировки (${res.status})`);
+      }
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
+  async function handleDeleteUser(u: AdminUser) {
+    if (
+      !window.confirm(
+        `Удалить пользователя ${u.full_name || u.email} навсегда вместе с его объявлениями?`
+      )
+    ) {
+      return;
+    }
+    setUpdatingId(u.id);
+    try {
+      const res = await fetch(`/api/admin/users/${u.id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setUsers((prev) => prev.filter((item) => item.id !== u.id));
+        loadData();
+      } else {
+        const json = await res.json().catch(() => ({}));
+        alert(json.error || `Ошибка удаления (${res.status})`);
       }
     } finally {
       setUpdatingId(null);
@@ -568,12 +640,17 @@ export default function AdminPage() {
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-[5px]">
+                  <div className="flex items-center gap-[5px] flex-wrap">
                     <p className="text-[16px] font-semibold text-[#323232] truncate">
                       {u.full_name || "Без имени"}
                     </p>
                     {(u.plan === "pro" || u.plan === "max") && (
                       <ShieldCheck className="size-[14px] text-[#007de4] shrink-0" />
+                    )}
+                    {u.is_banned && (
+                      <span className="px-[7px] py-[1px] rounded-full bg-red-100 text-red-700 text-[11px] font-semibold">
+                        Забанен
+                      </span>
                     )}
                   </div>
                   <p className="text-[13px] text-[#8a94a6] truncate">
@@ -586,6 +663,12 @@ export default function AdminPage() {
                   )}
                 </div>
               </div>
+
+              {u.is_banned && u.ban_reason && (
+                <div className="rounded-[12px] bg-red-50 px-[11px] py-[7px] text-[12.5px] text-red-700">
+                  Причина: {u.ban_reason}
+                </div>
+              )}
 
               {/* Manual Plan Switcher */}
               <div className="h-[36px] bg-[#f0f4fa] rounded-full p-[3px] flex items-center gap-[2px]">
@@ -607,6 +690,56 @@ export default function AdminPage() {
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Ban Reason + Ban/Unban + Delete */}
+              <div className="flex items-center gap-[6px]">
+                {!u.is_banned && (
+                  <input
+                    type="text"
+                    value={banReasons[u.id] ?? ""}
+                    onChange={(e) =>
+                      setBanReasons((prev) => ({
+                        ...prev,
+                        [u.id]: e.target.value,
+                      }))
+                    }
+                    placeholder="Причина бана..."
+                    className="flex-1 min-w-0 h-[36px] px-[12px] rounded-full bg-[#f4f7fc] text-[13px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-red-200"
+                  />
+                )}
+                <button
+                  type="button"
+                  disabled={updatingId === u.id}
+                  onClick={() => handleBanToggle(u)}
+                  className={`h-[36px] px-[12px] rounded-full text-[13px] font-medium flex items-center gap-[5px] shrink-0 transition-colors disabled:opacity-50 ${
+                    u.is_banned
+                      ? "flex-1 justify-center bg-[#e7f8ee] text-[#16a34a] hover:bg-[#d1f2df]"
+                      : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                  }`}
+                >
+                  {u.is_banned ? (
+                    <>
+                      <CheckCircle2 className="size-[14px]" />
+                      Разбанить
+                    </>
+                  ) : (
+                    <>
+                      <Ban className="size-[14px]" />
+                      Забанить
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  disabled={updatingId === u.id}
+                  onClick={() => handleDeleteUser(u)}
+                  title="Удалить пользователя"
+                  aria-label="Удалить пользователя"
+                  className="size-[36px] rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0 hover:bg-red-100 transition-colors disabled:opacity-50"
+                >
+                  <Trash2 className="size-[15px]" />
+                </button>
               </div>
             </div>
           ))}

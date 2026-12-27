@@ -1,10 +1,10 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { updateProfileSchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 
 const PROFILE_COLS =
-  "id, full_name, avatar_url, phone, city, instagram_url, address_2gis, plan, created_at, updated_at";
+  "id, full_name, avatar_url, phone, city, instagram_url, address_2gis, plan, is_banned, ban_reason, banned_at, created_at, updated_at";
 
 export async function GET() {
   const supabase = await createClient();
@@ -75,9 +75,18 @@ export async function PATCH(request: NextRequest) {
 
   const { data: existing } = await supabase
     .from("profiles")
-    .select("id")
+    .select("id, is_banned, ban_reason")
     .eq("id", user.id)
     .maybeSingle();
+
+  if (existing?.is_banned) {
+    return NextResponse.json(
+      {
+        error: `Ваш аккаунт заблокирован${existing.ban_reason ? `: ${existing.ban_reason}` : ""}`,
+      },
+      { status: 403 }
+    );
+  }
 
   let data;
   let error;
@@ -114,4 +123,24 @@ export async function PATCH(request: NextRequest) {
   }
 
   return ok({ profile: { ...data, email: user.email ?? "" } });
+}
+
+export async function DELETE() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return unauthorized();
+  }
+
+  const { error } = await supabase.rpc("delete_own_account");
+  if (error) {
+    console.error("[DELETE /api/profile] error:", error);
+    return serverError("Не удалось удалить аккаунт");
+  }
+
+  await supabase.auth.signOut().catch(() => {});
+  return ok({ deleted: true });
 }

@@ -12,6 +12,9 @@ export interface Profile {
   instagram_url?: string | null;
   address_2gis?: string | null;
   plan?: UserPlan;
+  is_banned?: boolean;
+  ban_reason?: string | null;
+  banned_at?: string | null;
   created_at: string;
   updated_at: string;
 }

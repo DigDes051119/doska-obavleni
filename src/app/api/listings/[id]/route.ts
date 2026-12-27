@@ -92,9 +92,18 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
   const { data: profileRow } = await supabase
     .from("profiles")
-    .select("plan")
+    .select("plan, is_banned, ban_reason")
     .eq("id", user.id)
     .maybeSingle();
+
+  if (profileRow?.is_banned) {
+    return NextResponse.json(
+      {
+        error: `Ваш аккаунт заблокирован${profileRow.ban_reason ? `: ${profileRow.ban_reason}` : ""}`,
+      },
+      { status: 403 }
+    );
+  }
 
   if (!getPlanConfig(profileRow?.plan).canEditOrDelete) {
     return NextResponse.json(
