@@ -79,7 +79,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
       {/* Desktop Floating Left Sidebar */}
       <aside
         aria-label="Основная навигация"
-        className="hidden md:flex fixed left-[20px] top-[20px] bottom-[20px] w-[236px] bg-white rounded-[28px] p-[16px] z-40 shadow-[0_12px_36px_rgba(0,30,80,0.06)] flex-col justify-between"
+        className="hidden md:flex fixed left-[max(20px,calc(50%-940px))] top-[20px] bottom-[20px] w-[236px] bg-white rounded-[28px] p-[16px] z-40 shadow-[0_12px_36px_rgba(0,30,80,0.06)] flex-col justify-between"
       >
         <div className="space-y-[20px]">
           {/* Brand Header */}

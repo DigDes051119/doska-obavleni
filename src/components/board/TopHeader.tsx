@@ -26,7 +26,7 @@ export function TopHeader({
   hasActiveFilters = false,
 }: TopHeaderProps) {
   return (
-    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[276px] md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-30 px-[19px] md:px-[28px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[max(276px,calc(50%-684px))] md:right-[max(0px,calc(50%-960px))] md:translate-x-0 md:w-auto md:max-w-none z-30 px-[19px] md:px-[28px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
       <div className="max-w-[1160px] mx-auto flex items-center justify-between gap-[8px] md:gap-[12px]">
         {/* Mobile/Tablet Search Toggle Button */}
         <motion.button

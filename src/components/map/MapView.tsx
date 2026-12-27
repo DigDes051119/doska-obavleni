@@ -436,7 +436,7 @@ export function MapView() {
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-[#e9f0fb]">
       {/* Top Floating Filter Pills + Walkability Banner */}
-      <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[276px] md:right-0 md:translate-x-0 md:max-w-[500px] md:mx-auto z-30 px-[19px] pt-[19px] space-y-[8px]">
+      <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[max(276px,calc(50%-684px))] md:right-[max(0px,calc(50%-960px))] md:translate-x-0 md:max-w-[500px] md:mx-auto z-30 px-[19px] pt-[19px] space-y-[8px]">
         <div className="h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_4px_18px_rgba(0,30,80,0.08)]">
           {tabs.map((tab) => {
             const Icon = tab.icon;

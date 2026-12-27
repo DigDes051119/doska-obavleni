@@ -144,7 +144,7 @@ export function BoardView({
       {/* Fixed Horizontal Category Pills under TopHeader (for both Ads and Services) */}
       <nav
         aria-label="Разделы Kido Desk в Бишкеке"
-        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[276px] md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] px-[19px] md:px-[28px] pt-[6px] pb-[8px]"
+        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[max(276px,calc(50%-684px))] md:right-[max(0px,calc(50%-960px))] md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] px-[19px] md:px-[28px] pt-[6px] pb-[8px]"
       >
         <div className="max-w-[1160px] mx-auto flex items-center gap-[6px] md:gap-[8px] overflow-x-auto no-scrollbar">
           {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
