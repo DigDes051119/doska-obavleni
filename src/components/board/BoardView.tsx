@@ -144,9 +144,9 @@ export function BoardView({
       {/* Fixed Horizontal Category Pills under TopHeader (for both Ads and Services) */}
       <nav
         aria-label="Разделы Kido Desk в Бишкеке"
-        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[154px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] px-[19px] md:px-[36px] pt-[6px] md:pt-[8px] pb-[10px] md:pb-[12px]"
+        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[154px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] px-[19px] md:px-0 pt-[6px] md:pt-[8px] pb-[10px] md:pb-[12px]"
       >
-        <div className="max-w-[1920px] mx-auto flex items-center gap-[6px] md:gap-[10px] overflow-x-auto no-scrollbar">
+        <div className="max-w-[1920px] mx-auto md:px-[36px] flex items-center gap-[6px] md:gap-[10px] overflow-x-auto no-scrollbar">
           {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
             const isSelected = selectedCategoryId === cat.id;
             return (
@@ -176,8 +176,8 @@ export function BoardView({
       </nav>
 
       {/* Responsive Card Grid: 2 cols mobile, 3-6 cols desktop */}
-      <main className="mt-[116px] md:mt-[132px] mx-[19px] md:mx-[36px] h-[calc(100dvh-116px)] md:h-[calc(100dvh-212px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[40px]">
-        <div className="max-w-[1920px] mx-auto">
+      <main className="mt-[116px] md:mt-[132px] mx-[19px] md:mx-0 h-[calc(100dvh-116px)] md:h-[calc(100dvh-212px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[40px]">
+        <div className="max-w-[1920px] mx-auto md:px-[36px]">
           {isLoading ? (
             <BoardSkeleton />
           ) : (
