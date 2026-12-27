@@ -6,10 +6,8 @@ import {
   Bell,
   CheckCircle2,
   Loader2,
-  Mail,
   Play,
   RefreshCw,
-  Send,
   Smartphone,
   Users,
   XCircle,
@@ -110,7 +108,7 @@ export function AdminFunnelTab() {
         if ((json.sent ?? 0) > 0) setPushBody("");
       } else {
         setResultMsg(
-          `Готово · Email: ${json.emailSent ?? 0}, TG: ${json.telegramSent ?? 0}, Push: ${json.pushSent ?? 0}, Спящих: ${json.dormantMarked ?? 0}`
+          `Готово · Push: ${json.pushSent ?? 0}, Спящих: ${json.dormantMarked ?? 0}`
         );
       }
       await loadFunnel();
@@ -129,10 +127,10 @@ export function AdminFunnelTab() {
 
   return (
     <div className="space-y-[12px]">
-      {/* Channel Status */}
+      {/* Channel Status (Web Push only) */}
       <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
         <div className="flex items-center justify-between">
-          <h2 className="text-[16px] font-semibold text-[#323232]">Каналы воронки</h2>
+          <h2 className="text-[16px] font-semibold text-[#323232]">Канал воронки</h2>
           <button
             type="button"
             onClick={() => void loadFunnel()}
@@ -142,29 +140,31 @@ export function AdminFunnelTab() {
             <RefreshCw className={`size-[15px] ${loading ? "animate-spin" : ""}`} />
           </button>
         </div>
-        <div className="grid grid-cols-3 gap-[8px]">
-          {[
-            { label: "Web Push", ok: channels?.pushConfigured, Icon: Bell },
-            { label: "Email", ok: channels?.emailConfigured, Icon: Mail },
-            { label: "Telegram", ok: channels?.telegramConfigured, Icon: Send },
-          ].map(({ label, ok, Icon }) => (
-            <div
-              key={label}
-              className={`rounded-[16px] p-[10px] text-center ${
-                ok ? "bg-[#e7f8ee]" : "bg-[#f7faff]"
-              }`}
-            >
-              <Icon
-                className={`size-[16px] mx-auto mb-[4px] ${
-                  ok ? "text-[#16a34a]" : "text-[#8a94a6]"
-                }`}
-              />
-              <p className="text-[13px] font-semibold text-[#323232]">{label}</p>
-              <p className={`text-[12px] ${ok ? "text-[#16a34a]" : "text-[#8a94a6]"}`}>
-                {ok ? "Активен" : "Нужен ключ"}
+        <div
+          className={`rounded-[16px] px-[14px] py-[12px] flex items-center justify-between ${
+            channels?.pushConfigured ? "bg-[#e7f8ee] text-[#16a34a]" : "bg-[#f7faff] text-[#8a94a6]"
+          }`}
+        >
+          <div className="flex items-center gap-[10px]">
+            <Bell className="size-[18px]" />
+            <div>
+              <p className="text-[14px] font-semibold text-[#323232]">Web Push</p>
+              <p className="text-[12px]">
+                {channels?.pushConfigured
+                  ? "VAPID-ключи активны"
+                  : "Нужен ключ / Redeploy"}
               </p>
             </div>
-          ))}
+          </div>
+          <span
+            className={`text-[12px] font-semibold px-[10px] py-[4px] rounded-full ${
+              channels?.pushConfigured
+                ? "bg-[#16a34a]/15 text-[#16a34a]"
+                : "bg-[#8a94a6]/15 text-[#8a94a6]"
+            }`}
+          >
+            {channels?.pushConfigured ? "Активен" : "Ожидание"}
+          </span>
         </div>
       </div>
 
@@ -186,25 +186,7 @@ export function AdminFunnelTab() {
               {funnel.pushActiveCount}
             </p>
             <p className="text-[13px] text-[#8a94a6] mt-[4px]">
-              Push-подписок (PWA: {funnel.pushStandaloneCount})
-            </p>
-          </div>
-          <div className="bg-white rounded-[22px] p-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-            <Mail className="size-[17px] text-[#007de4] mb-[6px]" />
-            <p className="text-[24px] font-semibold text-[#323232] leading-none">
-              {funnel.emailCount}
-            </p>
-            <p className="text-[13px] text-[#8a94a6] mt-[4px]">
-              Email · Приветствий: {funnel.welcomeSentCount}
-            </p>
-          </div>
-          <div className="bg-white rounded-[22px] p-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-            <Send className="size-[17px] text-[#007de4] mb-[6px]" />
-            <p className="text-[24px] font-semibold text-[#323232] leading-none">
-              {funnel.telegramCount}
-            </p>
-            <p className="text-[13px] text-[#8a94a6] mt-[4px]">
-              Telegram · Спящих: {funnel.dormantCount}
+              Push-подписок (PWA: {funnel.pushStandaloneCount} · Род: {funnel.pushParentCount} · Биз: {funnel.pushBusinessCount})
             </p>
           </div>
         </div>
@@ -238,7 +220,7 @@ export function AdminFunnelTab() {
             {running === "digest" ? (
               <Loader2 className="size-[14px] animate-spin" />
             ) : (
-              <Mail className="size-[13px]" />
+              <Bell className="size-[13px]" />
             )}
             Дайджест
           </motion.button>
