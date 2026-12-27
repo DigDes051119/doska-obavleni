@@ -144,9 +144,9 @@ export function BoardView({
       {/* Fixed Horizontal Category Pills under TopHeader (for both Ads and Services) */}
       <nav
         aria-label="Разделы Kido Desk в Бишкеке"
-        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[135px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] px-[19px] md:px-[28px] pt-[6px] pb-[10px]"
+        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[154px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] px-[19px] md:px-[36px] pt-[6px] md:pt-[8px] pb-[10px] md:pb-[12px]"
       >
-        <div className="max-w-[1920px] mx-auto flex items-center gap-[6px] md:gap-[8px] overflow-x-auto no-scrollbar">
+        <div className="max-w-[1920px] mx-auto flex items-center gap-[6px] md:gap-[10px] overflow-x-auto no-scrollbar">
           {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
             const isSelected = selectedCategoryId === cat.id;
             return (
@@ -162,7 +162,7 @@ export function BoardView({
                     setSelectedCategoryId(cat.id);
                   }
                 }}
-                className={`px-[12px] py-[6px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`px-[12px] py-[6px] md:px-[16px] md:py-[9px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                   isSelected
                     ? "bg-[#007de4] text-white"
                     : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
@@ -175,14 +175,14 @@ export function BoardView({
         </div>
       </nav>
 
-      {/* Responsive Card Grid: 2 cols mobile, 3-5 cols desktop */}
-      <main className="mt-[116px] md:mt-[114px] mx-[19px] md:mx-[28px] h-[calc(100dvh-116px)] md:h-[calc(100dvh-186px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[40px]">
+      {/* Responsive Card Grid: 2 cols mobile, 3-6 cols desktop */}
+      <main className="mt-[116px] md:mt-[132px] mx-[19px] md:mx-[36px] h-[calc(100dvh-116px)] md:h-[calc(100dvh-212px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[40px]">
         <div className="max-w-[1920px] mx-auto">
           {isLoading ? (
             <BoardSkeleton />
           ) : (
             <>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[16px]">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[20px]">
                 {visibleListings.map((item, idx) => (
                   <ListingCard
                     key={item.id}

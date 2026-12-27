@@ -81,7 +81,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
         aria-label="Основная навигация"
         className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#e9f0fb]/90 backdrop-blur-md"
       >
-        <div className="max-w-[1920px] mx-auto px-[28px] h-[72px] flex items-center justify-between gap-[16px]">
+        <div className="max-w-[1920px] mx-auto px-[36px] h-[80px] flex items-center justify-between gap-[20px]">
           {/* Clean SVG Brand Logo */}
           <Link
             href="/"
@@ -97,14 +97,14 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             <img
               src="/kido-logo.svg"
               alt="Kido Desk"
-              className="h-[42px] w-auto object-contain select-none"
+              className="h-[46px] w-auto object-contain select-none"
             />
           </Link>
 
           {/* Center White Capsule Navigation */}
           <nav
             aria-label="Навигация по разделам"
-            className="bg-white rounded-full p-[5px] flex items-center gap-[4px] shadow-[0_6px_22px_rgba(0,30,80,0.06)]"
+            className="bg-white rounded-full p-[6px] flex items-center gap-[6px] shadow-[0_6px_22px_rgba(0,30,80,0.06)]"
           >
             {NAV_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -113,7 +113,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange?.(tab.id)}
-                  className={`relative h-[42px] px-[18px] rounded-full flex items-center gap-[8px] text-[15.5px] font-medium whitespace-nowrap transition-colors z-10 ${
+                  className={`relative h-[46px] px-[22px] rounded-full flex items-center gap-[9px] text-[15.5px] font-medium whitespace-nowrap transition-colors z-10 ${
                     isActive
                       ? "text-white"
                       : "text-[#323232] hover:bg-[#f4f8ff]"
@@ -144,7 +144,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
           {/* Right Primary CTA */}
           <Link
             href="/my-listings/new"
-            className="h-[44px] px-[18px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[15.5px] font-medium flex items-center gap-[6px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
+            className="h-[48px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[15.5px] font-medium flex items-center gap-[8px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
           >
             <Plus className="size-[17px]" strokeWidth={2.2} />
             Подать объявление

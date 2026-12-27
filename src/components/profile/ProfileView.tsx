@@ -342,7 +342,7 @@ export function ProfileView() {
   }
 
   return (
-    <div className="min-h-dvh pb-[104px] md:pb-[48px] px-[19px] md:px-[28px] pt-[19px] md:pt-[28px] max-w-[880px] mx-auto">
+    <div className="min-h-dvh pb-[104px] md:pb-[56px] px-[19px] md:px-[36px] pt-[19px] md:pt-[32px] max-w-[960px] mx-auto">
       {isLoading ? (
         <ProfileSkeleton />
       ) : !profile ? (
@@ -395,10 +395,10 @@ export function ProfileView() {
           initial={{ opacity: 0, filter: "blur(6px)" }}
           animate={{ opacity: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-[18px] md:space-y-0 md:grid md:grid-cols-12 md:gap-[20px] md:items-start"
+          className="space-y-[18px] md:space-y-0 md:grid md:grid-cols-12 md:gap-[24px] md:items-start"
         >
           {/* Left Column: Identity + Tariff + App + Push */}
-          <div className="space-y-[18px] md:space-y-[14px] md:col-span-5">
+          <div className="space-y-[18px] md:space-y-[16px] md:col-span-5">
           {/* Telegram-style Centered Avatar Hero */}
           <div className="flex flex-col items-center pt-[12px] pb-[4px] md:bg-white md:rounded-[28px] md:p-[20px] md:shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
             <label className="relative cursor-pointer group">
@@ -451,7 +451,7 @@ export function ProfileView() {
             type="button"
             whileTap={{ scale: 0.98 }}
             onClick={() => router.push("/tariffs")}
-            className="w-full bg-white rounded-[24px] px-[18px] py-[14px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+            className="w-full bg-white rounded-[24px] px-[18px] py-[14px] md:px-[22px] md:py-[18px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
           >
             <div className="flex items-center gap-[12px]">
               <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
@@ -477,7 +477,7 @@ export function ProfileView() {
               type="button"
               whileTap={{ scale: 0.98 }}
               onClick={handleInstallApp}
-              className="w-full bg-white rounded-[24px] px-[18px] py-[14px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+              className="w-full bg-white rounded-[24px] px-[18px] py-[14px] md:px-[22px] md:py-[18px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
             >
               <div className="flex items-center gap-[12px]">
                 <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
@@ -515,10 +515,10 @@ export function ProfileView() {
           </div>
 
           {/* Right Column: Settings + Legal + Logout */}
-          <div className="space-y-[18px] md:space-y-[14px] md:col-span-7">
+          <div className="space-y-[18px] md:space-y-[16px] md:col-span-7">
           {/* Telegram / iOS Grouped Settings Card */}
           <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
-            <div className="px-[18px] py-[12px] flex items-center gap-[14px]">
+            <div className="px-[18px] py-[12px] md:px-[22px] md:py-[15px] flex items-center gap-[14px]">
               <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
                 <UiconUser className="size-[16px]" />
               </div>
@@ -534,7 +534,7 @@ export function ProfileView() {
               </div>
             </div>
 
-            <div className="px-[18px] py-[12px] flex items-center gap-[14px]">
+            <div className="px-[18px] py-[12px] md:px-[22px] md:py-[15px] flex items-center gap-[14px]">
               <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
                 <UiconPhone className="size-[15px]" />
               </div>
@@ -552,7 +552,7 @@ export function ProfileView() {
               </div>
             </div>
 
-            <div className="px-[18px] py-[12px] flex items-center gap-[14px]">
+            <div className="px-[18px] py-[12px] md:px-[22px] md:py-[15px] flex items-center gap-[14px]">
               <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
                 <UiconMarker className="size-[15px]" />
               </div>
@@ -593,7 +593,7 @@ export function ProfileView() {
               whileTap={{ scale: 0.97 }}
               disabled={isSaving}
               onClick={handleSave}
-              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[6px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+              className="w-full h-[48px] md:h-[52px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[6px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
             >
               {isSaving ? (
                 <Loader2 className="size-[16px] animate-spin" />
@@ -623,7 +623,7 @@ export function ProfileView() {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={handleLogout}
-              className="w-full h-[48px] rounded-full bg-white text-red-500 text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+              className="w-full h-[48px] md:h-[52px] rounded-full bg-white text-red-500 text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
             >
               <UiconSignOut className="size-[15px]" />
               Выйти из аккаунта

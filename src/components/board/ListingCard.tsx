@@ -65,13 +65,13 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
       transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
       whileTap={{ scale: 0.97, transition: APPLE_SNAPPY }}
       onClick={handleCardClick}
-      className="bg-white rounded-[28px] w-full min-h-[275px] p-[4px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] md:hover:-translate-y-[2px] md:hover:shadow-[0_10px_28px_rgba(0,30,80,0.08)] transition-all select-none"
+      className="bg-white rounded-[28px] w-full min-h-[275px] p-[4px] md:p-[6px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] md:hover:-translate-y-[2px] md:hover:shadow-[0_10px_28px_rgba(0,30,80,0.08)] transition-all select-none"
     >
       {/* Image Container with Directional Swipe */}
       <div
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        className="relative w-full h-[196px] rounded-[24px] overflow-hidden bg-[#f0f4fa] shrink-0 touch-pan-y"
+        className="relative w-full h-[196px] md:h-[224px] rounded-[24px] overflow-hidden bg-[#f0f4fa] shrink-0 touch-pan-y"
       >
         <AnimatePresence mode="popLayout" initial={false} custom={swipeDir}>
           <motion.img
@@ -135,11 +135,11 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
       </div>
 
       {/* Card Content */}
-      <div className="px-[8px] pt-[10px] pb-[12px] flex flex-col gap-[10px] flex-1">
+      <div className="px-[8px] pt-[10px] pb-[12px] md:px-[12px] md:pt-[14px] md:pb-[16px] flex flex-col gap-[10px] md:gap-[12px] flex-1">
         {listing.type === "ad" ? (
-          <div className="flex flex-col items-start gap-[6px]">
+          <div className="flex flex-col items-start gap-[6px] md:gap-[8px]">
             {listing.category && (
-              <span className="border border-[#007de4] rounded-[24px] px-[6px] py-[2px] text-[13px] leading-[1.1] text-[#007de4] truncate max-w-full">
+              <span className="border border-[#007de4] rounded-[24px] px-[6px] py-[2px] md:px-[10px] md:py-[4px] text-[13px] leading-[1.1] text-[#007de4] truncate max-w-full">
                 {listing.category.name}
               </span>
             )}

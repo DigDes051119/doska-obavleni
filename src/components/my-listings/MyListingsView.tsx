@@ -103,11 +103,11 @@ export function MyListingsView() {
   return (
     <div className="min-h-dvh pb-[156px] md:pb-[48px]">
       {/* Top Header */}
-      <header className="sticky top-0 md:top-[72px] z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <header className="sticky top-0 md:top-[80px] z-30 px-[19px] md:px-[36px] pt-[19px] pb-[12px] md:py-[14px] bg-[#e9f0fb]/85 backdrop-blur-md">
         <div className="max-w-[1160px] mx-auto">
           {/* Status Segmented Control + Pro Analytics button */}
-          <div className="max-w-[540px] flex items-center gap-[8px]">
-            <div className="flex-1 min-w-0 h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+          <div className="max-w-[600px] flex items-center gap-[8px] md:gap-[12px]">
+            <div className="flex-1 min-w-0 h-[45px] md:h-[52px] bg-white rounded-full p-[4px] md:p-[5px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
               {STATUS_TABS.map((tab) => {
                 const isActive = statusFilter === tab.id;
                 return (
@@ -138,7 +138,7 @@ export function MyListingsView() {
               onClick={() => router.push("/my-listings/analytics")}
               aria-label="Аналитика объявлений"
               title="Аналитика объявлений (Pro)"
-              className="size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.04)] shrink-0 hover:bg-[#f4f8ff] transition-colors"
+              className="size-[45px] md:size-[52px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.04)] shrink-0 hover:bg-[#f4f8ff] transition-colors"
             >
               <BarChart3 className="size-[19px]" strokeWidth={2} />
             </motion.button>
@@ -147,7 +147,7 @@ export function MyListingsView() {
       </header>
 
       {/* Listings */}
-      <main className="max-w-[1160px] mx-auto px-[19px] md:px-[28px] pt-[4px] space-y-[10px]">
+      <main className="max-w-[1160px] mx-auto px-[19px] md:px-[36px] pt-[4px] md:pt-[8px] space-y-[10px]">
         {isLoading && <MyListingsSkeleton />}
 
         {!isLoading && !isAuthenticated && (
@@ -200,14 +200,14 @@ export function MyListingsView() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-[10px] md:gap-[14px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[10px] md:gap-[18px]">
         {visible.map((item) => (
           <motion.div
             key={item.id}
             initial={{ opacity: 0, filter: "blur(6px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-white rounded-[24px] p-[12px] flex flex-col gap-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+            className="bg-white rounded-[24px] p-[12px] md:p-[16px] flex flex-col gap-[10px] md:gap-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
           >
             <div className="flex gap-[12px] items-center">
               <div className="size-[76px] rounded-[18px] overflow-hidden bg-[#f0f4fa] shrink-0">
@@ -267,7 +267,7 @@ export function MyListingsView() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-[6px] pt-[8px] border-t border-[#f0f4fa]">
+            <div className="grid grid-cols-3 gap-[6px] md:gap-[8px] pt-[8px] md:pt-[12px] border-t border-[#f0f4fa]">
               <button
                 type="button"
                 onClick={() => router.push(`/my-listings/${item.id}/edit`)}
@@ -316,7 +316,7 @@ export function MyListingsView() {
           type="button"
           whileTap={{ scale: 0.94 }}
           onClick={() => router.push("/my-listings/new")}
-          className="fixed bottom-[92px] left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[32px] md:bottom-[28px] z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[16px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)] transition-colors"
+          className="fixed bottom-[92px] left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[36px] md:bottom-[32px] z-30 h-[46px] md:h-[52px] px-[22px] md:px-[26px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[16px] font-medium flex items-center gap-[6px] md:gap-[8px] shadow-[0_6px_20px_rgba(0,125,228,0.32)] transition-colors"
         >
           <UiconPlus className="size-[15px]" />
           Добавить

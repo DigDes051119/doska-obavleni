@@ -91,7 +91,7 @@ export function ListingDetailClient({
       className="min-h-dvh pb-[36px]"
     >
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 px-[19px] md:px-[36px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
         <div className="max-w-[1040px] mx-auto flex items-center justify-between">
           <motion.button
             type="button"
@@ -105,7 +105,7 @@ export function ListingDetailClient({
         </div>
       </header>
 
-      <main className="max-w-[1040px] mx-auto px-[19px] md:px-[28px] space-y-[12px] lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-[24px] lg:items-start">
+      <main className="max-w-[1040px] mx-auto px-[19px] md:px-[36px] space-y-[12px] lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-[28px] lg:items-start">
         {/* Image Gallery */}
         <div className="lg:col-span-7 space-y-[10px]">
           <div className="relative w-full h-[300px] md:h-[440px] rounded-[28px] overflow-hidden bg-white p-[4px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
@@ -163,7 +163,7 @@ export function ListingDetailClient({
         {/* Right Sticky Column: Details + Author & Contact */}
         <div className="lg:col-span-5 lg:sticky lg:top-[84px] space-y-[12px]">
         {/* Details Card */}
-        <div className="bg-white rounded-[28px] p-[18px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+        <div className="bg-white rounded-[28px] p-[18px] md:p-[24px] space-y-[12px] md:space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
           <div className="flex items-start justify-between gap-[10px]">
             <div>
               {listing.type === "ad" && (
@@ -271,7 +271,7 @@ export function ListingDetailClient({
             )}
           </div>
         ) : (
-          <div className="bg-white rounded-[24px] p-[14px] flex items-center justify-between gap-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+          <div className="bg-white rounded-[24px] p-[14px] md:p-[18px] flex items-center justify-between gap-[10px] md:gap-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
             <button
               type="button"
               onClick={() => {

@@ -163,7 +163,7 @@ export default function MyListingsAnalyticsPage() {
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-dvh pb-[48px]"
     >
-      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 px-[19px] md:px-[36px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
         <div className="max-w-[980px] mx-auto flex items-center justify-between gap-[10px]">
           <div className="flex items-center gap-[12px] min-w-0">
             <motion.button
@@ -200,7 +200,7 @@ export default function MyListingsAnalyticsPage() {
         </div>
       </header>
 
-      <main className="max-w-[980px] mx-auto px-[19px] md:px-[28px] pt-[4px] space-y-[12px]">
+      <main className="max-w-[1040px] mx-auto px-[19px] md:px-[36px] pt-[4px] md:pt-[10px] space-y-[12px] md:space-y-[18px]">
         {isLoading && (
           <div className="py-[56px] flex justify-center">
             <Loader2 className="size-[26px] animate-spin text-[#007de4]" />
@@ -289,7 +289,7 @@ export default function MyListingsAnalyticsPage() {
         {!isLoading && !unauth && data && !data.locked && (
           <>
             {/* 4 KPI Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-[10px] md:gap-[12px]">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-[10px] md:gap-[16px]">
               <div className="bg-white rounded-[22px] p-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                 <div className="size-[32px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
                   <Eye className="size-[16px]" />

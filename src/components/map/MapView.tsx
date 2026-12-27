@@ -434,10 +434,10 @@ export function MapView() {
   ];
 
   return (
-    <div className="relative h-dvh md:h-[calc(100dvh-72px)] w-full overflow-hidden bg-[#e9f0fb]">
+    <div className="relative h-dvh md:h-[calc(100dvh-80px)] w-full overflow-hidden bg-[#e9f0fb]">
       {/* Top Floating Filter Pills + Walkability Banner */}
-      <header className="fixed top-0 md:top-[84px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:max-w-[500px] z-30 px-[19px] pt-[19px] md:pt-0 space-y-[8px]">
-        <div className="h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_4px_18px_rgba(0,30,80,0.08)]">
+      <header className="fixed top-0 md:top-[96px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:max-w-[560px] z-30 px-[19px] pt-[19px] md:pt-0 space-y-[8px] md:space-y-[10px]">
+        <div className="h-[45px] md:h-[52px] bg-white rounded-full p-[4px] md:p-[5px] flex items-center relative shadow-[0_4px_18px_rgba(0,30,80,0.08)]">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = filter === tab.id;
@@ -465,7 +465,7 @@ export function MapView() {
         </div>
 
         {walkBanner && (
-          <div className="bg-white/90 backdrop-blur-md rounded-full px-[14px] py-[6px] text-[13px] font-medium text-[#323232] text-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] truncate">
+          <div className="bg-white/90 backdrop-blur-md rounded-full px-[14px] py-[6px] md:px-[18px] md:py-[8px] text-[13px] font-medium text-[#323232] text-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] truncate">
             {walkBanner}
           </div>
         )}
@@ -507,7 +507,7 @@ export function MapView() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 16, filter: "blur(4px)" }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-[94px] md:bottom-[28px] left-1/2 -translate-x-1/2 md:left-[28px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[400px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
+            className="fixed bottom-[94px] md:bottom-[28px] left-1/2 -translate-x-1/2 md:left-[28px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[420px] bg-white rounded-[24px] p-[16px] md:p-[20px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
           >
             <div className="flex items-start justify-between gap-[10px]">
               <div className="min-w-0">

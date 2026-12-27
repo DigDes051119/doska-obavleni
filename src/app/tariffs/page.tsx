@@ -31,7 +31,7 @@ export default function TariffsPage() {
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-dvh pb-[40px]"
     >
-      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 px-[19px] md:px-[36px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
         <div className="max-w-[1020px] mx-auto flex items-center gap-[12px]">
           <motion.button
             type="button"
@@ -46,7 +46,7 @@ export default function TariffsPage() {
         </div>
       </header>
 
-      <main className="max-w-[1020px] mx-auto px-[19px] md:px-[28px] pt-[4px] grid grid-cols-1 md:grid-cols-3 gap-[12px] md:gap-[16px] items-stretch">
+      <main className="max-w-[1060px] mx-auto px-[19px] md:px-[36px] pt-[4px] md:pt-[10px] grid grid-cols-1 md:grid-cols-3 gap-[12px] md:gap-[20px] items-stretch">
         {plans.map((planId) => {
           const cfg = PLAN_CONFIGS[planId];
           const isCurrent = currentPlan === planId;
@@ -55,7 +55,7 @@ export default function TariffsPage() {
           return (
             <div
               key={planId}
-              className={`bg-white rounded-[26px] p-[18px] flex flex-col justify-between gap-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] ${
+              className={`bg-white rounded-[26px] p-[18px] md:p-[24px] flex flex-col justify-between gap-[12px] md:gap-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] ${
                 isCurrent ? "ring-2 ring-[#007de4]" : ""
               }`}
             >

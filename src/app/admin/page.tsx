@@ -276,7 +276,7 @@ export default function AdminPage() {
       className="min-h-dvh pb-[110px]"
     >
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 px-[19px] md:px-[36px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
         <div className="max-w-[1080px] mx-auto flex items-center justify-between">
           <div>
             <h1 className="text-[22px] font-semibold text-[#323232] leading-tight">
@@ -302,7 +302,7 @@ export default function AdminPage() {
         </div>
       </header>
 
-      <main className="max-w-[1080px] mx-auto px-[19px] md:px-[28px] space-y-[14px]">
+      <main className="max-w-[1140px] mx-auto px-[19px] md:px-[36px] space-y-[14px] md:space-y-[18px]">
         {/* Funnel Tab */}
         {tab === "funnel" && <AdminFunnelTab />}
 
@@ -318,7 +318,7 @@ export default function AdminPage() {
                     </div>
                     <h2 className="text-[16px] font-semibold text-[#323232]">Посещаемость сайта</h2>
                   </div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-[8px] md:gap-[12px]">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-[8px] md:gap-[16px]">
                     {[
                       { label: "Сегодня", value: analytics.traffic.visitorsToday },
                       { label: "За 7 дней", value: analytics.traffic.visitors7d },
@@ -374,7 +374,7 @@ export default function AdminPage() {
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-[14px]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-[14px] md:gap-[18px]">
                   <BarList title="Операционные системы" items={analytics.traffic.os} />
                   <BarList title="Браузеры и приложения" items={analytics.traffic.browsers} />
                   <BarList title="Источники переходов" items={analytics.traffic.referrers} />
