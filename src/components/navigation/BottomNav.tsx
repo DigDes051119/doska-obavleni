@@ -91,19 +91,14 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
                 onTabChange("board");
               }
             }}
-            className="flex items-center gap-[11px] px-[8px] pt-[4px]"
+            aria-label="Kido Desk"
+            className="flex items-center justify-center px-[8px] pt-[8px] pb-[4px]"
           >
             <img
-              src="/favicon.png"
+              src="/kido-logo.svg"
               alt="Kido Desk"
-              className="size-[38px] rounded-[12px] object-cover shrink-0 shadow-[0_2px_8px_rgba(0,125,228,0.18)]"
+              className="h-[64px] w-auto object-contain select-none"
             />
-            <div className="min-w-0">
-              <p className="text-[16px] font-semibold text-[#323232] leading-tight truncate">
-                Kido Desk
-              </p>
-              <p className="text-[11.5px] text-[#8a94a6] truncate">Бишкек</p>
-            </div>
           </Link>
 
           {/* Navigation Items */}
