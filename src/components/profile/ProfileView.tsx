@@ -592,6 +592,16 @@ export function ProfileView() {
               )}
             </motion.button>
 
+            <PushSettingsCard
+              segment={
+                profile.plan === "pro" || profile.plan === "max"
+                  ? "business"
+                  : "parent"
+              }
+            />
+
+            <LegalLinksSection />
+
             <motion.button
               type="button"
               whileTap={{ scale: 0.97 }}
@@ -605,15 +615,9 @@ export function ProfileView() {
         </motion.div>
       )}
 
-      {!isLoading && (
+      {!isLoading && !profile && (
         <div className="mt-[18px] space-y-[18px]">
-          <PushSettingsCard
-            segment={
-              profile && (profile.plan === "pro" || profile.plan === "max")
-                ? "business"
-                : "parent"
-            }
-          />
+          <PushSettingsCard segment="parent" />
           <LegalLinksSection />
         </div>
       )}

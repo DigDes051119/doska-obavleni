@@ -14,8 +14,8 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   const tabs: { id: NavTab; label: string; iconSrc: string }[] = [
     { id: "board", label: "Доска", iconSrc: "/figma/71c68.svg" },
     { id: "my-listings", label: "Мои объявления", iconSrc: "/figma/86cf0.svg" },
-    { id: "profile", label: "Профиль", iconSrc: "/figma/26487.svg" },
     { id: "map", label: "Карта", iconSrc: "/figma/map-pin.svg" },
+    { id: "profile", label: "Профиль", iconSrc: "/figma/26487.svg" },
   ];
 
   return (

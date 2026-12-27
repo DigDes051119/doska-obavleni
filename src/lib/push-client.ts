@@ -7,6 +7,30 @@ export type PushUiState =
   | "subscribed"
   | "unsubscribed";
 
+const PUSH_OPTOUT_KEY = "kido_push_optout";
+
+export function isPushOptedOut(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(PUSH_OPTOUT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setPushOptOut(value: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (value) {
+      window.localStorage.setItem(PUSH_OPTOUT_KEY, "1");
+    } else {
+      window.localStorage.removeItem(PUSH_OPTOUT_KEY);
+    }
+  } catch {
+    // ignore
+  }
+}
+
 export function isStandalonePwa(): boolean {
   if (typeof window === "undefined") return false;
   const nav = window.navigator as Navigator & { standalone?: boolean };
@@ -153,10 +177,12 @@ export async function subscribeToPush(
     };
   }
 
+  setPushOptOut(false);
   return { ok: true, state: "subscribed" };
 }
 
 export async function unsubscribeFromPush(): Promise<{ ok: boolean; state: PushUiState }> {
+  setPushOptOut(true);
   if (!isPushApiSupported()) return { ok: false, state: "unsupported" };
 
   try {
