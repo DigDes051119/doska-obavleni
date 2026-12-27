@@ -17,7 +17,9 @@ import {
   Tablet,
   Monitor,
   Globe,
+  Send,
 } from "lucide-react";
+import { AdminFunnelTab } from "@/components/admin/AdminFunnelTab";
 import { createClient } from "@/lib/supabase/client";
 import { UiconEnvelope, UiconUser } from "@/components/ui/Uicons";
 import type { UserPlan } from "@/types/database";
@@ -108,7 +110,7 @@ export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
-  const [tab, setTab] = useState<"analytics" | "users">("analytics");
+  const [tab, setTab] = useState<"analytics" | "funnel" | "users">("analytics");
 
   async function handlePasswordLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -280,7 +282,11 @@ export default function AdminPage() {
             Kido Admin
           </h1>
           <p className="text-[12px] text-[#8a94a6]">
-            {tab === "analytics" ? "Аналитика и посещаемость" : `Пользователи • ${users.length}`}
+            {tab === "analytics"
+            ? "Аналитика и посещаемость"
+            : tab === "funnel"
+              ? "Воронка и Push-уведомления"
+              : `Пользователи • ${users.length}`}
           </p>
         </div>
         <motion.button
@@ -295,6 +301,9 @@ export default function AdminPage() {
       </header>
 
       <main className="px-[19px] space-y-[14px]">
+        {/* Funnel Tab */}
+        {tab === "funnel" && <AdminFunnelTab />}
+
         {/* Analytics Tab */}
         {tab === "analytics" && analytics && (
           <>
@@ -606,11 +615,12 @@ export default function AdminPage() {
       {/* Admin Bottom Bar (outside motion.div so position:fixed is anchored to viewport) */}
       <nav
         aria-label="Навигация админки"
-        className="fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[260px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
+        className="fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[332px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
       >
         {([
           { id: "analytics", label: "Аналитика", Icon: BarChart3 },
-          { id: "users", label: "Пользователи", Icon: Users },
+          { id: "funnel", label: "Воронка", Icon: Send },
+          { id: "users", label: "Люди", Icon: Users },
         ] as const).map(({ id, label, Icon }) => {
           const isActive = tab === id;
           return (

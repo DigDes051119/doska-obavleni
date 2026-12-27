@@ -15,7 +15,14 @@ import {
   FileText,
   Cookie,
   ScanSearch,
+  Bell,
 } from "lucide-react";
+import {
+  getPushUiState,
+  subscribeToPush,
+  unsubscribeFromPush,
+  type PushUiState,
+} from "@/lib/push-client";
 import {
   UiconEnvelope,
   UiconMarker,
@@ -97,6 +104,92 @@ function LegalLinksSection() {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function PushSettingsCard({ segment }: { segment: "parent" | "business" }) {
+  const [pushState, setPushState] = useState<PushUiState>("unsubscribed");
+  const [busy, setBusy] = useState(false);
+  const [hint, setHint] = useState<string | null>(null);
+
+  useEffect(() => {
+    void getPushUiState().then(setPushState);
+  }, []);
+
+  async function handleToggle() {
+    setBusy(true);
+    setHint(null);
+    try {
+      if (pushState === "subscribed") {
+        const res = await unsubscribeFromPush();
+        setPushState(res.state);
+        setHint("Уведомления отключены");
+      } else {
+        const res = await subscribeToPush(segment);
+        setPushState(res.state);
+        setHint(
+          res.ok
+            ? "Push-уведомления включены!"
+            : res.error || "Не удалось включить уведомления"
+        );
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const isOn = pushState === "subscribed";
+  const statusText =
+    pushState === "subscribed"
+      ? "Включены — алерты воздуха и находки"
+      : pushState === "needs-ios-install"
+        ? "На iPhone сначала добавьте на экран «Домой»"
+        : pushState === "denied"
+          ? "Заблокированы в настройках браузера"
+          : pushState === "unsupported"
+            ? "Не поддерживаются в этом браузере"
+            : "Алерты чистого воздуха и новые находки";
+
+  return (
+    <div className="space-y-[8px]">
+      <motion.button
+        type="button"
+        whileTap={{ scale: 0.98 }}
+        disabled={busy || pushState === "unsupported"}
+        onClick={handleToggle}
+        className="w-full bg-white rounded-[24px] px-[18px] py-[14px] flex items-center justify-between shadow-[0_2px_12px_rgba(0,30,80,0.03)] disabled:opacity-70"
+      >
+        <div className="flex items-center gap-[12px] min-w-0">
+          <div
+            className={`size-[38px] rounded-full flex items-center justify-center shrink-0 ${
+              isOn ? "bg-[#e7f8ee] text-[#16a34a]" : "bg-[#deeaff] text-[#007de4]"
+            }`}
+          >
+            {busy ? (
+              <Loader2 className="size-[17px] animate-spin" />
+            ) : (
+              <Bell className="size-[18px]" />
+            )}
+          </div>
+          <div className="text-left min-w-0">
+            <p className="text-[14px] font-semibold text-[#323232] truncate">
+              Push-уведомления
+            </p>
+            <p className="text-[12px] text-[#8a94a6] truncate">{statusText}</p>
+          </div>
+        </div>
+        <div
+          className={`w-[44px] h-[26px] rounded-full p-[3px] transition-colors shrink-0 flex items-center ${
+            isOn ? "bg-[#007de4] justify-end" : "bg-[#d1d9e6] justify-start"
+          }`}
+        >
+          <span className="size-[20px] rounded-full bg-white shadow-sm block" />
+        </div>
+      </motion.button>
+      {hint && (
+        <p className="text-[12px] text-[#007de4] px-[10px] font-medium">{hint}</p>
+      )}
     </div>
   );
 }
@@ -513,7 +606,14 @@ export function ProfileView() {
       )}
 
       {!isLoading && (
-        <div className="mt-[18px]">
+        <div className="mt-[18px] space-y-[18px]">
+          <PushSettingsCard
+            segment={
+              profile && (profile.plan === "pro" || profile.plan === "max")
+                ? "business"
+                : "parent"
+            }
+          />
           <LegalLinksSection />
         </div>
       )}
