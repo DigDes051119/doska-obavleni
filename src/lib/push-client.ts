@@ -89,9 +89,24 @@ export async function subscribeToPush(
     return { ok: false, error: "Ваш браузер не поддерживает Push-уведомления", state: "unsupported" };
   }
 
-  const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+  let vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || "";
   if (!vapidPublicKey) {
-    return { ok: false, error: "VAPID-ключ не настроен", state: "unsupported" };
+    try {
+      const keyRes = await fetch("/api/push/subscribe", { cache: "no-store" });
+      if (keyRes.ok) {
+        const keyJson = (await keyRes.json()) as { publicKey?: string | null };
+        vapidPublicKey = keyJson.publicKey || "";
+      }
+    } catch {
+      // ignore
+    }
+  }
+  if (!vapidPublicKey) {
+    return {
+      ok: false,
+      error: "VAPID-ключ не настроен на сервере",
+      state: "unsubscribed",
+    };
   }
 
   const permission = await Notification.requestPermission();

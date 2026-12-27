@@ -7,6 +7,12 @@ import { isWebPushConfigured, sendWebPushNotification } from "@/lib/funnel/webpu
 
 export const dynamic = "force-dynamic";
 
+export async function GET() {
+  return ok({
+    publicKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || null,
+  });
+}
+
 const schema = z.object({
   endpoint: z.string().url().max(1000),
   keys: z.object({
