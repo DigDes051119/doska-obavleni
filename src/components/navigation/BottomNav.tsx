@@ -25,7 +25,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
       {/* Mobile Bottom Capsule Bar */}
       <nav
         aria-label="Основная навигация"
-        className="md:hidden fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[305px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_180px_25px_rgba(0,0,0,0),0px_115px_23px_rgba(0,0,0,0.01),0px_65px_19.5px_rgba(0,0,0,0.04),0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
+        className="md:hidden fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[332px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_180px_25px_rgba(0,0,0,0),0px_115px_23px_rgba(0,0,0,0.01),0px_65px_19.5px_rgba(0,0,0,0.04),0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
       >
         {NAV_TABS.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -65,7 +65,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
                     animate={{ opacity: 1, width: "auto" }}
                     exit={{ opacity: 0, width: 0 }}
                     transition={{ duration: 0.18 }}
-                    className="text-[14px] font-normal leading-none whitespace-nowrap overflow-hidden"
+                    className="text-[16px] font-normal leading-none whitespace-nowrap overflow-hidden"
                   >
                     {tab.label}
                   </motion.span>
@@ -101,53 +101,56 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             />
           </Link>
 
-          {/* Center White Capsule Navigation */}
-          <nav className="bg-white rounded-full p-[5px] flex items-center gap-[4px] shadow-[0_6px_22px_rgba(0,30,80,0.06)]">
-            {NAV_TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => onTabChange?.(tab.id)}
-                  className={`relative h-[40px] px-[16px] rounded-full flex items-center gap-[7px] text-[13.5px] font-medium whitespace-nowrap transition-colors z-10 ${
-                    isActive
-                      ? "text-white"
-                      : "text-[#323232] hover:bg-[#f4f8ff]"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="desktop-nav-pill"
-                      transition={APPLE_SNAPPY}
-                      className="absolute inset-0 bg-[#007de4] rounded-full -z-10"
-                    />
-                  )}
-                  <img
-                    src={tab.iconSrc}
-                    alt=""
-                    className={`size-[17px] shrink-0 ${
-                      isActive
-                        ? "brightness-0 invert"
-                        : "brightness-0 opacity-75"
-                    }`}
-                  />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
           {/* Right Primary CTA */}
           <Link
             href="/my-listings/new"
-            className="h-[44px] px-[18px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[13.5px] font-medium flex items-center gap-[6px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
+            className="h-[44px] px-[18px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[15.5px] font-medium flex items-center gap-[6px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
           >
             <Plus className="size-[17px]" strokeWidth={2.2} />
             Подать объявление
           </Link>
         </div>
       </header>
+
+      {/* Desktop Fixed Bottom Capsule Tab Bar */}
+      <nav
+        aria-label="Навигация по разделам"
+        className="hidden md:flex fixed bottom-[24px] left-1/2 -translate-x-1/2 z-40 bg-white rounded-full p-[6px] items-center gap-[4px] shadow-[0_12px_36px_rgba(0,30,80,0.12)]"
+      >
+        {NAV_TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => onTabChange?.(tab.id)}
+              className={`relative h-[44px] px-[20px] rounded-full flex items-center gap-[8px] text-[15.5px] font-medium whitespace-nowrap transition-colors z-10 ${
+                isActive
+                  ? "text-white"
+                  : "text-[#323232] hover:bg-[#f4f8ff]"
+              }`}
+            >
+              {isActive && (
+                <motion.div
+                  layoutId="desktop-nav-pill"
+                  transition={APPLE_SNAPPY}
+                  className="absolute inset-0 bg-[#007de4] rounded-full -z-10"
+                />
+              )}
+              <img
+                src={tab.iconSrc}
+                alt=""
+                className={`size-[18px] shrink-0 ${
+                  isActive
+                    ? "brightness-0 invert"
+                    : "brightness-0 opacity-75"
+                }`}
+              />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </>
   );
 }

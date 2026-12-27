@@ -41,16 +41,16 @@ export function CategoryFeedClient({ listings }: CategoryFeedClientProps) {
           className="size-[136px] mx-auto object-contain rounded-[20px]"
         />
         <div className="space-y-[4px]">
-          <p className="text-[16px] font-semibold text-[#323232]">
+          <p className="text-[18px] font-semibold text-[#323232]">
             В этой категории пока нет объявлений
           </p>
-          <p className="text-[12px] text-[#8a94a6]">
+          <p className="text-[14px] text-[#8a94a6]">
             Посмотрите все предложения родителей и специалистов на главной доске
           </p>
         </div>
         <Link
           href="/"
-          className="inline-flex items-center justify-center h-[42px] px-[20px] rounded-full bg-[#007de4] text-white text-[13px] font-medium"
+          className="inline-flex items-center justify-center h-[42px] px-[20px] rounded-full bg-[#007de4] text-white text-[15px] font-medium"
         >
           Смотреть все объявления
         </Link>

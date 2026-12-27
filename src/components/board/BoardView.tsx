@@ -162,7 +162,7 @@ export function BoardView({
                     setSelectedCategoryId(cat.id);
                   }
                 }}
-                className={`px-[12px] py-[6px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`px-[12px] py-[6px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                   isSelected
                     ? "bg-[#007de4] text-white"
                     : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
@@ -176,7 +176,7 @@ export function BoardView({
       </nav>
 
       {/* Responsive Card Grid: 2 cols mobile, 3-5 cols desktop */}
-      <main className="mt-[116px] md:mt-[114px] mx-[19px] md:mx-[28px] h-[calc(100dvh-116px)] md:h-[calc(100dvh-186px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[40px]">
+      <main className="mt-[116px] md:mt-[114px] mx-[19px] md:mx-[28px] h-[calc(100dvh-116px)] md:h-[calc(100dvh-186px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[108px]">
         <div className="max-w-[1360px] mx-auto">
           {isLoading ? (
             <BoardSkeleton />
@@ -201,10 +201,10 @@ export function BoardView({
                     className="size-[136px] mx-auto object-contain rounded-[20px]"
                   />
                   <div className="space-y-[4px]">
-                    <p className="text-[16px] font-semibold text-[#323232]">
+                    <p className="text-[18px] font-semibold text-[#323232]">
                       Пока ничего нет
                     </p>
-                    <p className="text-[12px] text-[#8a94a6]">
+                    <p className="text-[14px] text-[#8a94a6]">
                       {activeType === "ad"
                         ? "Здесь появятся объявления от родителей"
                         : "Здесь появятся проверенные услуги"}
@@ -247,7 +247,7 @@ export function BoardView({
                 >
               <div className="w-[36px] h-[4px] bg-[#e2e8f0] rounded-full mx-auto mb-[16px]" />
               <div className="flex items-center justify-between mb-[16px]">
-                <h2 className="text-[18px] font-semibold text-[#323232]">Фильтры</h2>
+                <h2 className="text-[20px] font-semibold text-[#323232]">Фильтры</h2>
                 <button
                   type="button"
                   onClick={() => setIsFilterOpen(false)}
@@ -259,7 +259,7 @@ export function BoardView({
 
               <div className="space-y-[16px]">
                 <div>
-                  <p className="text-[12px] font-medium text-[#8a94a6] mb-[8px]">
+                  <p className="text-[14px] font-medium text-[#8a94a6] mb-[8px]">
                     Сортировка
                   </p>
                   <div className="flex flex-wrap gap-[8px]">
@@ -272,7 +272,7 @@ export function BoardView({
                         key={opt.id}
                         type="button"
                         onClick={() => setSortOrder(opt.id)}
-                        className={`px-[12px] py-[7px] rounded-full text-[12px] font-medium transition-colors ${
+                        className={`px-[12px] py-[7px] rounded-full text-[14px] font-medium transition-colors ${
                           sortOrder === opt.id
                             ? "bg-[#007de4] text-white"
                             : "bg-[#f0f4fa] text-[#323232]"
@@ -286,14 +286,14 @@ export function BoardView({
 
                 {categories.length > 0 && (
                   <div>
-                    <p className="text-[12px] font-medium text-[#8a94a6] mb-[8px]">
+                    <p className="text-[14px] font-medium text-[#8a94a6] mb-[8px]">
                       Категория
                     </p>
                     <div className="flex flex-wrap gap-[8px]">
                       <button
                         type="button"
                         onClick={() => setSelectedCategoryId(null)}
-                        className={`px-[12px] py-[7px] rounded-full text-[12px] font-medium ${
+                        className={`px-[12px] py-[7px] rounded-full text-[14px] font-medium ${
                           selectedCategoryId === null
                             ? "bg-[#007de4] text-white"
                             : "bg-[#f0f4fa] text-[#323232]"
@@ -306,7 +306,7 @@ export function BoardView({
                           key={cat.id}
                           type="button"
                           onClick={() => setSelectedCategoryId(cat.id)}
-                          className={`px-[12px] py-[7px] rounded-full text-[12px] font-medium ${
+                          className={`px-[12px] py-[7px] rounded-full text-[14px] font-medium ${
                             selectedCategoryId === cat.id
                               ? "bg-[#007de4] text-white"
                               : "bg-[#f0f4fa] text-[#323232]"
@@ -322,7 +322,7 @@ export function BoardView({
                 <button
                   type="button"
                   onClick={() => setIsFilterOpen(false)}
-                  className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium mt-[8px]"
+                  className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[16px] font-medium mt-[8px]"
                 >
                   Применить
                 </button>

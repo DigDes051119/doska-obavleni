@@ -50,11 +50,11 @@ function BarList({ title, items, labelMap }: { title: string; items: Bucket[]; l
   const max = items[0]?.count || 1;
   return (
     <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-      <h2 className="text-[14px] font-semibold text-[#323232]">{title}</h2>
+      <h2 className="text-[16px] font-semibold text-[#323232]">{title}</h2>
       <div className="space-y-[8px]">
         {items.map((it) => (
           <div key={it.name} className="space-y-[3px]">
-            <div className="flex items-center justify-between gap-[8px] text-[12px]">
+            <div className="flex items-center justify-between gap-[8px] text-[14px]">
               <span className="text-[#323232] truncate">{labelMap?.[it.name] ?? it.name}</span>
               <span className="font-semibold text-[#007de4] shrink-0">{it.count}</span>
             </div>
@@ -211,10 +211,10 @@ export default function AdminPage() {
           <div className="size-[56px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
             <Lock className="size-[24px]" />
           </div>
-          <h1 className="text-[18px] font-semibold text-[#323232]">
+          <h1 className="text-[20px] font-semibold text-[#323232]">
             Kido Admin
           </h1>
-          <p className="text-[12px] text-[#8a94a6]">
+          <p className="text-[14px] text-[#8a94a6]">
             Введите логин и пароль администратора
           </p>
 
@@ -224,7 +224,7 @@ export default function AdminPage() {
             onChange={(e) => setUsername(e.target.value)}
             placeholder="Логин"
             autoComplete="username"
-            className="w-full h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+            className="w-full h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc] text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
           />
           <input
             type="password"
@@ -232,17 +232,17 @@ export default function AdminPage() {
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Пароль"
             autoComplete="current-password"
-            className="w-full h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+            className="w-full h-[44px] px-[14px] rounded-[14px] bg-[#f4f7fc] text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
           />
 
           {loginError && (
-            <p className="text-[12px] text-red-500">{loginError}</p>
+            <p className="text-[14px] text-red-500">{loginError}</p>
           )}
 
           <button
             type="submit"
             disabled={isLoggingIn}
-            className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] disabled:opacity-50"
+            className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px] disabled:opacity-50"
           >
             {isLoggingIn && <Loader2 className="size-[16px] animate-spin" />}
             Войти
@@ -256,10 +256,10 @@ export default function AdminPage() {
     return (
       <div className="min-h-dvh px-[19px] flex flex-col items-center justify-center text-center">
         <div className="bg-white rounded-[28px] p-[24px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] max-w-[340px] w-full">
-          <h1 className="text-[18px] font-semibold text-[#323232]">
+          <h1 className="text-[20px] font-semibold text-[#323232]">
             Доступ запрещён
           </h1>
-          <p className="text-[13px] text-[#8a94a6]">
+          <p className="text-[15px] text-[#8a94a6]">
             У этого аккаунта нет прав администратора Kido.
           </p>
         </div>
@@ -279,10 +279,10 @@ export default function AdminPage() {
       <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
         <div className="max-w-[1080px] mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-[20px] font-semibold text-[#323232] leading-tight">
+            <h1 className="text-[22px] font-semibold text-[#323232] leading-tight">
               Kido Admin
             </h1>
-            <p className="text-[12px] text-[#8a94a6]">
+            <p className="text-[14px] text-[#8a94a6]">
               {tab === "analytics"
               ? "Аналитика и посещаемость"
               : tab === "funnel"
@@ -316,7 +316,7 @@ export default function AdminPage() {
                     <div className="size-[30px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center">
                       <Globe className="size-[15px]" />
                     </div>
-                    <h2 className="text-[14px] font-semibold text-[#323232]">Посещаемость сайта</h2>
+                    <h2 className="text-[16px] font-semibold text-[#323232]">Посещаемость сайта</h2>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-[8px] md:gap-[12px]">
                     {[
@@ -326,18 +326,18 @@ export default function AdminPage() {
                       { label: "Просмотров страниц", value: analytics.traffic.pageviews30d },
                     ].map((s) => (
                       <div key={s.label} className="bg-[#f4f7fc] rounded-[18px] p-[12px]">
-                        <p className="text-[20px] font-semibold text-[#323232] leading-none">{s.value}</p>
-                        <p className="text-[11px] text-[#8a94a6] mt-[4px]">{s.label}</p>
+                        <p className="text-[22px] font-semibold text-[#323232] leading-none">{s.value}</p>
+                        <p className="text-[13px] text-[#8a94a6] mt-[4px]">{s.label}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="text-[10px] text-[#8a94a6]">Уникальные посетители по устройству (просмотры — за 30 дней)</p>
+                  <p className="text-[12px] text-[#8a94a6]">Уникальные посетители по устройству (просмотры — за 30 дней)</p>
                 </div>
 
                 <div className="bg-white rounded-[24px] p-[16px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-[14px] font-semibold text-[#323232]">Посетители за 7 дней</h2>
-                    <span className="text-[11px] text-[#8a94a6]">уникальные</span>
+                    <h2 className="text-[16px] font-semibold text-[#323232]">Посетители за 7 дней</h2>
+                    <span className="text-[13px] text-[#8a94a6]">уникальные</span>
                   </div>
                   <div className="flex items-end justify-between gap-[6px] h-[90px] pt-[6px]">
                     {analytics.traffic.dailyVisits.map((day) => {
@@ -345,9 +345,9 @@ export default function AdminPage() {
                       const h = Math.max(8, Math.round((day.visitors / maxVal) * 100));
                       return (
                         <div key={day.label} className="flex-1 flex flex-col items-center gap-[4px] h-full justify-end">
-                          <span className="text-[9px] font-semibold text-[#007de4]">{day.visitors}</span>
+                          <span className="text-[11px] font-semibold text-[#007de4]">{day.visitors}</span>
                           <div style={{ height: `${h}%` }} className="w-full max-w-[26px] rounded-t-[8px] bg-[#007de4]/85" />
-                          <span className="text-[9px] text-[#8a94a6]">{day.label}</span>
+                          <span className="text-[11px] text-[#8a94a6]">{day.label}</span>
                         </div>
                       );
                     })}
@@ -356,7 +356,7 @@ export default function AdminPage() {
 
                 {analytics.traffic.devices.length > 0 && (
                   <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-                    <h2 className="text-[14px] font-semibold text-[#323232]">Устройства</h2>
+                    <h2 className="text-[16px] font-semibold text-[#323232]">Устройства</h2>
                     <div className="grid grid-cols-3 gap-[8px]">
                       {(["mobile", "tablet", "desktop"] as const).map((d) => {
                         const Icon = d === "mobile" ? Smartphone : d === "tablet" ? Tablet : Monitor;
@@ -365,8 +365,8 @@ export default function AdminPage() {
                         return (
                           <div key={d} className="bg-[#f4f7fc] rounded-[18px] p-[10px] text-center">
                             <Icon className="size-[18px] text-[#007de4] mx-auto" />
-                            <p className="text-[16px] font-semibold text-[#323232] mt-[4px]">{Math.round((count / total) * 100)}%</p>
-                            <p className="text-[10px] text-[#8a94a6]">{DEVICE_LABELS[d]} • {count}</p>
+                            <p className="text-[18px] font-semibold text-[#323232] mt-[4px]">{Math.round((count / total) * 100)}%</p>
+                            <p className="text-[12px] text-[#8a94a6]">{DEVICE_LABELS[d]} • {count}</p>
                           </div>
                         );
                       })}
@@ -383,16 +383,16 @@ export default function AdminPage() {
               </>
             )}
 
-            <h2 className="text-[13px] font-semibold text-[#6b7688] pt-[4px] px-[4px]">Контент и пользователи</h2>
+            <h2 className="text-[15px] font-semibold text-[#6b7688] pt-[4px] px-[4px]">Контент и пользователи</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-[8px] md:gap-[12px]">
               <div className="bg-white rounded-[24px] p-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                 <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[10px]">
                   <Users className="size-[17px]" />
                 </div>
-                <p className="text-[22px] font-semibold text-[#323232] leading-none">
+                <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {analytics.totalUsers}
                 </p>
-                <p className="text-[12px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[14px] text-[#8a94a6] mt-[4px]">
                   Пользователей
                 </p>
               </div>
@@ -401,10 +401,10 @@ export default function AdminPage() {
                 <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[10px]">
                   <Package className="size-[17px]" />
                 </div>
-                <p className="text-[22px] font-semibold text-[#323232] leading-none">
+                <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {analytics.adsCount}
                 </p>
-                <p className="text-[12px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[14px] text-[#8a94a6] mt-[4px]">
                   Объявлений
                 </p>
               </div>
@@ -413,25 +413,25 @@ export default function AdminPage() {
                 <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[10px]">
                   <Briefcase className="size-[17px]" />
                 </div>
-                <p className="text-[22px] font-semibold text-[#323232] leading-none">
+                <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {analytics.servicesCount}
                 </p>
-                <p className="text-[12px] text-[#8a94a6] mt-[4px]">Услуг</p>
+                <p className="text-[14px] text-[#8a94a6] mt-[4px]">Услуг</p>
               </div>
 
               <div className="bg-white rounded-[24px] p-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                 <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[10px]">
                   <Eye className="size-[17px]" />
                 </div>
-                <p className="text-[22px] font-semibold text-[#323232] leading-none">
+                <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {analytics.totalViews}
                 </p>
-                <p className="text-[12px] text-[#8a94a6] mt-[4px]">Просмотров</p>
+                <p className="text-[14px] text-[#8a94a6] mt-[4px]">Просмотров</p>
               </div>
             </div>
 
             {/* Tariffs Distribution */}
-            <div className="bg-white rounded-[22px] px-[16px] py-[12px] flex items-center justify-between text-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+            <div className="bg-white rounded-[22px] px-[16px] py-[12px] flex items-center justify-between text-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
               <span className="text-[#8a94a6]">
                 Free: <b className="text-[#323232]">{analytics.freeUsers}</b>
               </span>
@@ -446,10 +446,10 @@ export default function AdminPage() {
             {/* 7-Day Activity Bar Chart */}
             <div className="bg-white rounded-[24px] p-[16px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
               <div className="flex items-center justify-between">
-                <h2 className="text-[14px] font-semibold text-[#323232]">
+                <h2 className="text-[16px] font-semibold text-[#323232]">
                   Активность за 7 дней
                 </h2>
-                <span className="text-[11px] text-[#8a94a6]">
+                <span className="text-[13px] text-[#8a94a6]">
                   Юзеры + Объявления
                 </span>
               </div>
@@ -471,7 +471,7 @@ export default function AdminPage() {
                         className="w-full max-w-[26px] rounded-t-[8px] bg-[#007de4]/85 transition-all"
                         title={`${day.label}: ${day.users} юз., ${day.listings} об.`}
                       />
-                      <span className="text-[9px] text-[#8a94a6]">
+                      <span className="text-[11px] text-[#8a94a6]">
                         {day.label}
                       </span>
                     </div>
@@ -483,7 +483,7 @@ export default function AdminPage() {
             {/* Cities & Geography */}
             {analytics.citiesBreakdown.length > 0 && (
               <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-                <h2 className="text-[14px] font-semibold text-[#323232]">
+                <h2 className="text-[16px] font-semibold text-[#323232]">
                   География (города)
                 </h2>
                 <div className="space-y-[8px]">
@@ -492,7 +492,7 @@ export default function AdminPage() {
                     const pct = Math.round((city.count / maxCity) * 100);
                     return (
                       <div key={city.name} className="space-y-[3px]">
-                        <div className="flex items-center justify-between text-[12px]">
+                        <div className="flex items-center justify-between text-[14px]">
                           <span className="text-[#323232]">{city.name}</span>
                           <span className="font-semibold text-[#007de4]">
                             {city.count}
@@ -514,14 +514,14 @@ export default function AdminPage() {
             {/* Top Categories */}
             {analytics.categoriesBreakdown.length > 0 && (
               <div className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-                <h2 className="text-[14px] font-semibold text-[#323232]">
+                <h2 className="text-[16px] font-semibold text-[#323232]">
                   Популярные категории
                 </h2>
                 <div className="flex flex-wrap gap-[6px]">
                   {analytics.categoriesBreakdown.map((cat) => (
                     <span
                       key={cat.name}
-                      className="px-[10px] py-[5px] rounded-full bg-[#f0f4fa] text-[12px] text-[#323232]"
+                      className="px-[10px] py-[5px] rounded-full bg-[#f0f4fa] text-[14px] text-[#323232]"
                     >
                       {cat.name}{" "}
                       <b className="text-[#007de4]">{cat.count}</b>
@@ -543,7 +543,7 @@ export default function AdminPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Поиск по имени, email или телефону..."
-            className="w-full bg-transparent text-[13px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+            className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
           />
         </div>
 
@@ -569,18 +569,18 @@ export default function AdminPage() {
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-[5px]">
-                    <p className="text-[14px] font-semibold text-[#323232] truncate">
+                    <p className="text-[16px] font-semibold text-[#323232] truncate">
                       {u.full_name || "Без имени"}
                     </p>
                     {(u.plan === "pro" || u.plan === "max") && (
                       <ShieldCheck className="size-[14px] text-[#007de4] shrink-0" />
                     )}
                   </div>
-                  <p className="text-[11px] text-[#8a94a6] truncate">
+                  <p className="text-[13px] text-[#8a94a6] truncate">
                     {u.email}
                   </p>
                   {(u.phone || u.city) && (
-                    <p className="text-[11px] text-[#8a94a6] truncate">
+                    <p className="text-[13px] text-[#8a94a6] truncate">
                       {[u.city, u.phone].filter(Boolean).join(" • ")}
                     </p>
                   )}
@@ -597,7 +597,7 @@ export default function AdminPage() {
                       type="button"
                       disabled={updatingId === u.id}
                       onClick={() => handlePlanChange(u.id, p)}
-                      className={`flex-1 h-full rounded-full text-[12px] font-medium uppercase transition-colors ${
+                      className={`flex-1 h-full rounded-full text-[14px] font-medium uppercase transition-colors ${
                         isActive
                           ? "bg-[#007de4] text-white shadow-sm"
                           : "text-[#323232]"
@@ -636,7 +636,7 @@ export default function AdminPage() {
                 setTab(id);
                 window.scrollTo({ top: 0 });
               }}
-              className={`relative flex-1 rounded-[52px] py-[13px] flex items-center justify-center gap-[6px] text-[13px] transition-colors ${
+              className={`relative flex-1 rounded-[52px] py-[13px] flex items-center justify-center gap-[6px] text-[15px] transition-colors ${
                 isActive ? "text-white" : "text-[#323232]"
               }`}
             >

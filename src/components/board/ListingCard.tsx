@@ -107,12 +107,12 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
           (listing.type === "service" && listing.home_visit)) && (
           <div className="absolute top-[8px] left-[8px] flex flex-col gap-[4px]">
             {listing.author?.plan === "max" && (
-              <span className="px-[8px] py-[3px] rounded-full bg-[#007de4] text-white text-[10px] font-semibold shadow-sm">
+              <span className="px-[8px] py-[3px] rounded-full bg-[#007de4] text-white text-[12px] font-semibold shadow-sm">
                 Рекомендуем
               </span>
             )}
             {listing.type === "service" && listing.home_visit && (
-              <span className="px-[8px] py-[3px] rounded-full bg-white/95 text-[#007de4] text-[10px] font-semibold shadow-sm">
+              <span className="px-[8px] py-[3px] rounded-full bg-white/95 text-[#007de4] text-[12px] font-semibold shadow-sm">
                 Выезд на дом
               </span>
             )}
@@ -139,17 +139,17 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
         {listing.type === "ad" ? (
           <div className="flex flex-col items-start gap-[6px]">
             {listing.category && (
-              <span className="border border-[#007de4] rounded-[24px] px-[6px] py-[2px] text-[11px] leading-[1.1] text-[#007de4] truncate max-w-full">
+              <span className="border border-[#007de4] rounded-[24px] px-[6px] py-[2px] text-[13px] leading-[1.1] text-[#007de4] truncate max-w-full">
                 {listing.category.name}
               </span>
             )}
             <div className="flex items-baseline gap-[3px] min-w-0 w-full">
-              <span className="text-[18px] font-medium leading-none text-[#323232] tracking-[-0.02em] truncate">
+              <span className="text-[20px] font-medium leading-none text-[#323232] tracking-[-0.02em] truncate">
                 {formatPrice(listing.price)}
               </span>
               {listing.price !== null &&
                 (listing.currency === "USD" ? (
-                  <span className="text-[16px] font-medium text-[#323232] leading-none">
+                  <span className="text-[18px] font-medium text-[#323232] leading-none">
                     $
                   </span>
                 ) : (
@@ -163,13 +163,13 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
           </div>
         ) : (
           <div className="flex items-center justify-between gap-[4px]">
-            <h3 className="text-[15px] font-medium leading-[1.15] text-[#323232] truncate">
+            <h3 className="text-[17px] font-medium leading-[1.15] text-[#323232] truncate">
               {listing.title}
             </h3>
           </div>
         )}
 
-        <p className="text-[12px] leading-[1.25] text-[#323232] line-clamp-2 overflow-hidden">
+        <p className="text-[14px] leading-[1.25] text-[#323232] line-clamp-2 overflow-hidden">
           {listing.description}
         </p>
       </div>

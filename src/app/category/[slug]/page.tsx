@@ -123,12 +123,12 @@ export default async function CategoryPage({ params }: Props) {
           >
             <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
           </Link>
-          <h1 className="text-[18px] leading-[1.2] font-semibold text-[#323232]">
+          <h1 className="text-[20px] leading-[1.2] font-semibold text-[#323232]">
             {category.seoTitle}
           </h1>
         </header>
 
-        <p className="text-[13px] leading-[1.45] text-[#5e6a7d] mb-[12px]">
+        <p className="text-[15px] leading-[1.45] text-[#5e6a7d] mb-[12px]">
           {category.seoDescription}
         </p>
 
@@ -138,7 +138,7 @@ export default async function CategoryPage({ params }: Props) {
         >
           <Link
             href="/map"
-            className="px-[12px] py-[6px] rounded-full bg-[#deeaff] text-[#007de4] text-[12px] font-medium whitespace-nowrap shrink-0"
+            className="px-[12px] py-[6px] rounded-full bg-[#deeaff] text-[#007de4] text-[14px] font-medium whitespace-nowrap shrink-0"
           >
             Карта воздуха и парков
           </Link>
@@ -146,7 +146,7 @@ export default async function CategoryPage({ params }: Props) {
             <Link
               key={c.slug}
               href={`/category/${c.slug}`}
-              className="px-[12px] py-[6px] rounded-full bg-white text-[#323232] text-[12px] font-medium whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+              className="px-[12px] py-[6px] rounded-full bg-white text-[#323232] text-[14px] font-medium whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
             >
               {c.name}
             </Link>

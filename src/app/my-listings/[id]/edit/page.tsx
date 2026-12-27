@@ -207,7 +207,7 @@ export default function EditListingPage({
         >
           <ArrowLeft className="size-[20px] text-[#323232]" />
         </button>
-        <h1 className="text-[20px] font-semibold text-[#323232]">
+        <h1 className="text-[22px] font-semibold text-[#323232]">
           Редактировать
         </h1>
       </header>
@@ -220,13 +220,13 @@ export default function EditListingPage({
         <div className="bg-white rounded-[28px] p-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] flex flex-col gap-[14px]">
           {/* Category */}
           <div>
-            <label className="text-[12px] font-medium text-[#8a94a6] block mb-[6px]">
+            <label className="text-[14px] font-medium text-[#8a94a6] block mb-[6px]">
               Категория ({type === "ad" ? "Объявление" : "Услуга"})
             </label>
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(Number(e.target.value))}
-              className="w-full h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[14px] text-[#323232] outline-none"
+              className="w-full h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[16px] text-[#323232] outline-none"
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -238,7 +238,7 @@ export default function EditListingPage({
 
           {/* Title */}
           <div>
-            <label className="text-[12px] font-medium text-[#8a94a6] block mb-[6px]">
+            <label className="text-[14px] font-medium text-[#8a94a6] block mb-[6px]">
               Заголовок
             </label>
             <input
@@ -246,14 +246,14 @@ export default function EditListingPage({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Например: Коляска 2 в 1"
-              className="w-full h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[14px] text-[#323232] outline-none"
+              className="w-full h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[16px] text-[#323232] outline-none"
             />
           </div>
 
           {/* Price & Currency */}
           <div className="flex gap-[8px]">
             <div className="flex-1">
-              <label className="text-[12px] font-medium text-[#8a94a6] block mb-[6px]">
+              <label className="text-[14px] font-medium text-[#8a94a6] block mb-[6px]">
                 Цена
               </label>
               <input
@@ -261,18 +261,18 @@ export default function EditListingPage({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="Договорная"
-                className="w-full h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[14px] text-[#323232] outline-none"
+                className="w-full h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[16px] text-[#323232] outline-none"
               />
             </div>
             <div className="w-[110px]">
-              <label className="text-[12px] font-medium text-[#8a94a6] block mb-[6px]">
+              <label className="text-[14px] font-medium text-[#8a94a6] block mb-[6px]">
                 Валюта
               </label>
               <div className="h-[44px] rounded-[16px] bg-[#f4f7fc] p-[4px] flex">
                 <button
                   type="button"
                   onClick={() => setCurrency("KGS")}
-                  className={`flex-1 rounded-[12px] text-[13px] font-medium transition-colors ${
+                  className={`flex-1 rounded-[12px] text-[15px] font-medium transition-colors ${
                     currency === "KGS"
                       ? "bg-[#007de4] text-white"
                       : "text-[#6b7688]"
@@ -283,7 +283,7 @@ export default function EditListingPage({
                 <button
                   type="button"
                   onClick={() => setCurrency("USD")}
-                  className={`flex-1 rounded-[12px] text-[13px] font-medium transition-colors ${
+                  className={`flex-1 rounded-[12px] text-[15px] font-medium transition-colors ${
                     currency === "USD"
                       ? "bg-[#007de4] text-white"
                       : "text-[#6b7688]"
@@ -297,7 +297,7 @@ export default function EditListingPage({
 
           {/* Location */}
           <div>
-            <label className="text-[12px] font-medium text-[#8a94a6] block mb-[6px]">
+            <label className="text-[14px] font-medium text-[#8a94a6] block mb-[6px]">
               Район / город
             </label>
             <input
@@ -305,13 +305,13 @@ export default function EditListingPage({
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="Бишкек, Джал"
-              className="w-full h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[14px] text-[#323232] outline-none"
+              className="w-full h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[16px] text-[#323232] outline-none"
             />
           </div>
 
           {/* Contact */}
           <div>
-            <label className="text-[12px] font-medium text-[#8a94a6] block mb-[6px]">
+            <label className="text-[14px] font-medium text-[#8a94a6] block mb-[6px]">
               Телефон для связи
             </label>
             <div className="flex gap-[8px]">
@@ -320,13 +320,13 @@ export default function EditListingPage({
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder="+996 700 000 000"
-                className="flex-1 h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[14px] text-[#323232] outline-none"
+                className="flex-1 h-[44px] rounded-[16px] bg-[#f4f7fc] px-[14px] text-[16px] text-[#323232] outline-none"
               />
               <div className="h-[44px] rounded-[16px] bg-[#f4f7fc] p-[4px] flex shrink-0">
                 <button
                   type="button"
                   onClick={() => setContactType("whatsapp")}
-                  className={`px-[10px] rounded-[12px] text-[12px] font-medium ${
+                  className={`px-[10px] rounded-[12px] text-[14px] font-medium ${
                     contactType === "whatsapp"
                       ? "bg-[#25D366] text-white"
                       : "text-[#6b7688]"
@@ -337,7 +337,7 @@ export default function EditListingPage({
                 <button
                   type="button"
                   onClick={() => setContactType("phone")}
-                  className={`px-[10px] rounded-[12px] text-[12px] font-medium ${
+                  className={`px-[10px] rounded-[12px] text-[14px] font-medium ${
                     contactType === "phone"
                       ? "bg-[#007de4] text-white"
                       : "text-[#6b7688]"
@@ -351,7 +351,7 @@ export default function EditListingPage({
 
           {/* Description */}
           <div>
-            <label className="text-[12px] font-medium text-[#8a94a6] block mb-[6px]">
+            <label className="text-[14px] font-medium text-[#8a94a6] block mb-[6px]">
               Описание
             </label>
             <textarea
@@ -359,13 +359,13 @@ export default function EditListingPage({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Расскажите подробнее..."
-              className="w-full rounded-[16px] bg-[#f4f7fc] p-[14px] text-[14px] text-[#323232] outline-none resize-none"
+              className="w-full rounded-[16px] bg-[#f4f7fc] p-[14px] text-[16px] text-[#323232] outline-none resize-none"
             />
           </div>
 
           {type === "service" && (
             <label className="flex items-center justify-between px-[14px] py-[12px] rounded-[16px] bg-[#f4f7fc] cursor-pointer">
-              <span className="text-[14px] font-medium text-[#323232]">
+              <span className="text-[16px] font-medium text-[#323232]">
                 Возможен выезд на дом
               </span>
               <input
@@ -379,7 +379,7 @@ export default function EditListingPage({
 
           {/* Photos */}
           <div>
-            <label className="text-[12px] font-medium text-[#8a94a6] block mb-[6px]">
+            <label className="text-[14px] font-medium text-[#8a94a6] block mb-[6px]">
               Фотографии (до 5 шт.)
             </label>
             <div className="flex flex-wrap gap-[8px]">
@@ -424,7 +424,7 @@ export default function EditListingPage({
           </div>
 
           {error && (
-            <p className="text-[13px] text-red-500 text-center">{error}</p>
+            <p className="text-[15px] text-red-500 text-center">{error}</p>
           )}
 
           <motion.button
@@ -432,7 +432,7 @@ export default function EditListingPage({
             whileTap={{ scale: 0.97 }}
             disabled={isSubmitting || isUploading}
             onClick={handleSubmit}
-            className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] disabled:opacity-60"
+            className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[17px] font-medium flex items-center justify-center gap-[8px] disabled:opacity-60"
           >
             {isSubmitting ? (
               <Loader2 className="size-[18px] animate-spin" />

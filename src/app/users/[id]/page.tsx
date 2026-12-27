@@ -63,10 +63,10 @@ export default function PublicUserProfilePage({
           <div className="size-[56px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
             <Lock className="size-[24px]" />
           </div>
-          <p className="text-[17px] font-semibold text-[#323232]">
+          <p className="text-[19px] font-semibold text-[#323232]">
             Нужна авторизация
           </p>
-          <p className="text-[13px] text-[#8a94a6] leading-[1.45]">
+          <p className="text-[15px] text-[#8a94a6] leading-[1.45]">
             Войдите через Google, чтобы просматривать профиль пользователя
           </p>
           <button
@@ -79,14 +79,14 @@ export default function PublicUserProfilePage({
                 },
               })
             }
-            className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium"
+            className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[16px] font-medium"
           >
             Войти с помощью Google
           </button>
           <button
             type="button"
             onClick={() => router.back()}
-            className="w-full h-[40px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-medium"
+            className="w-full h-[40px] rounded-full bg-[#f0f4fa] text-[#323232] text-[15px] font-medium"
           >
             Назад
           </button>
@@ -98,13 +98,13 @@ export default function PublicUserProfilePage({
   if (!profile) {
     return (
       <div className="min-h-dvh px-[19px] flex flex-col items-center justify-center text-center gap-[12px]">
-        <p className="text-[16px] font-medium text-[#323232]">
+        <p className="text-[18px] font-medium text-[#323232]">
           Пользователь не найден
         </p>
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-[18px] py-[10px] rounded-full bg-[#007de4] text-white text-[13px] font-medium"
+          className="px-[18px] py-[10px] rounded-full bg-[#007de4] text-white text-[15px] font-medium"
         >
           Вернуться назад
         </button>
@@ -152,11 +152,11 @@ export default function PublicUserProfilePage({
           </div>
 
           <div className="mt-[12px] flex items-center gap-[6px]">
-            <h1 className="text-[20px] font-semibold text-[#323232]">
+            <h1 className="text-[22px] font-semibold text-[#323232]">
               {profile.full_name || "Пользователь"}
             </h1>
             {isVerified && (
-              <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[11px] font-medium">
+              <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
                 <ShieldCheck className="size-[12px]" />
                 Проверен
               </span>
@@ -164,7 +164,7 @@ export default function PublicUserProfilePage({
           </div>
 
           {profile.city && (
-            <div className="mt-[4px] flex items-center gap-[4px] text-[12px] text-[#8a94a6]">
+            <div className="mt-[4px] flex items-center gap-[4px] text-[14px] text-[#8a94a6]">
               <MapPin className="size-[13px]" />
               <span>{profile.city}</span>
             </div>
@@ -173,7 +173,7 @@ export default function PublicUserProfilePage({
           {profile.phone && (
             <a
               href={`tel:${profile.phone}`}
-              className="mt-[14px] h-[42px] px-[20px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px] shadow-[0_4px_12px_rgba(0,125,228,0.24)]"
+              className="mt-[14px] h-[42px] px-[20px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center gap-[6px] shadow-[0_4px_12px_rgba(0,125,228,0.24)]"
             >
               <Phone className="size-[14px]" />
               Позвонить
@@ -183,12 +183,12 @@ export default function PublicUserProfilePage({
 
         {/* User's Listings */}
         <div className="space-y-[10px]">
-          <h2 className="text-[16px] font-semibold text-[#323232] px-[4px]">
+          <h2 className="text-[18px] font-semibold text-[#323232] px-[4px]">
             Объявления пользователя ({listings.length})
           </h2>
 
           {listings.length === 0 ? (
-            <div className="bg-white rounded-[24px] p-[24px] text-center text-[13px] text-[#8a94a6]">
+            <div className="bg-white rounded-[24px] p-[24px] text-center text-[15px] text-[#8a94a6]">
               Активных объявлений пока нет
             </div>
           ) : (

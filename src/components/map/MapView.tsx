@@ -446,7 +446,7 @@ export function MapView() {
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id)}
-                className={`relative flex-1 h-full rounded-full text-[12px] font-medium flex items-center justify-center gap-[4px] transition-colors z-10 ${
+                className={`relative flex-1 h-full rounded-full text-[14px] font-medium flex items-center justify-center gap-[4px] transition-colors z-10 ${
                   isActive ? "text-[#007de4]" : "text-[#323232]"
                 }`}
               >
@@ -465,7 +465,7 @@ export function MapView() {
         </div>
 
         {walkBanner && (
-          <div className="bg-white/90 backdrop-blur-md rounded-full px-[14px] py-[6px] text-[11px] font-medium text-[#323232] text-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] truncate">
+          <div className="bg-white/90 backdrop-blur-md rounded-full px-[14px] py-[6px] text-[13px] font-medium text-[#323232] text-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] truncate">
             {walkBanner}
           </div>
         )}
@@ -482,7 +482,7 @@ export function MapView() {
           onClick={() => void loadAirQuality(true)}
           disabled={isRefreshing}
           aria-label="Обновить данные о воздухе"
-          className="fixed bottom-[148px] md:bottom-[84px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
+          className="fixed bottom-[148px] md:bottom-[152px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
         >
           <RefreshCw className={`size-[18px] ${isRefreshing ? "animate-spin" : ""}`} />
         </motion.button>
@@ -494,7 +494,7 @@ export function MapView() {
         whileTap={{ scale: 0.92 }}
         onClick={handleLocateMe}
         aria-label="Моё местоположение"
-        className="fixed bottom-[96px] md:bottom-[28px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)]"
+        className="fixed bottom-[96px] md:bottom-[96px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)]"
       >
         <LocateFixed className="size-[20px]" />
       </motion.button>
@@ -507,24 +507,24 @@ export function MapView() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 16, filter: "blur(4px)" }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-[94px] md:bottom-[28px] left-1/2 -translate-x-1/2 md:left-[28px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[400px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
+            className="fixed bottom-[94px] md:bottom-[96px] left-1/2 -translate-x-1/2 md:left-[28px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[400px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
           >
             <div className="flex items-start justify-between gap-[10px]">
               <div className="min-w-0">
                 <div className="flex items-center gap-[8px]">
-                  <h3 className="text-[15px] font-semibold text-[#323232] truncate">
+                  <h3 className="text-[17px] font-semibold text-[#323232] truncate">
                     {selectedSpot.name}
                   </h3>
                   {selectedSpot.aqi !== undefined && (
                     <span
                       style={{ backgroundColor: getAqiColor(selectedSpot.aqi).bg }}
-                      className="px-[8px] py-[2px] rounded-full text-white text-[11px] font-semibold shrink-0"
+                      className="px-[8px] py-[2px] rounded-full text-white text-[13px] font-semibold shrink-0"
                     >
                       AQI {selectedSpot.aqi}
                     </span>
                   )}
                 </div>
-                <p className="text-[12px] text-[#8a94a6] mt-[4px] leading-[1.35]">
+                <p className="text-[14px] text-[#8a94a6] mt-[4px] leading-[1.35]">
                   {selectedSpot.subtitle}
                 </p>
 
@@ -533,7 +533,7 @@ export function MapView() {
                     {selectedSpot.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[10px] font-medium"
+                        className="px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[12px] font-medium"
                       >
                         {tag}
                       </span>

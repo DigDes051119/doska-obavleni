@@ -63,10 +63,10 @@ export function CookieBanner() {
               <Cookie className="size-[17px]" />
             </div>
             <div className="min-w-0 space-y-[4px]">
-              <p className="text-[13px] font-semibold text-[#323232] leading-tight">
+              <p className="text-[15px] font-semibold text-[#323232] leading-tight">
                 Мы используем cookie
               </p>
-              <p className="text-[11.5px] text-[#64748b] leading-[1.4]">
+              <p className="text-[13.5px] text-[#64748b] leading-[1.4]">
                 Технические — для входа и работы сайта, аналитические — чтобы улучшать сервис. Без рекламы.{" "}
                 <Link
                   href="/legal/cookies"
@@ -90,7 +90,7 @@ export function CookieBanner() {
               type="button"
               whileTap={{ scale: 0.96 }}
               onClick={handleEssentialOnly}
-              className="h-[38px] rounded-full bg-[#f0f4fa] text-[#323232] text-[12px] font-medium"
+              className="h-[38px] rounded-full bg-[#f0f4fa] text-[#323232] text-[14px] font-medium"
             >
               Только необходимые
             </motion.button>
@@ -98,7 +98,7 @@ export function CookieBanner() {
               type="button"
               whileTap={{ scale: 0.96 }}
               onClick={handleAcceptAll}
-              className="h-[38px] rounded-full bg-[#007de4] text-white text-[12px] font-medium shadow-[0_4px_12px_rgba(0,125,228,0.25)]"
+              className="h-[38px] rounded-full bg-[#007de4] text-white text-[14px] font-medium shadow-[0_4px_12px_rgba(0,125,228,0.25)]"
             >
               Принять все
             </motion.button>

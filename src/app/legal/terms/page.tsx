@@ -118,10 +118,10 @@ export default function TermsPage() {
           key={section.title}
           className="bg-white rounded-[26px] p-[18px] space-y-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.04)]"
         >
-          <h2 className="text-[15px] font-semibold text-[#323232]">
+          <h2 className="text-[17px] font-semibold text-[#323232]">
             {section.title}
           </h2>
-          <div className="text-[13px] text-[#4a5568] leading-[1.55] space-y-[8px]">
+          <div className="text-[15px] text-[#4a5568] leading-[1.55] space-y-[8px]">
             {section.body}
           </div>
         </section>

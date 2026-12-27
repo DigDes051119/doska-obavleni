@@ -220,7 +220,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
             </div>
 
             <div className="px-[20px] pb-[12px] flex items-center justify-between shrink-0">
-              <h2 className="text-[19px] font-semibold text-[#323232]">
+              <h2 className="text-[21px] font-semibold text-[#323232]">
                 Новое {type === "ad" ? "объявление" : "услуга"}
               </h2>
               <button
@@ -240,7 +240,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                     key={t}
                     type="button"
                     onClick={() => setType(t)}
-                    className={`flex-1 h-full rounded-full text-[13px] font-medium transition-colors ${
+                    className={`flex-1 h-full rounded-full text-[15px] font-medium transition-colors ${
                       type === t
                         ? "bg-white text-[#007de4] shadow-sm"
                         : "text-[#323232]"
@@ -253,7 +253,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
 
               {/* Photo Upload */}
               <div>
-                <p className="text-[12px] font-medium text-[#8a94a6] mb-[8px]">
+                <p className="text-[14px] font-medium text-[#8a94a6] mb-[8px]">
                   Фотографии ({images.length}/8)
                 </p>
                 <div className="flex gap-[8px] overflow-x-auto no-scrollbar pb-[4px]">
@@ -264,7 +264,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                       ) : (
                         <>
                           <ImagePlus className="size-[20px]" />
-                          <span className="text-[12px] mt-[3px]">Добавить</span>
+                          <span className="text-[14px] mt-[3px]">Добавить</span>
                         </>
                       )}
                       <input
@@ -299,7 +299,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
 
               {/* Categories */}
               <div>
-                <p className="text-[12px] font-medium text-[#8a94a6] mb-[8px]">
+                <p className="text-[14px] font-medium text-[#8a94a6] mb-[8px]">
                   Категория
                 </p>
                 <div className="flex flex-wrap gap-[6px]">
@@ -308,7 +308,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                       key={cat.id}
                       type="button"
                       onClick={() => setCategoryId(cat.id)}
-                      className={`px-[12px] py-[6px] rounded-full text-[12px] font-medium transition-colors ${
+                      className={`px-[12px] py-[6px] rounded-full text-[14px] font-medium transition-colors ${
                         categoryId === cat.id
                           ? "bg-[#007de4] text-white"
                           : "bg-[#f0f4fa] text-[#323232]"
@@ -329,7 +329,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   placeholder={
                     type === "ad" ? "Название товара" : "Название услуги (напр. Педиатр)"
                   }
-                  className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+                  className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
                 />
               </div>
 
@@ -341,7 +341,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     placeholder="Цена"
-                    className="w-full min-w-0 bg-transparent text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+                    className="w-full min-w-0 bg-transparent text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
                   />
                   <div className="flex items-center bg-white rounded-[11px] p-[2px] shrink-0">
                     <button
@@ -364,7 +364,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                       type="button"
                       onClick={() => setCurrency("USD")}
                       aria-label="Доллар"
-                      className={`h-[30px] w-[30px] rounded-[9px] text-[14px] font-semibold flex items-center justify-center transition-colors ${
+                      className={`h-[30px] w-[30px] rounded-[9px] text-[16px] font-semibold flex items-center justify-center transition-colors ${
                         currency === "USD"
                           ? "bg-[#deeaff] text-[#007de4]"
                           : "text-[#8a94a6]"
@@ -379,7 +379,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="Город / район"
-                  className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
+                  className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
                 />
               </div>
 
@@ -390,13 +390,13 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
                   placeholder="Телефон (+996 700 000 000)"
-                  className="w-full min-w-0 bg-transparent text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+                  className="w-full min-w-0 bg-transparent text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
                 />
                 <div className="flex items-center bg-white rounded-[11px] p-[2px] shrink-0">
                   <button
                     type="button"
                     onClick={() => setContactType("whatsapp")}
-                    className={`h-[30px] px-[9px] rounded-[9px] text-[12px] font-medium transition-colors ${
+                    className={`h-[30px] px-[9px] rounded-[9px] text-[14px] font-medium transition-colors ${
                       contactType === "whatsapp"
                         ? "bg-[#e3f9ec] text-[#16a34a]"
                         : "text-[#8a94a6]"
@@ -407,7 +407,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   <button
                     type="button"
                     onClick={() => setContactType("phone")}
-                    className={`h-[30px] px-[9px] rounded-[9px] text-[12px] font-medium transition-colors ${
+                    className={`h-[30px] px-[9px] rounded-[9px] text-[14px] font-medium transition-colors ${
                       contactType === "phone"
                         ? "bg-[#deeaff] text-[#007de4]"
                         : "text-[#8a94a6]"
@@ -425,12 +425,12 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Подробное описание..."
-                  className="w-full p-[16px] rounded-[16px] bg-[#f4f7fc] text-[14px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30 resize-none"
+                  className="w-full p-[16px] rounded-[16px] bg-[#f4f7fc] text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30 resize-none"
                 />
               </div>
 
               {error && (
-                <p className="text-[12px] text-red-500 px-[4px]">{error}</p>
+                <p className="text-[14px] text-red-500 px-[4px]">{error}</p>
               )}
 
               {/* Actions */}
@@ -439,7 +439,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => handleSubmit("draft")}
-                  className="flex-1 h-[48px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-medium disabled:opacity-50"
+                  className="flex-1 h-[48px] rounded-full bg-[#f0f4fa] text-[#323232] text-[15px] font-medium disabled:opacity-50"
                 >
                   В черновики
                 </button>
@@ -447,7 +447,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => handleSubmit("active")}
-                  className="flex-[1.5] h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium disabled:opacity-50 flex items-center justify-center gap-[6px]"
+                  className="flex-[1.5] h-[48px] rounded-full bg-[#007de4] text-white text-[16px] font-medium disabled:opacity-50 flex items-center justify-center gap-[6px]"
                 >
                   {isSubmitting && <Loader2 className="size-[16px] animate-spin" />}
                   Опубликовать

@@ -57,10 +57,10 @@ export function LimitReachedModal({
                 </div>
 
                 <div className="space-y-[6px]">
-                  <h3 className="text-[18px] font-semibold text-[#323232]">
+                  <h3 className="text-[20px] font-semibold text-[#323232]">
                     {title}
                   </h3>
-                  <p className="text-[13px] text-[#8a94a6] leading-[1.45]">
+                  <p className="text-[15px] text-[#8a94a6] leading-[1.45]">
                     {message}
                   </p>
                 </div>
@@ -73,14 +73,14 @@ export function LimitReachedModal({
                       onClose();
                       router.push("/tariffs");
                     }}
-                    className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+                    className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[16px] font-medium shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
                   >
                     Смотреть тарифы
                   </motion.button>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-full h-[40px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-medium"
+                    className="w-full h-[40px] rounded-full bg-[#f0f4fa] text-[#323232] text-[15px] font-medium"
                   >
                     Позже
                   </button>

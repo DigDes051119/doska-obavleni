@@ -39,11 +39,11 @@ export default function CookiesPolicyPage() {
       <CookieSettingsCard />
 
       <section className="bg-white rounded-[26px] p-[18px] space-y-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.04)]">
-        <h2 className="text-[15px] font-semibold text-[#323232]">
+        <h2 className="text-[17px] font-semibold text-[#323232]">
           Что такое cookie и localStorage
         </h2>
-        <p className="text-[13px] text-[#4a5568] leading-[1.55]">
-          Cookie и <code className="text-[11px] bg-[#f7faff] px-[6px] py-[1px] rounded">localStorage</code>{" "}
+        <p className="text-[15px] text-[#4a5568] leading-[1.55]">
+          Cookie и <code className="text-[13px] bg-[#f7faff] px-[6px] py-[1px] rounded">localStorage</code>{" "}
           — это небольшие служебные записи в памяти вашего браузера. Они помогают сайту
           удерживать вход в аккаунт, запоминать настройки и понимать, какие разделы
           наиболее полезны родителям Бишкека.
@@ -51,27 +51,27 @@ export default function CookiesPolicyPage() {
       </section>
 
       <section className="bg-white rounded-[26px] p-[18px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.04)]">
-        <h2 className="text-[15px] font-semibold text-[#323232]">
+        <h2 className="text-[17px] font-semibold text-[#323232]">
           Какие записи мы используем
         </h2>
         <div className="space-y-[10px]">
           {COOKIE_ITEMS.map((item) => (
             <div key={item.name} className="rounded-[18px] bg-[#f7faff] p-[12px] space-y-[4px]">
-              <code className="text-[12px] font-semibold text-[#007de4] break-all">
+              <code className="text-[14px] font-semibold text-[#007de4] break-all">
                 {item.name}
               </code>
-              <p className="text-[11px] font-medium text-[#8a94a6]">{item.type}</p>
-              <p className="text-[12.5px] text-[#4a5568] leading-[1.45]">{item.desc}</p>
+              <p className="text-[13px] font-medium text-[#8a94a6]">{item.type}</p>
+              <p className="text-[14.5px] text-[#4a5568] leading-[1.45]">{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="bg-white rounded-[26px] p-[18px] space-y-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.04)]">
-        <h2 className="text-[15px] font-semibold text-[#323232]">
+        <h2 className="text-[17px] font-semibold text-[#323232]">
           Без рекламных трекеров
         </h2>
-        <p className="text-[13px] text-[#4a5568] leading-[1.55]">
+        <p className="text-[15px] text-[#4a5568] leading-[1.55]">
           На Kido Desk не подключены сторонние рекламные сети и кросс-сайтовые
           трекеры. Убедиться в этом в реальном времени можно на странице{" "}
           <Link

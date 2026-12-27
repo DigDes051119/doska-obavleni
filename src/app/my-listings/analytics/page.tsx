@@ -79,11 +79,11 @@ function BarSection({
   const max = items[0]?.count || 1;
   return (
     <section className="bg-white rounded-[24px] p-[16px] space-y-[10px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-      <h2 className="text-[14px] font-semibold text-[#323232]">{title}</h2>
+      <h2 className="text-[16px] font-semibold text-[#323232]">{title}</h2>
       <div className="space-y-[8px]">
         {items.map((item) => (
           <div key={item.name} className="space-y-[3px]">
-            <div className="flex items-center justify-between gap-[8px] text-[12px]">
+            <div className="flex items-center justify-between gap-[8px] text-[14px]">
               <span className="text-[#323232] truncate">
                 {labelMap?.[item.name] ?? item.name}
               </span>
@@ -176,10 +176,10 @@ export default function MyListingsAnalyticsPage() {
               <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
             </motion.button>
             <div className="min-w-0">
-              <h1 className="text-[19px] font-semibold text-[#323232] leading-tight truncate">
+              <h1 className="text-[21px] font-semibold text-[#323232] leading-tight truncate">
                 Аналитика
               </h1>
-              <p className="text-[11.5px] text-[#8a94a6] truncate">
+              <p className="text-[13.5px] text-[#8a94a6] truncate">
                 {data && !data.locked
                   ? `Тариф ${data.plan.toUpperCase()} · последние 30 дней`
                   : "Просмотры и переходы"}
@@ -213,10 +213,10 @@ export default function MyListingsAnalyticsPage() {
               <BarChart3 className="size-[24px]" />
             </div>
             <div className="space-y-[4px]">
-              <h2 className="text-[17px] font-semibold text-[#323232]">
+              <h2 className="text-[19px] font-semibold text-[#323232]">
                 Войдите в аккаунт
               </h2>
-              <p className="text-[13px] text-[#8a94a6]">
+              <p className="text-[15px] text-[#8a94a6]">
                 Авторизуйтесь, чтобы смотреть статистику своих объявлений
               </p>
             </div>
@@ -224,7 +224,7 @@ export default function MyListingsAnalyticsPage() {
               type="button"
               whileTap={{ scale: 0.96 }}
               onClick={handleGoogleLogin}
-              className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px]"
+              className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px]"
             >
               <UiconEnvelope className="size-[16px]" />
               Войти через Google
@@ -239,10 +239,10 @@ export default function MyListingsAnalyticsPage() {
                 <Crown className="size-[22px]" />
               </div>
               <div>
-                <h2 className="text-[17px] font-semibold text-[#323232]">
+                <h2 className="text-[19px] font-semibold text-[#323232]">
                   Аналитика доступна в Pro
                 </h2>
-                <p className="text-[12px] text-[#8a94a6]">
+                <p className="text-[14px] text-[#8a94a6]">
                   Ваш текущий тариф: Free
                 </p>
               </div>
@@ -250,24 +250,24 @@ export default function MyListingsAnalyticsPage() {
 
             <div className="grid grid-cols-2 gap-[8px]">
               <div className="rounded-[18px] bg-[#f7faff] p-[12px]">
-                <p className="text-[20px] font-semibold text-[#323232] leading-none">
+                <p className="text-[22px] font-semibold text-[#323232] leading-none">
                   {data.summary.totalViews}
                 </p>
-                <p className="text-[11px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[13px] text-[#8a94a6] mt-[4px]">
                   Всего просмотров
                 </p>
               </div>
               <div className="rounded-[18px] bg-[#f7faff] p-[12px]">
-                <p className="text-[20px] font-semibold text-[#323232] leading-none">
+                <p className="text-[22px] font-semibold text-[#323232] leading-none">
                   {data.summary.totalClicks}
                 </p>
-                <p className="text-[11px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[13px] text-[#8a94a6] mt-[4px]">
                   Клики в контакты
                 </p>
               </div>
             </div>
 
-            <div className="space-y-[8px] text-[13px] text-[#4a5568]">
+            <div className="space-y-[8px] text-[15px] text-[#4a5568]">
               <p className="font-semibold text-[#323232]">Что откроется на Pro и Max:</p>
               <ul className="space-y-[6px] list-disc pl-[18px]">
                 <li>Просмотры, клики в контакты и CTR по каждому объявлению</li>
@@ -279,7 +279,7 @@ export default function MyListingsAnalyticsPage() {
 
             <Link
               href="/tariffs"
-              className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+              className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
             >
               Подключить Pro (800 с / мес)
             </Link>
@@ -294,10 +294,10 @@ export default function MyListingsAnalyticsPage() {
                 <div className="size-[32px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
                   <Eye className="size-[16px]" />
                 </div>
-                <p className="text-[22px] font-semibold text-[#323232] leading-none">
+                <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {data.summary.totalViews}
                 </p>
-                <p className="text-[11.5px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[13.5px] text-[#8a94a6] mt-[4px]">
                   Просмотров всего
                 </p>
               </div>
@@ -306,10 +306,10 @@ export default function MyListingsAnalyticsPage() {
                 <div className="size-[32px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
                   <Phone className="size-[16px]" />
                 </div>
-                <p className="text-[22px] font-semibold text-[#323232] leading-none">
+                <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {data.summary.totalClicks}
                 </p>
-                <p className="text-[11.5px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[13.5px] text-[#8a94a6] mt-[4px]">
                   Клики в контакты
                 </p>
               </div>
@@ -318,10 +318,10 @@ export default function MyListingsAnalyticsPage() {
                 <div className="size-[32px] rounded-full bg-[#e7f8ee] text-[#16a34a] flex items-center justify-center mb-[8px]">
                   <MousePointerClick className="size-[16px]" />
                 </div>
-                <p className="text-[22px] font-semibold text-[#323232] leading-none">
+                <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {data.summary.ctr ?? 0}%
                 </p>
-                <p className="text-[11.5px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[13.5px] text-[#8a94a6] mt-[4px]">
                   Конверсия (CTR)
                 </p>
               </div>
@@ -330,10 +330,10 @@ export default function MyListingsAnalyticsPage() {
                 <div className="size-[32px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
                   <Users className="size-[16px]" />
                 </div>
-                <p className="text-[22px] font-semibold text-[#323232] leading-none">
+                <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {data.summary.uniqueVisitors30d ?? 0}
                 </p>
-                <p className="text-[11.5px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[13.5px] text-[#8a94a6] mt-[4px]">
                   Посетителей (30 дн.)
                 </p>
               </div>
@@ -343,10 +343,10 @@ export default function MyListingsAnalyticsPage() {
             {data.dailyVisits && (
               <section className="bg-white rounded-[24px] p-[16px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                 <div className="flex items-center justify-between gap-[8px]">
-                  <h2 className="text-[14px] font-semibold text-[#323232]">
+                  <h2 className="text-[16px] font-semibold text-[#323232]">
                     Посещаемость за 7 дней
                   </h2>
-                  <span className="text-[11px] text-[#8a94a6]">
+                  <span className="text-[13px] text-[#8a94a6]">
                     профиль: {data.summary.profileVisits30d ?? 0}
                   </span>
                 </div>
@@ -362,7 +362,7 @@ export default function MyListingsAnalyticsPage() {
                         key={day.label}
                         className="flex-1 h-full flex flex-col items-center justify-end gap-[4px]"
                       >
-                        <span className="text-[10px] font-semibold text-[#007de4]">
+                        <span className="text-[12px] font-semibold text-[#007de4]">
                           {day.views}
                         </span>
                         <div className="w-full max-w-[26px] h-[54px] rounded-full bg-[#f0f4fa] flex items-end overflow-hidden">
@@ -371,7 +371,7 @@ export default function MyListingsAnalyticsPage() {
                             className="w-full rounded-full bg-[#007de4]"
                           />
                         </div>
-                        <span className="text-[9.5px] text-[#8a94a6]">
+                        <span className="text-[11.5px] text-[#8a94a6]">
                           {day.label}
                         </span>
                       </div>
@@ -384,11 +384,11 @@ export default function MyListingsAnalyticsPage() {
             {/* Smart Tips */}
             {data.tips && data.tips.length > 0 && (
               <section className="bg-white rounded-[24px] p-[16px] space-y-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-                <h2 className="text-[14px] font-semibold text-[#323232] flex items-center gap-[6px]">
+                <h2 className="text-[16px] font-semibold text-[#323232] flex items-center gap-[6px]">
                   <Lightbulb className="size-[15px] text-[#007de4]" />
                   Как получить больше заявок
                 </h2>
-                <ul className="space-y-[6px] text-[12.5px] text-[#4a5568] leading-[1.4]">
+                <ul className="space-y-[6px] text-[14.5px] text-[#4a5568] leading-[1.4]">
                   {data.tips.map((tip) => (
                     <li key={tip} className="bg-[#f7faff] rounded-[14px] px-[12px] py-[8px]">
                       {tip}
@@ -400,11 +400,11 @@ export default function MyListingsAnalyticsPage() {
 
             {/* Per-listing Breakdown */}
             <section className="space-y-[8px]">
-              <h2 className="px-[4px] text-[12px] font-semibold text-[#8a94a6] uppercase tracking-wider">
+              <h2 className="px-[4px] text-[14px] font-semibold text-[#8a94a6] uppercase tracking-wider">
                 По каждому объявлению ({data.listings?.length ?? 0})
               </h2>
               {(data.listings ?? []).length === 0 ? (
-                <div className="bg-white rounded-[24px] p-[20px] text-center text-[13px] text-[#8a94a6] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+                <div className="bg-white rounded-[24px] p-[20px] text-center text-[15px] text-[#8a94a6] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                   Пока нет объявлений для анализа
                 </div>
               ) : (
@@ -432,10 +432,10 @@ export default function MyListingsAnalyticsPage() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-[6px]">
-                              <p className="text-[14px] font-medium text-[#323232] truncate">
+                              <p className="text-[16px] font-medium text-[#323232] truncate">
                                 {item.title}
                               </p>
-                              <span className="text-[10px] font-medium px-[7px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
+                              <span className="text-[12px] font-medium px-[7px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
                                 {item.status === "active"
                                   ? "Активно"
                                   : item.status === "draft"
@@ -443,7 +443,7 @@ export default function MyListingsAnalyticsPage() {
                                     : "Архив"}
                               </span>
                             </div>
-                            <p className="text-[11px] text-[#8a94a6] truncate">
+                            <p className="text-[13px] text-[#8a94a6] truncate">
                               {item.categoryName || (item.type === "service" ? "Услуга" : "Товар")}
                             </p>
                           </div>
@@ -451,26 +451,26 @@ export default function MyListingsAnalyticsPage() {
 
                         <div className="grid grid-cols-3 gap-[6px] text-center">
                           <div className="rounded-[12px] bg-[#f7faff] py-[6px]">
-                            <p className="text-[13px] font-semibold text-[#323232] leading-none">
+                            <p className="text-[15px] font-semibold text-[#323232] leading-none">
                               {item.views}
                             </p>
-                            <p className="text-[10px] text-[#8a94a6] mt-[2px]">
+                            <p className="text-[12px] text-[#8a94a6] mt-[2px]">
                               Просмотры
                             </p>
                           </div>
                           <div className="rounded-[12px] bg-[#f7faff] py-[6px]">
-                            <p className="text-[13px] font-semibold text-[#323232] leading-none">
+                            <p className="text-[15px] font-semibold text-[#323232] leading-none">
                               {item.clicks}
                             </p>
-                            <p className="text-[10px] text-[#8a94a6] mt-[2px]">
+                            <p className="text-[12px] text-[#8a94a6] mt-[2px]">
                               Клики
                             </p>
                           </div>
                           <div className="rounded-[12px] bg-[#f7faff] py-[6px]">
-                            <p className="text-[13px] font-semibold text-[#007de4] leading-none">
+                            <p className="text-[15px] font-semibold text-[#007de4] leading-none">
                               {item.ctr}%
                             </p>
-                            <p className="text-[10px] text-[#8a94a6] mt-[2px]">
+                            <p className="text-[12px] text-[#8a94a6] mt-[2px]">
                               CTR
                             </p>
                           </div>

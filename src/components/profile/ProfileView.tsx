@@ -67,7 +67,7 @@ const PROFILE_LEGAL_ITEMS = [
 function LegalLinksSection() {
   return (
     <div className="space-y-[8px]">
-      <h3 className="px-[6px] text-[12px] font-semibold text-[#8a94a6] uppercase tracking-wider">
+      <h3 className="px-[6px] text-[14px] font-semibold text-[#8a94a6] uppercase tracking-wider">
         Документы и приватность
       </h3>
       <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
@@ -84,17 +84,17 @@ function LegalLinksSection() {
                   <Icon className="size-[16px]" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[14px] font-medium text-[#323232] truncate">
+                  <p className="text-[16px] font-medium text-[#323232] truncate">
                     {item.label}
                   </p>
-                  <p className="text-[11.5px] text-[#8a94a6] truncate">
+                  <p className="text-[13.5px] text-[#8a94a6] truncate">
                     {item.desc}
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-[6px] shrink-0">
                 {item.badge && (
-                  <span className="px-[7px] py-[2px] rounded-full bg-[#e7f8ee] text-[#16a34a] text-[10px] font-semibold">
+                  <span className="px-[7px] py-[2px] rounded-full bg-[#e7f8ee] text-[#16a34a] text-[12px] font-semibold">
                     {item.badge}
                   </span>
                 )}
@@ -173,10 +173,10 @@ function PushSettingsCard({ segment }: { segment: "parent" | "business" }) {
             )}
           </div>
           <div className="text-left min-w-0">
-            <p className="text-[14px] font-semibold text-[#323232] truncate">
+            <p className="text-[16px] font-semibold text-[#323232] truncate">
               Push-уведомления
             </p>
-            <p className="text-[12px] text-[#8a94a6] truncate">{statusText}</p>
+            <p className="text-[14px] text-[#8a94a6] truncate">{statusText}</p>
           </div>
         </div>
         <div
@@ -188,7 +188,7 @@ function PushSettingsCard({ segment }: { segment: "parent" | "business" }) {
         </div>
       </motion.button>
       {hint && (
-        <p className="text-[12px] text-[#007de4] px-[10px] font-medium">{hint}</p>
+        <p className="text-[14px] text-[#007de4] px-[10px] font-medium">{hint}</p>
       )}
     </div>
   );
@@ -342,7 +342,7 @@ export function ProfileView() {
   }
 
   return (
-    <div className="min-h-dvh pb-[104px] md:pb-[48px] px-[19px] md:px-[28px] pt-[19px] md:pt-[28px] max-w-[880px] mx-auto">
+    <div className="min-h-dvh pb-[104px] md:pb-[112px] px-[19px] md:px-[28px] pt-[19px] md:pt-[28px] max-w-[880px] mx-auto">
       {isLoading ? (
         <ProfileSkeleton />
       ) : !profile ? (
@@ -359,10 +359,10 @@ export function ProfileView() {
           />
 
           <div className="space-y-[6px]">
-            <h2 className="text-[18px] font-semibold text-[#323232]">
+            <h2 className="text-[20px] font-semibold text-[#323232]">
               Вход через Gmail
             </h2>
-            <p className="text-[13px] text-[#8a94a6] leading-[1.4]">
+            <p className="text-[15px] text-[#8a94a6] leading-[1.4]">
               Авторизуйтесь, чтобы публиковать объявления и услуги, загружать фото и управлять своими карточками
             </p>
           </div>
@@ -371,14 +371,14 @@ export function ProfileView() {
             type="button"
             whileTap={{ scale: 0.96 }}
             onClick={handleGoogleLogin}
-            className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+            className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
           >
             <UiconEnvelope className="size-[17px]" />
             Войти через Google
           </motion.button>
 
           <div className="pt-[4px] text-left">
-            <p className="text-[11px] text-[#8a94a6] text-center leading-[1.4]">
+            <p className="text-[13px] text-[#8a94a6] text-center leading-[1.4]">
               Входя в сервис, вы принимаете{" "}
               <Link href="/legal/terms" className="text-[#007de4] underline underline-offset-2">
                 Соглашение
@@ -431,17 +431,17 @@ export function ProfileView() {
             </label>
 
             <div className="mt-[12px] flex items-center gap-[6px]">
-              <h2 className="text-[20px] font-semibold text-[#323232] leading-tight">
+              <h2 className="text-[22px] font-semibold text-[#323232] leading-tight">
                 {fullName || "Пользователь"}
               </h2>
               {getPlanConfig(profile.plan).isVerified && (
-                <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[11px] font-medium">
+                <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
                   <ShieldCheck className="size-[12px]" />
                   Проверен
                 </span>
               )}
             </div>
-            <p className="mt-[2px] text-[13px] text-[#8a94a6]">
+            <p className="mt-[2px] text-[15px] text-[#8a94a6]">
               {profile.email}
             </p>
           </div>
@@ -458,10 +458,10 @@ export function ProfileView() {
                 <Crown className="size-[18px]" />
               </div>
               <div className="text-left">
-                <p className="text-[14px] font-semibold text-[#323232]">
+                <p className="text-[16px] font-semibold text-[#323232]">
                   Тариф {getPlanConfig(profile.plan).name}
                 </p>
-                <p className="text-[12px] text-[#8a94a6]">
+                <p className="text-[14px] text-[#8a94a6]">
                   {profile.plan === "max"
                     ? "Всё безлимитно"
                     : "Посмотреть тарифы и лимиты"}
@@ -484,10 +484,10 @@ export function ProfileView() {
                   <Download className="size-[18px]" />
                 </div>
                 <div className="text-left">
-                  <p className="text-[14px] font-semibold text-[#323232]">
+                  <p className="text-[16px] font-semibold text-[#323232]">
                     Установить приложение
                   </p>
-                  <p className="text-[12px] text-[#8a94a6]">
+                  <p className="text-[14px] text-[#8a94a6]">
                     На экран «Домой» для iPhone и Android
                   </p>
                 </div>
@@ -496,7 +496,7 @@ export function ProfileView() {
             </motion.button>
 
             {installHint && (
-              <div className="bg-white rounded-[20px] px-[16px] py-[12px] text-[12px] text-[#323232] leading-[1.45] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+              <div className="bg-white rounded-[20px] px-[16px] py-[12px] text-[14px] text-[#323232] leading-[1.45] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                 • <b>iPhone (Safari):</b> нажмите «Поделиться» внизу экрана → «На экран „Домой“».
                 <br />• <b>Android (Chrome):</b> нажмите меню (⋮) → «Установить приложение».
               </div>
@@ -523,13 +523,13 @@ export function ProfileView() {
                 <UiconUser className="size-[16px]" />
               </div>
               <div className="flex-1 min-w-0">
-                <label className="block text-[11px] text-[#8a94a6]">Имя</label>
+                <label className="block text-[13px] text-[#8a94a6]">Имя</label>
                 <input
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Ваше имя"
-                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                  className="w-full bg-transparent text-[17px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             </div>
@@ -539,7 +539,7 @@ export function ProfileView() {
                 <UiconPhone className="size-[15px]" />
               </div>
               <div className="flex-1 min-w-0">
-                <label className="block text-[11px] text-[#8a94a6]">
+                <label className="block text-[13px] text-[#8a94a6]">
                   Телефон
                 </label>
                 <input
@@ -547,7 +547,7 @@ export function ProfileView() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+996 (700) 000-000"
-                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                  className="w-full bg-transparent text-[17px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             </div>
@@ -557,7 +557,7 @@ export function ProfileView() {
                 <UiconMarker className="size-[15px]" />
               </div>
               <div className="flex-1 min-w-0">
-                <label className="block text-[11px] text-[#8a94a6]">
+                <label className="block text-[13px] text-[#8a94a6]">
                   Город
                 </label>
                 <input
@@ -565,14 +565,14 @@ export function ProfileView() {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Бишкек"
-                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                  className="w-full bg-transparent text-[17px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             </div>
 
             {getPlanConfig(profile.plan).canAddSocialLink && (
               <div className="px-[16px] py-[12px] border-t border-[#f0f4fa]">
-                <label className="text-[11px] font-medium text-[#8a94a6] block mb-[2px]">
+                <label className="text-[13px] font-medium text-[#8a94a6] block mb-[2px]">
                   Instagram (для клиентов)
                 </label>
                 <input
@@ -580,7 +580,7 @@ export function ProfileView() {
                   value={instagramUrl}
                   onChange={(e) => setInstagramUrl(e.target.value)}
                   placeholder="@username или ссылка"
-                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                  className="w-full bg-transparent text-[17px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             )}
@@ -593,7 +593,7 @@ export function ProfileView() {
               whileTap={{ scale: 0.97 }}
               disabled={isSaving}
               onClick={handleSave}
-              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[6px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[6px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
             >
               {isSaving ? (
                 <Loader2 className="size-[16px] animate-spin" />
@@ -623,7 +623,7 @@ export function ProfileView() {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={handleLogout}
-              className="w-full h-[48px] rounded-full bg-white text-red-500 text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+              className="w-full h-[48px] rounded-full bg-white text-red-500 text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
             >
               <UiconSignOut className="size-[15px]" />
               Выйти из аккаунта

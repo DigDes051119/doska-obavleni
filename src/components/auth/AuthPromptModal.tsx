@@ -57,10 +57,10 @@ export function AuthPromptModal({ isOpen, onClose }: AuthPromptModalProps) {
             </div>
 
             <div className="space-y-[6px]">
-              <h2 className="text-[18px] font-semibold text-[#323232]">
+              <h2 className="text-[20px] font-semibold text-[#323232]">
                 Нужна авторизация
               </h2>
-              <p className="text-[13px] text-[#8a94a6] leading-[1.45]">
+              <p className="text-[15px] text-[#8a94a6] leading-[1.45]">
                 Войдите в аккаунт, чтобы открыть объявление и продолжить взаимодействие
               </p>
             </div>
@@ -69,7 +69,7 @@ export function AuthPromptModal({ isOpen, onClose }: AuthPromptModalProps) {
               type="button"
               whileTap={{ scale: 0.96 }}
               onClick={handleGoogleLogin}
-              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
             >
               <UiconEnvelope className="size-[17px]" />
               Войти с помощью Google

@@ -88,10 +88,10 @@ export function InstallPromptBanner() {
             />
 
             <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-semibold text-[#323232] leading-tight">
+              <p className="text-[15px] font-semibold text-[#323232] leading-tight">
                 Kido
               </p>
-              <p className="text-[11px] text-[#8a94a6] mt-[2px] leading-tight">
+              <p className="text-[13px] text-[#8a94a6] mt-[2px] leading-tight">
                 Удобнее как приложение
               </p>
             </div>
@@ -100,7 +100,7 @@ export function InstallPromptBanner() {
               type="button"
               whileTap={{ scale: 0.94 }}
               onClick={handleInstallClick}
-              className="h-[34px] px-[12px] rounded-full bg-[#007de4] text-white text-[12px] font-medium flex items-center gap-[4px] shrink-0"
+              className="h-[34px] px-[12px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[4px] shrink-0"
             >
               <Download className="size-[13px]" />
               Установить приложение
@@ -117,7 +117,7 @@ export function InstallPromptBanner() {
           </div>
 
           {showIosHint && (
-            <div className="bg-[#f0f4fa] rounded-[14px] px-[12px] py-[8px] text-[11px] text-[#323232] flex items-center gap-[6px]">
+            <div className="bg-[#f0f4fa] rounded-[14px] px-[12px] py-[8px] text-[13px] text-[#323232] flex items-center gap-[6px]">
               <Share className="size-[13px] text-[#007de4] shrink-0" />
               <span>
                 {isIOS

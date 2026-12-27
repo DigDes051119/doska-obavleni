@@ -149,10 +149,10 @@ export function SectionOnboarding({
                 transition={{ duration: 0.24 }}
                 className="space-y-[6px]"
               >
-                <h3 className="text-[18px] font-semibold text-[#323232]">
+                <h3 className="text-[20px] font-semibold text-[#323232]">
                   {current.title}
                 </h3>
-                <p className="text-[13px] text-[#8a94a6] leading-[1.45]">
+                <p className="text-[15px] text-[#8a94a6] leading-[1.45]">
                   {current.description}
                 </p>
               </motion.div>
@@ -177,7 +177,7 @@ export function SectionOnboarding({
               <button
                 type="button"
                 onClick={markSeenAndClose}
-                className="flex-1 h-[44px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-medium"
+                className="flex-1 h-[44px] rounded-full bg-[#f0f4fa] text-[#323232] text-[15px] font-medium"
               >
                 Пропустить
               </button>
@@ -185,7 +185,7 @@ export function SectionOnboarding({
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={handleNext}
-                className="flex-[1.3] h-[44px] rounded-full bg-[#007de4] text-white text-[14px] font-medium shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+                className="flex-[1.3] h-[44px] rounded-full bg-[#007de4] text-white text-[16px] font-medium shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
               >
                 {isLast ? "Понятно" : "Далее"}
               </motion.button>

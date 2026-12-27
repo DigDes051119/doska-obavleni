@@ -58,7 +58,7 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
 
         {/* Sticky Sheet Header */}
         <div className="shrink-0 flex items-center justify-between gap-[10px] px-[16px] pb-[10px] border-b border-[#f0f4fa]">
-          <h2 className="text-[15px] font-semibold text-[#323232] truncate">
+          <h2 className="text-[17px] font-semibold text-[#323232] truncate">
             {listing.title}
           </h2>
           <button
@@ -103,15 +103,15 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
           <div className="flex items-start justify-between gap-[10px] mb-[8px]">
             <div>
               {listing.type === "ad" ? (
-                <div className="text-[24px] font-semibold text-[#323232] leading-tight">
+                <div className="text-[26px] font-semibold text-[#323232] leading-tight">
                   {formattedPrice}
                 </div>
               ) : null}
               <h2
                 className={`${
                   listing.type === "ad"
-                    ? "text-[16px] font-medium mt-[2px]"
-                    : "text-[20px] font-semibold"
+                    ? "text-[18px] font-medium mt-[2px]"
+                    : "text-[22px] font-semibold"
                 } text-[#323232]`}
               >
                 {listing.title}
@@ -119,7 +119,7 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
             </div>
 
             {listing.category && (
-              <span className="border border-[#007de4] rounded-[24px] px-[10px] py-[4px] text-[11px] font-medium text-[#007de4] shrink-0">
+              <span className="border border-[#007de4] rounded-[24px] px-[10px] py-[4px] text-[13px] font-medium text-[#007de4] shrink-0">
                 {listing.category.name}
               </span>
             )}
@@ -127,14 +127,14 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
 
           {/* Location */}
           {listing.location && (
-            <div className="flex items-center gap-[5px] text-[12px] text-[#8a94a6] mb-[12px]">
+            <div className="flex items-center gap-[5px] text-[14px] text-[#8a94a6] mb-[12px]">
               <MapPin className="size-[14px]" />
               <span>{listing.location}</span>
             </div>
           )}
 
           {/* Description */}
-          <p className="text-[14px] leading-[1.45] text-[#323232] whitespace-pre-line mb-[20px]">
+          <p className="text-[16px] leading-[1.45] text-[#323232] whitespace-pre-line mb-[20px]">
             {listing.description}
           </p>
 
@@ -153,10 +153,10 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
                 )}
               </div>
               <div>
-                <p className="text-[13px] font-medium text-[#323232]">
+                <p className="text-[15px] font-medium text-[#323232]">
                   {listing.author?.full_name || "Пользователь"}
                 </p>
-                <p className="text-[11px] text-[#8a94a6]">
+                <p className="text-[13px] text-[#8a94a6]">
                   {listing.author?.city || listing.location || "На сайте"}
                 </p>
               </div>
@@ -165,7 +165,7 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
             {listing.author?.phone && (
               <a
                 href={`tel:${listing.author.phone}`}
-                className="h-[38px] px-[14px] rounded-full bg-[#007de4] text-white text-[12px] font-medium flex items-center gap-[6px]"
+                className="h-[38px] px-[14px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px]"
               >
                 <Phone className="size-[14px]" />
                 Позвонить

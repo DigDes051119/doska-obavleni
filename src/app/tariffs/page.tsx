@@ -42,7 +42,7 @@ export default function TariffsPage() {
           >
             <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
           </motion.button>
-          <h1 className="text-[20px] font-semibold text-[#323232]">Тарифы</h1>
+          <h1 className="text-[22px] font-semibold text-[#323232]">Тарифы</h1>
         </div>
       </header>
 
@@ -62,23 +62,23 @@ export default function TariffsPage() {
               <div className="space-y-[12px]">
               <div className="flex items-center justify-between gap-[8px]">
                 <div className="flex items-center gap-[8px]">
-                  <span className="text-[18px] font-semibold text-[#323232]">
+                  <span className="text-[20px] font-semibold text-[#323232]">
                     {cfg.name}
                   </span>
                   {cfg.isVerified && (
-                    <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[11px] font-medium">
+                    <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
                       <ShieldCheck className="size-[12px]" />
                       Проверен
                     </span>
                   )}
                   {isPopular && !isCurrent && (
-                    <span className="inline-flex items-center gap-[3px] px-[8px] py-[2px] rounded-full bg-[#fef3c7] text-[#d97706] text-[11px] font-medium">
+                    <span className="inline-flex items-center gap-[3px] px-[8px] py-[2px] rounded-full bg-[#fef3c7] text-[#d97706] text-[13px] font-medium">
                       <Sparkles className="size-[11px]" />
                       Популярный
                     </span>
                   )}
                 </div>
-                <span className="text-[14px] font-semibold text-[#007de4]">
+                <span className="text-[16px] font-semibold text-[#007de4]">
                   {cfg.priceLabel}
                 </span>
               </div>
@@ -87,7 +87,7 @@ export default function TariffsPage() {
                 {cfg.features.map((feat, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-[8px] text-[13px] text-[#323232] leading-[1.35]"
+                    className="flex items-start gap-[8px] text-[15px] text-[#323232] leading-[1.35]"
                   >
                     <Check className="size-[15px] text-[#007de4] shrink-0 mt-[2px]" />
                     <span>{feat}</span>
@@ -97,7 +97,7 @@ export default function TariffsPage() {
               </div>
 
               {isCurrent ? (
-                <div className="w-full h-[42px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium flex items-center justify-center">
+                <div className="w-full h-[42px] rounded-full bg-[#deeaff] text-[#007de4] text-[15px] font-medium flex items-center justify-center">
                   Текущий тариф
                 </div>
               ) : (
@@ -109,7 +109,7 @@ export default function TariffsPage() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full h-[42px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center justify-center shadow-[0_4px_12px_rgba(0,125,228,0.24)]"
+                  className="w-full h-[42px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center justify-center shadow-[0_4px_12px_rgba(0,125,228,0.24)]"
                 >
                   Купить {cfg.name}
                 </a>

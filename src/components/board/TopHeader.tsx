@@ -53,7 +53,7 @@ export function TopHeader({
                 key={tab}
                 type="button"
                 onClick={() => onTypeChange(tab)}
-                className={`relative flex-1 h-full rounded-full text-[14px] font-medium transition-colors z-10 ${
+                className={`relative flex-1 h-full rounded-full text-[16px] font-medium transition-colors z-10 ${
                   isActive ? "text-[#007de4]" : "text-[#323232]"
                 }`}
               >
@@ -82,7 +82,7 @@ export function TopHeader({
                 ? "Поиск объявлений..."
                 : "Поиск услуг..."
             }
-            className="w-full bg-transparent text-[13.5px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+            className="w-full bg-transparent text-[15.5px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -105,7 +105,7 @@ export function TopHeader({
           className="relative size-[45px] lg:w-auto lg:px-[16px] shrink-0 rounded-[32px] bg-white flex items-center justify-center lg:gap-[8px] p-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)] hover:bg-[#f4f8ff] transition-colors"
         >
           <img src="/figma/7b371.svg" alt="Фильтр" className="size-[22px]" />
-          <span className="hidden lg:inline text-[13.5px] font-medium text-[#323232]">
+          <span className="hidden lg:inline text-[15.5px] font-medium text-[#323232]">
             Фильтры
           </span>
           {hasActiveFilters && (
@@ -136,7 +136,7 @@ export function TopHeader({
                     : "Поиск услуг..."
                 }
                 autoFocus
-                className="w-full bg-transparent text-[13px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+                className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
               />
               {searchQuery && (
                 <button

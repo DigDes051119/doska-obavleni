@@ -202,14 +202,14 @@ export function SdkCheckView() {
               )}
             </div>
             <div className="min-w-0">
-              <h2 className="text-[16px] font-semibold text-[#323232] leading-tight">
+              <h2 className="text-[18px] font-semibold text-[#323232] leading-tight">
                 {scan
                   ? isClean
                     ? "Проверка пройдена"
                     : `Найдено трекеров: ${scan.detectedTrackers.length}`
                   : "Выполняем проверку..."}
               </h2>
-              <p className="text-[12px] text-[#8a94a6] mt-[3px] leading-[1.35]">
+              <p className="text-[14px] text-[#8a94a6] mt-[3px] leading-[1.35]">
                 {scan
                   ? isClean
                     ? "0 сторонних рекламных трекеров обнаружено в браузере."
@@ -223,22 +223,22 @@ export function SdkCheckView() {
         {scan && (
           <div className="grid grid-cols-3 gap-[8px]">
             <div className="rounded-[18px] bg-[#f7faff] p-[10px] text-center">
-              <p className="text-[18px] font-semibold text-[#323232] leading-none">
+              <p className="text-[20px] font-semibold text-[#323232] leading-none">
                 {scan.detectedTrackers.length}
               </p>
-              <p className="text-[11px] text-[#8a94a6] mt-[4px]">Трекеров</p>
+              <p className="text-[13px] text-[#8a94a6] mt-[4px]">Трекеров</p>
             </div>
             <div className="rounded-[18px] bg-[#f7faff] p-[10px] text-center">
-              <p className="text-[18px] font-semibold text-[#323232] leading-none">
+              <p className="text-[20px] font-semibold text-[#323232] leading-none">
                 {scan.scriptsChecked}
               </p>
-              <p className="text-[11px] text-[#8a94a6] mt-[4px]">Скриптов</p>
+              <p className="text-[13px] text-[#8a94a6] mt-[4px]">Скриптов</p>
             </div>
             <div className="rounded-[18px] bg-[#f7faff] p-[10px] text-center">
-              <p className="text-[18px] font-semibold text-[#323232] leading-none">
+              <p className="text-[20px] font-semibold text-[#323232] leading-none">
                 {scan.cookieCount}
               </p>
-              <p className="text-[11px] text-[#8a94a6] mt-[4px]">Cookie</p>
+              <p className="text-[13px] text-[#8a94a6] mt-[4px]">Cookie</p>
             </div>
           </div>
         )}
@@ -248,14 +248,14 @@ export function SdkCheckView() {
           whileTap={{ scale: 0.96 }}
           onClick={performScan}
           disabled={isScanning}
-          className="w-full h-[44px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_12px_rgba(0,125,228,0.22)] disabled:opacity-75"
+          className="w-full h-[44px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_12px_rgba(0,125,228,0.22)] disabled:opacity-75"
         >
           <RefreshCw className={`size-[15px] ${isScanning ? "animate-spin" : ""}`} />
           {isScanning ? "Проверяем..." : "Повторить проверку"}
         </motion.button>
 
         {scan && (
-          <p className="text-[11px] text-[#8a94a6] text-center">
+          <p className="text-[13px] text-[#8a94a6] text-center">
             Проверено в {scan.checkedAt} · ресурсов просмотрено: {scan.resourcesChecked}
           </p>
         )}
@@ -265,19 +265,19 @@ export function SdkCheckView() {
       <section className="bg-white rounded-[26px] p-[18px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.04)]">
         <div className="flex items-center gap-[8px]">
           <Database className="size-[16px] text-[#007de4]" />
-          <h2 className="text-[15px] font-semibold text-[#323232]">
+          <h2 className="text-[17px] font-semibold text-[#323232]">
             Состояние в вашем браузере
           </h2>
         </div>
 
-        <div className="divide-y divide-[#f0f4fa] text-[13px]">
+        <div className="divide-y divide-[#f0f4fa] text-[15px]">
           <div className="py-[9px] flex items-center justify-between gap-[10px]">
             <span className="text-[#8a94a6]">Согласие Cookie</span>
             <span className="font-medium text-[#323232] text-right">{consentLabel}</span>
           </div>
           <div className="py-[9px] flex items-center justify-between gap-[10px]">
             <span className="text-[#8a94a6]">Ключ выбора</span>
-            <code className="text-[11px] bg-[#f7faff] px-[7px] py-[2px] rounded-full text-[#323232]">
+            <code className="text-[13px] bg-[#f7faff] px-[7px] py-[2px] rounded-full text-[#323232]">
               {COOKIE_CONSENT_KEY}
             </code>
           </div>
@@ -293,7 +293,7 @@ export function SdkCheckView() {
           type="button"
           whileTap={{ scale: 0.97 }}
           onClick={handleToggleAnalytics}
-          className="w-full h-[40px] rounded-full bg-[#f0f4fa] text-[#323232] text-[12px] font-medium"
+          className="w-full h-[40px] rounded-full bg-[#f0f4fa] text-[#323232] text-[14px] font-medium"
         >
           {scan?.consentState === "essential"
             ? "Включить собственную аналитику"
@@ -303,7 +303,7 @@ export function SdkCheckView() {
 
       {/* SDK Registry */}
       <section className="bg-white rounded-[26px] p-[18px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.04)]">
-        <h2 className="text-[15px] font-semibold text-[#323232]">
+        <h2 className="text-[17px] font-semibold text-[#323232]">
           Реестр модулей и SDK
         </h2>
 
@@ -337,19 +337,19 @@ export function SdkCheckView() {
                   <div className="flex items-start gap-[8px] min-w-0">
                     <Icon className={`size-[16px] mt-[1px] shrink-0 ${iconClass}`} />
                     <div className="min-w-0">
-                      <p className="text-[13px] font-semibold text-[#323232] leading-snug">
+                      <p className="text-[15px] font-semibold text-[#323232] leading-snug">
                         {item.name}
                       </p>
-                      <p className="text-[11px] text-[#8a94a6]">{item.category}</p>
+                      <p className="text-[13px] text-[#8a94a6]">{item.category}</p>
                     </div>
                   </div>
                   <span
-                    className={`px-[8px] py-[2px] rounded-full text-[10px] font-semibold whitespace-nowrap shrink-0 ${badgeClass}`}
+                    className={`px-[8px] py-[2px] rounded-full text-[12px] font-semibold whitespace-nowrap shrink-0 ${badgeClass}`}
                   >
                     {item.statusLabel}
                   </span>
                 </div>
-                <p className="text-[12px] text-[#4a5568] leading-[1.4] pl-[24px]">
+                <p className="text-[14px] text-[#4a5568] leading-[1.4] pl-[24px]">
                   {item.purpose}
                 </p>
               </div>

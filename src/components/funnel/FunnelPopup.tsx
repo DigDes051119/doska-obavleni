@@ -153,10 +153,10 @@ export function FunnelPopup() {
           >
             <div className="flex items-start justify-between gap-[10px]">
               <div className="space-y-[3px]">
-                <span className="inline-flex items-center px-[9px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[10.5px] font-semibold">
+                <span className="inline-flex items-center px-[9px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[12.5px] font-semibold">
                   Kido Desk · Бишкек
                 </span>
-                <h2 className="text-[17px] font-semibold text-[#323232] leading-snug">
+                <h2 className="text-[19px] font-semibold text-[#323232] leading-snug">
                   {segment === "parent"
                     ? "Алерты чистого воздуха и «Отдам даром»"
                     : "Повысьте заявки от родителей Бишкека"}
@@ -177,7 +177,7 @@ export function FunnelPopup() {
               <button
                 type="button"
                 onClick={() => setSegment("parent")}
-                className={`flex-1 h-full rounded-full text-[12px] font-medium transition-colors ${
+                className={`flex-1 h-full rounded-full text-[14px] font-medium transition-colors ${
                   segment === "parent"
                     ? "bg-white text-[#007de4] shadow-sm"
                     : "text-[#64748b]"
@@ -188,7 +188,7 @@ export function FunnelPopup() {
               <button
                 type="button"
                 onClick={() => setSegment("business")}
-                className={`flex-1 h-full rounded-full text-[12px] font-medium transition-colors ${
+                className={`flex-1 h-full rounded-full text-[14px] font-medium transition-colors ${
                   segment === "business"
                     ? "bg-white text-[#007de4] shadow-sm"
                     : "text-[#64748b]"
@@ -198,7 +198,7 @@ export function FunnelPopup() {
               </button>
             </div>
 
-            <p className="text-[12.5px] text-[#64748b] leading-[1.45]">
+            <p className="text-[14.5px] text-[#64748b] leading-[1.45]">
               {segment === "parent"
                 ? "Подпишитесь на уведомления о чистом воздухе для прогулки и свежих детских вещах."
                 : "Получайте дайджест спроса в Бишкеке и советы, как получать больше переходов в WhatsApp и Instagram."}
@@ -211,7 +211,7 @@ export function FunnelPopup() {
                 whileTap={{ scale: 0.97 }}
                 disabled={pushLoading || pushSubscribed}
                 onClick={handleEnablePush}
-                className="w-full h-[44px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)] disabled:opacity-75"
+                className="w-full h-[44px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)] disabled:opacity-75"
               >
                 {pushLoading ? (
                   <Loader2 className="size-[15px] animate-spin" />
@@ -231,7 +231,7 @@ export function FunnelPopup() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={markDismissed}
-                className="w-full h-[42px] rounded-full bg-[#e5f2ff] text-[#007de4] text-[13px] font-medium flex items-center justify-center gap-[7px]"
+                className="w-full h-[42px] rounded-full bg-[#e5f2ff] text-[#007de4] text-[15px] font-medium flex items-center justify-center gap-[7px]"
               >
                 <Send className="size-[14px]" />
                 Получать в Telegram
@@ -248,14 +248,14 @@ export function FunnelPopup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Ваш email"
-                  className="w-full bg-transparent text-[13px] text-[#323232] placeholder:text-[#94a3b8] focus:outline-none"
+                  className="w-full bg-transparent text-[15px] text-[#323232] placeholder:text-[#94a3b8] focus:outline-none"
                 />
               </div>
               <motion.button
                 type="submit"
                 whileTap={{ scale: 0.96 }}
                 disabled={status === "loading" || status === "done"}
-                className="h-[42px] px-[16px] rounded-full bg-[#323232] text-white text-[12.5px] font-medium shrink-0 disabled:opacity-70"
+                className="h-[42px] px-[16px] rounded-full bg-[#323232] text-white text-[14.5px] font-medium shrink-0 disabled:opacity-70"
               >
                 {status === "loading" ? "..." : status === "done" ? "Готово" : "OK"}
               </motion.button>
@@ -263,7 +263,7 @@ export function FunnelPopup() {
 
             {feedback && (
               <p
-                className={`text-[12px] text-center font-medium ${
+                className={`text-[14px] text-center font-medium ${
                   status === "error" ? "text-red-500" : "text-[#16a34a]"
                 }`}
               >

@@ -101,7 +101,7 @@ export function MyListingsView() {
       : listings.filter((item) => item.status === statusFilter);
 
   return (
-    <div className="min-h-dvh pb-[156px] md:pb-[48px]">
+    <div className="min-h-dvh pb-[156px] md:pb-[112px]">
       {/* Top Header */}
       <header className="sticky top-0 md:top-[72px] z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
         <div className="max-w-[1160px] mx-auto">
@@ -115,7 +115,7 @@ export function MyListingsView() {
                     key={tab.id}
                     type="button"
                     onClick={() => setStatusFilter(tab.id)}
-                    className={`relative flex-1 h-full rounded-full text-[12px] md:text-[13px] font-medium whitespace-nowrap transition-colors z-10 px-[4px] ${
+                    className={`relative flex-1 h-full rounded-full text-[13px] md:text-[15px] font-medium whitespace-nowrap transition-colors z-10 px-[4px] ${
                       isActive ? "text-[#007de4]" : "text-[#323232]"
                     }`}
                   >
@@ -163,10 +163,10 @@ export function MyListingsView() {
               className="size-[128px] mx-auto object-contain rounded-[20px]"
             />
             <div className="space-y-[6px]">
-              <p className="text-[17px] font-semibold text-[#323232]">
+              <p className="text-[19px] font-semibold text-[#323232]">
                 Войдите в аккаунт
               </p>
-              <p className="text-[13px] text-[#8a94a6] leading-[1.4]">
+              <p className="text-[15px] text-[#8a94a6] leading-[1.4]">
                 Авторизуйтесь через Gmail, чтобы просматривать и размещать свои объявления и услуги
               </p>
             </div>
@@ -174,7 +174,7 @@ export function MyListingsView() {
               type="button"
               whileTap={{ scale: 0.96 }}
               onClick={handleGoogleLogin}
-              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
+              className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)]"
             >
               <UiconEnvelope className="size-[17px]" />
               Войти через Google
@@ -190,10 +190,10 @@ export function MyListingsView() {
               className="size-[136px] mx-auto object-contain rounded-[20px]"
             />
             <div className="space-y-[4px]">
-              <p className="text-[16px] font-semibold text-[#323232]">
+              <p className="text-[18px] font-semibold text-[#323232]">
                 Пока нет объявлений
               </p>
-              <p className="text-[12px] text-[#8a94a6]">
+              <p className="text-[14px] text-[#8a94a6]">
                 Нажмите «Добавить», чтобы разместить товар или услугу
               </p>
             </div>
@@ -223,10 +223,10 @@ export function MyListingsView() {
 
               <div className="flex-1 min-w-0 flex flex-col gap-[4px]">
                 <div className="flex items-center justify-between gap-[6px]">
-                  <span className="text-[15px] font-medium text-[#323232] truncate">
+                  <span className="text-[17px] font-medium text-[#323232] truncate">
                     {item.title}
                   </span>
-                  <span className="text-[11px] font-medium px-[8px] py-[3px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
+                  <span className="text-[13px] font-medium px-[8px] py-[3px] rounded-full bg-[#deeaff] text-[#007de4] shrink-0">
                     {item.status === "active"
                       ? "Активно"
                       : item.status === "draft"
@@ -234,7 +234,7 @@ export function MyListingsView() {
                       : "Архив"}
                   </span>
                 </div>
-                <p className="text-[15px] font-semibold text-[#323232] flex items-center gap-[3px]">
+                <p className="text-[17px] font-semibold text-[#323232] flex items-center gap-[3px]">
                   {item.price !== null ? (
                     <>
                       <span>{new Intl.NumberFormat("ru-RU").format(item.price)}</span>
@@ -253,7 +253,7 @@ export function MyListingsView() {
                   )}
                 </p>
                 {((item.views_count ?? 0) > 0 || (item.contact_clicks ?? 0) > 0) && (
-                  <div className="flex items-center gap-[10px] text-[11px] text-[#8a94a6] mt-[4px]">
+                  <div className="flex items-center gap-[10px] text-[13px] text-[#8a94a6] mt-[4px]">
                     <span className="inline-flex items-center gap-[3px]">
                       <Eye className="size-[11px]" />
                       {item.views_count ?? 0}
@@ -271,7 +271,7 @@ export function MyListingsView() {
               <button
                 type="button"
                 onClick={() => router.push(`/my-listings/${item.id}/edit`)}
-                className="h-[34px] px-[8px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[12px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+                className="h-[34px] px-[8px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[14px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
               >
                 <Pencil className="size-[13px] shrink-0" />
                 <span className="truncate">Изменить</span>
@@ -280,7 +280,7 @@ export function MyListingsView() {
                 <button
                   type="button"
                   onClick={() => updateStatus(item.id, "active")}
-                  className="h-[34px] px-[8px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[12px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+                  className="h-[34px] px-[8px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[14px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
                 >
                   <CheckCircle2 className="size-[13px] shrink-0" />
                   <span className="truncate">Активировать</span>
@@ -289,7 +289,7 @@ export function MyListingsView() {
                 <button
                   type="button"
                   onClick={() => updateStatus(item.id, "archived")}
-                  className="h-[34px] px-[8px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[12px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+                  className="h-[34px] px-[8px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[14px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
                 >
                   <Archive className="size-[13px] shrink-0" />
                   <span className="truncate">В архив</span>
@@ -299,7 +299,7 @@ export function MyListingsView() {
                 type="button"
                 onClick={() => deleteListing(item.id)}
                 aria-label="Удалить объявление"
-                className="h-[34px] px-[8px] rounded-[12px] bg-red-50 text-red-500 text-[12px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+                className="h-[34px] px-[8px] rounded-[12px] bg-red-50 text-red-500 text-[14px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
               >
                 <Trash2 className="size-[13px] shrink-0" />
                 <span className="truncate">Удалить</span>
@@ -316,7 +316,7 @@ export function MyListingsView() {
           type="button"
           whileTap={{ scale: 0.94 }}
           onClick={() => router.push("/my-listings/new")}
-          className="fixed bottom-[92px] left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[32px] md:bottom-[32px] z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[14px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)] transition-colors"
+          className="fixed bottom-[92px] left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[32px] md:bottom-[28px] z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[16px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)] transition-colors"
         >
           <UiconPlus className="size-[15px]" />
           Добавить

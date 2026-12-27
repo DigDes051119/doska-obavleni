@@ -89,10 +89,10 @@ export default function MapSeoPage() {
 
   const mapFooter = (
     <section className="px-[19px] py-[24px] pb-[110px] space-y-[10px] bg-[#e9f0fb]">
-      <h1 className="text-[18px] font-semibold text-[#323232] leading-[1.25]">
+      <h1 className="text-[20px] font-semibold text-[#323232] leading-[1.25]">
         Карта чистого воздуха, парков и детских площадок Бишкека
       </h1>
-      <p className="text-[13px] leading-[1.45] text-[#5e6a7d]">
+      <p className="text-[15px] leading-[1.45] text-[#5e6a7d]">
         Отслеживайте уровень загрязнения воздуха (AQI) по районам Бишкека —
         Южные ворота, Асанбай, Джал, Центр и Аламедин — чтобы выбирать
         безопасное время и место для прогулок с коляской и детьми. На карте
@@ -102,7 +102,7 @@ export default function MapSeoPage() {
       <div className="flex flex-wrap gap-[6px] pt-[4px]">
         <Link
           href="/"
-          className="px-[12px] py-[6px] rounded-full bg-[#007de4] text-white text-[12px] font-medium"
+          className="px-[12px] py-[6px] rounded-full bg-[#007de4] text-white text-[14px] font-medium"
         >
           Доска объявлений
         </Link>
@@ -110,7 +110,7 @@ export default function MapSeoPage() {
           <Link
             key={cat.slug}
             href={`/category/${cat.slug}`}
-            className="px-[12px] py-[6px] rounded-full bg-white text-[#323232] text-[12px] font-medium shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+            className="px-[12px] py-[6px] rounded-full bg-white text-[#323232] text-[14px] font-medium shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
           >
             {cat.name}
           </Link>

@@ -167,7 +167,7 @@ export function ListingDetailClient({
           <div className="flex items-start justify-between gap-[10px]">
             <div>
               {listing.type === "ad" && (
-                <div className="text-[24px] font-semibold text-[#323232] leading-tight flex items-center gap-[5px]">
+                <div className="text-[26px] font-semibold text-[#323232] leading-tight flex items-center gap-[5px]">
                   <span>{formattedPrice}</span>
                   {listing.price !== null &&
                     (listing.currency === "USD" ? (
@@ -184,8 +184,8 @@ export function ListingDetailClient({
               <h1
                 className={`${
                   listing.type === "ad"
-                    ? "text-[16px] font-medium mt-[4px]"
-                    : "text-[20px] font-semibold"
+                    ? "text-[18px] font-medium mt-[4px]"
+                    : "text-[22px] font-semibold"
                 } text-[#323232]`}
               >
                 {listing.title}
@@ -195,7 +195,7 @@ export function ListingDetailClient({
             {listing.category && (
               <Link
                 href={`/category/${listing.category.slug}`}
-                className="border border-[#007de4] rounded-[24px] px-[10px] py-[4px] text-[11px] font-medium text-[#007de4] shrink-0"
+                className="border border-[#007de4] rounded-[24px] px-[10px] py-[4px] text-[13px] font-medium text-[#007de4] shrink-0"
               >
                 {listing.category.name}
               </Link>
@@ -203,14 +203,14 @@ export function ListingDetailClient({
           </div>
 
           {listing.location && (
-            <div className="flex items-center gap-[5px] text-[12px] text-[#8a94a6]">
+            <div className="flex items-center gap-[5px] text-[14px] text-[#8a94a6]">
               <MapPin className="size-[14px]" />
               <span>{listing.location}</span>
             </div>
           )}
 
           {listing.type === "service" && listing.home_visit && (
-            <div className="inline-flex items-center gap-[5px] px-[10px] py-[4px] rounded-full bg-[#e8f8ee] text-[#15803d] text-[11px] font-medium">
+            <div className="inline-flex items-center gap-[5px] px-[10px] py-[4px] rounded-full bg-[#e8f8ee] text-[#15803d] text-[13px] font-medium">
               Возможен выезд на дом
             </div>
           )}
@@ -221,14 +221,14 @@ export function ListingDetailClient({
                 href={igHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full bg-[#f4f7fc] text-[#007de4] text-[12px] font-medium"
+                className="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full bg-[#f4f7fc] text-[#007de4] text-[14px] font-medium"
               >
                 Instagram: {rawIg.startsWith("http") ? "профиль" : `@${rawIg.replace(/^@/, "")}`}
               </a>
             </div>
           )}
 
-          <p className="text-[14px] leading-[1.45] text-[#323232] whitespace-pre-line">
+          <p className="text-[16px] leading-[1.45] text-[#323232] whitespace-pre-line">
             {listing.description}
           </p>
         </div>
@@ -240,7 +240,7 @@ export function ListingDetailClient({
               <button
                 type="button"
                 onClick={handleGoogleLogin}
-                className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[14px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
+                className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
               >
                 <Lock className="size-[15px]" />
                 Войти, чтобы связаться
@@ -253,7 +253,7 @@ export function ListingDetailClient({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={trackContactClick}
-                  className="w-full h-[48px] rounded-[20px] bg-[#16a34a] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(22,163,74,0.24)] active:scale-95 transition-transform"
+                  className="w-full h-[48px] rounded-[20px] bg-[#16a34a] text-white text-[17px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(22,163,74,0.24)] active:scale-95 transition-transform"
                 >
                   <Phone className="size-[16px]" />
                   Написать WhatsApp
@@ -262,7 +262,7 @@ export function ListingDetailClient({
                 <a
                   href={`tel:${rawPhone}`}
                   onClick={trackContactClick}
-                  className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
+                  className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[17px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
                 >
                   <Phone className="size-[16px]" />
                   Позвонить
@@ -298,17 +298,17 @@ export function ListingDetailClient({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-[5px]">
-                  <p className="text-[14px] font-medium text-[#323232] truncate">
+                  <p className="text-[16px] font-medium text-[#323232] truncate">
                     {listing.author?.full_name || "Пользователь"}
                   </p>
                   {getPlanConfig(listing.author?.plan).isVerified && (
-                    <span className="inline-flex items-center gap-[3px] px-[6px] py-[1px] rounded-full bg-[#deeaff] text-[#007de4] text-[10px] font-medium shrink-0">
+                    <span className="inline-flex items-center gap-[3px] px-[6px] py-[1px] rounded-full bg-[#deeaff] text-[#007de4] text-[12px] font-medium shrink-0">
                       <ShieldCheck className="size-[10px]" />
                       Проверен
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-[#007de4]">
+                <p className="text-[13px] text-[#007de4]">
                   {isAuthenticated
                     ? "Смотреть профиль →"
                     : "Войти для просмотра профиля →"}
@@ -320,7 +320,7 @@ export function ListingDetailClient({
               <button
                 type="button"
                 onClick={handleGoogleLogin}
-                className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[12px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
+                className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
               >
                 <Lock className="size-[13px]" />
                 Войти, чтобы связаться
@@ -332,7 +332,7 @@ export function ListingDetailClient({
                   href={`https://wa.me/${digits}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[13px] font-medium flex items-center gap-[6px] shrink-0"
+                  className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0"
                 >
                   <Phone className="size-[14px]" />
                   WhatsApp
@@ -340,7 +340,7 @@ export function ListingDetailClient({
               ) : (
                 <a
                   href={`tel:${rawPhone}`}
-                  className="h-[40px] px-[16px] rounded-full bg-[#007de4] text-white text-[13px] font-medium flex items-center gap-[6px] shrink-0"
+                  className="h-[40px] px-[16px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0"
                 >
                   <Phone className="size-[14px]" />
                   Позвонить

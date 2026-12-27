@@ -88,12 +88,12 @@ export default async function ListingDetailPage({ params }: Props) {
   if (!uuidSchema.safeParse(id).success) {
     return (
       <div className="min-h-dvh px-[19px] pt-[19px] flex flex-col items-center justify-center text-center gap-[12px]">
-        <p className="text-[16px] font-medium text-[#323232]">
+        <p className="text-[18px] font-medium text-[#323232]">
           Объявление не найдено
         </p>
         <Link
           href="/"
-          className="px-[18px] py-[10px] rounded-full bg-[#007de4] text-white text-[13px] font-medium"
+          className="px-[18px] py-[10px] rounded-full bg-[#007de4] text-white text-[15px] font-medium"
         >
           На главную
         </Link>
@@ -131,12 +131,12 @@ export default async function ListingDetailPage({ params }: Props) {
   if (!listing) {
     return (
       <div className="min-h-dvh px-[19px] pt-[19px] flex flex-col items-center justify-center text-center gap-[12px]">
-        <p className="text-[16px] font-medium text-[#323232]">
+        <p className="text-[18px] font-medium text-[#323232]">
           Объявление не найдено
         </p>
         <Link
           href="/"
-          className="px-[18px] py-[10px] rounded-full bg-[#007de4] text-white text-[13px] font-medium"
+          className="px-[18px] py-[10px] rounded-full bg-[#007de4] text-white text-[15px] font-medium"
         >
           На главную
         </Link>

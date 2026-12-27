@@ -60,11 +60,11 @@ export function LegalPageShell({
             <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
           </motion.button>
           <div className="min-w-0">
-            <h1 className="text-[18px] font-semibold text-[#323232] leading-tight truncate">
+            <h1 className="text-[20px] font-semibold text-[#323232] leading-tight truncate">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-[12px] text-[#8a94a6] truncate">{subtitle}</p>
+              <p className="text-[14px] text-[#8a94a6] truncate">{subtitle}</p>
             )}
           </div>
         </div>
@@ -72,7 +72,7 @@ export function LegalPageShell({
 
       <main className="max-w-[760px] mx-auto px-[19px] md:px-[28px] pt-[4px] space-y-[12px]">
         {updatedAt && (
-          <div className="inline-flex items-center px-[12px] py-[5px] rounded-full bg-white/80 text-[11px] font-medium text-[#8a94a6] shadow-[0_2px_8px_rgba(0,30,80,0.03)]">
+          <div className="inline-flex items-center px-[12px] py-[5px] rounded-full bg-white/80 text-[13px] font-medium text-[#8a94a6] shadow-[0_2px_8px_rgba(0,30,80,0.03)]">
             Редакция от {updatedAt}
           </div>
         )}
@@ -80,7 +80,7 @@ export function LegalPageShell({
         {children}
 
         <section className="pt-[6px] space-y-[8px]">
-          <h2 className="px-[6px] text-[12px] font-semibold text-[#8a94a6] uppercase tracking-wider">
+          <h2 className="px-[6px] text-[14px] font-semibold text-[#8a94a6] uppercase tracking-wider">
             Другие документы
           </h2>
           <div className="bg-white rounded-[26px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
@@ -96,7 +96,7 @@ export function LegalPageShell({
                     <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
                       <Icon className="size-[16px]" />
                     </div>
-                    <span className="text-[14px] font-medium text-[#323232] truncate">
+                    <span className="text-[16px] font-medium text-[#323232] truncate">
                       {item.label}
                     </span>
                   </div>
