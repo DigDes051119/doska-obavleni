@@ -76,13 +76,13 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
         })}
       </nav>
 
-      {/* Desktop Floating Left Sidebar */}
-      <aside
+      {/* Desktop Top Marketplace Navbar */}
+      <header
         aria-label="Основная навигация"
-        className="hidden md:flex fixed left-[max(20px,calc(50%-940px))] top-[20px] bottom-[20px] w-[236px] bg-white rounded-[28px] p-[16px] z-40 shadow-[0_12px_36px_rgba(0,30,80,0.06)] flex-col justify-between"
+        className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#e9f0fb]/90 backdrop-blur-md"
       >
-        <div className="space-y-[20px]">
-          {/* Brand Header */}
+        <div className="max-w-[1360px] mx-auto px-[28px] h-[72px] flex items-center justify-between gap-[16px]">
+          {/* Clean SVG Brand Logo */}
           <Link
             href="/"
             onClick={(e) => {
@@ -92,17 +92,17 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
               }
             }}
             aria-label="Kido Desk"
-            className="flex items-center justify-center px-[8px] pt-[8px] pb-[4px]"
+            className="flex items-center shrink-0"
           >
             <img
               src="/kido-logo.svg"
               alt="Kido Desk"
-              className="h-[64px] w-auto object-contain select-none"
+              className="h-[42px] w-auto object-contain select-none"
             />
           </Link>
 
-          {/* Navigation Items */}
-          <nav className="space-y-[4px]">
+          {/* Center White Capsule Navigation */}
+          <nav className="bg-white rounded-full p-[5px] flex items-center gap-[4px] shadow-[0_6px_22px_rgba(0,30,80,0.06)]">
             {NAV_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -110,9 +110,9 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange?.(tab.id)}
-                  className={`relative w-full h-[46px] px-[14px] rounded-full flex items-center gap-[11px] text-[14px] font-medium transition-colors z-10 ${
+                  className={`relative h-[40px] px-[16px] rounded-full flex items-center gap-[7px] text-[13.5px] font-medium whitespace-nowrap transition-colors z-10 ${
                     isActive
-                      ? "text-[#007de4]"
+                      ? "text-white"
                       : "text-[#323232] hover:bg-[#f4f8ff]"
                   }`}
                 >
@@ -120,47 +120,34 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
                     <motion.div
                       layoutId="desktop-nav-pill"
                       transition={APPLE_SNAPPY}
-                      className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
+                      className="absolute inset-0 bg-[#007de4] rounded-full -z-10"
                     />
                   )}
                   <img
                     src={tab.iconSrc}
                     alt=""
-                    className={`size-[20px] shrink-0 transition-opacity ${
-                      isActive ? "opacity-100" : "brightness-0 opacity-75"
+                    className={`size-[17px] shrink-0 ${
+                      isActive
+                        ? "brightness-0 invert"
+                        : "brightness-0 opacity-75"
                     }`}
                   />
-                  <span className="truncate">{tab.label}</span>
+                  <span>{tab.label}</span>
                 </button>
               );
             })}
           </nav>
-        </div>
 
-        {/* Bottom CTA & Links */}
-        <div className="space-y-[12px]">
+          {/* Right Primary CTA */}
           <Link
             href="/my-listings/new"
-            className="w-full h-[44px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[13.5px] font-medium flex items-center justify-center gap-[6px] shadow-[0_6px_18px_rgba(0,125,228,0.28)] transition-colors"
+            className="h-[44px] px-[18px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[13.5px] font-medium flex items-center gap-[6px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
           >
             <Plus className="size-[17px]" strokeWidth={2.2} />
             Подать объявление
           </Link>
-
-          <div className="flex items-center justify-center gap-[12px] text-[11.5px] text-[#8a94a6] pt-[2px]">
-            <Link href="/tariffs" className="hover:text-[#007de4] transition-colors">
-              Тарифы
-            </Link>
-            <span className="opacity-40">•</span>
-            <Link
-              href="/legal/privacy"
-              className="hover:text-[#007de4] transition-colors"
-            >
-              Правовая инфо
-            </Link>
-          </div>
         </div>
-      </aside>
+      </header>
     </>
   );
 }

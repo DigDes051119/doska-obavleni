@@ -26,8 +26,8 @@ export function TopHeader({
   hasActiveFilters = false,
 }: TopHeaderProps) {
   return (
-    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[max(276px,calc(50%-684px))] md:right-[max(0px,calc(50%-960px))] md:translate-x-0 md:w-auto md:max-w-none z-30 px-[19px] md:px-[28px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
-      <div className="max-w-[1160px] mx-auto flex items-center justify-between gap-[8px] md:gap-[12px]">
+    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[72px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-30 px-[19px] md:px-[28px] pt-[19px] md:pt-[10px] pb-[10px] md:pb-[8px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-[8px] md:gap-[12px]">
         {/* Mobile/Tablet Search Toggle Button */}
         <motion.button
           type="button"
@@ -44,7 +44,7 @@ export function TopHeader({
         </motion.button>
 
         {/* Segmented Control: Объявления / Услуги */}
-        <div className="flex-1 lg:flex-none lg:w-[280px] h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+        <div className="flex-1 lg:flex-none lg:w-[260px] h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
           {(["ad", "service"] as const).map((tab) => {
             const isActive = activeType === tab;
             const label = tab === "ad" ? "Объявления" : "Услуги";
@@ -71,7 +71,7 @@ export function TopHeader({
         </div>
 
         {/* Desktop Inline Search Bar */}
-        <div className="hidden lg:flex flex-1 max-w-[380px] h-[45px] bg-white rounded-full px-[16px] items-center gap-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+        <div className="hidden lg:flex flex-1 h-[45px] bg-white rounded-full px-[16px] items-center gap-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
           <Search className="size-[17px] text-[#8a94a6] shrink-0" />
           <input
             type="text"
@@ -102,11 +102,14 @@ export function TopHeader({
           whileTap={{ scale: 0.92 }}
           onClick={onOpenFilter}
           aria-label="Фильтр"
-          className="relative size-[45px] shrink-0 rounded-[32px] bg-white flex items-center justify-center p-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]"
+          className="relative size-[45px] lg:w-auto lg:px-[16px] shrink-0 rounded-[32px] bg-white flex items-center justify-center lg:gap-[8px] p-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)] hover:bg-[#f4f8ff] transition-colors"
         >
-          <img src="/figma/7b371.svg" alt="Фильтр" className="size-[24px]" />
+          <img src="/figma/7b371.svg" alt="Фильтр" className="size-[22px]" />
+          <span className="hidden lg:inline text-[13.5px] font-medium text-[#323232]">
+            Фильтры
+          </span>
           {hasActiveFilters && (
-            <span className="absolute top-[10px] right-[10px] size-[7px] rounded-full bg-[#007de4]" />
+            <span className="absolute top-[10px] right-[10px] lg:static size-[7px] rounded-full bg-[#007de4]" />
           )}
         </motion.button>
       </div>

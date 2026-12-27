@@ -434,9 +434,9 @@ export function MapView() {
   ];
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-[#e9f0fb]">
+    <div className="relative h-dvh md:h-[calc(100dvh-72px)] w-full overflow-hidden bg-[#e9f0fb]">
       {/* Top Floating Filter Pills + Walkability Banner */}
-      <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[max(276px,calc(50%-684px))] md:right-[max(0px,calc(50%-960px))] md:translate-x-0 md:max-w-[500px] md:mx-auto z-30 px-[19px] pt-[19px] space-y-[8px]">
+      <header className="fixed top-0 md:top-[84px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:max-w-[500px] z-30 px-[19px] pt-[19px] md:pt-0 space-y-[8px]">
         <div className="h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_4px_18px_rgba(0,30,80,0.08)]">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -507,7 +507,7 @@ export function MapView() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 16, filter: "blur(4px)" }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-[94px] md:bottom-[28px] left-1/2 -translate-x-1/2 md:left-[304px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[400px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
+            className="fixed bottom-[94px] md:bottom-[28px] left-1/2 -translate-x-1/2 md:left-[28px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[400px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
           >
             <div className="flex items-start justify-between gap-[10px]">
               <div className="min-w-0">

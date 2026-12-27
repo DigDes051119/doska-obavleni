@@ -103,8 +103,8 @@ export function MyListingsView() {
   return (
     <div className="min-h-dvh pb-[156px] md:pb-[48px]">
       {/* Top Header */}
-      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
-        <div className="max-w-[1040px] mx-auto">
+      <header className="sticky top-0 md:top-[72px] z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+        <div className="max-w-[1160px] mx-auto">
           {/* Status Segmented Control + Pro Analytics button */}
           <div className="max-w-[540px] flex items-center gap-[8px]">
             <div className="flex-1 min-w-0 h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
@@ -147,7 +147,7 @@ export function MyListingsView() {
       </header>
 
       {/* Listings */}
-      <main className="max-w-[1040px] mx-auto px-[19px] md:px-[28px] pt-[4px] space-y-[10px]">
+      <main className="max-w-[1160px] mx-auto px-[19px] md:px-[28px] pt-[4px] space-y-[10px]">
         {isLoading && <MyListingsSkeleton />}
 
         {!isLoading && !isAuthenticated && (
