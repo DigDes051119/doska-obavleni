@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Archive, Trash2, CheckCircle2, Pencil, Eye, Phone } from "lucide-react";
+import { Archive, Trash2, CheckCircle2, Pencil, Eye, Phone, BarChart3 } from "lucide-react";
 import { UiconEnvelope, UiconPlus } from "@/components/ui/Uicons";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
@@ -105,30 +105,43 @@ export function MyListingsView() {
       {/* Top Header */}
       <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
 
-        {/* Status Segmented Control (matching Board switcher) */}
-        <div className="h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
-          {STATUS_TABS.map((tab) => {
-            const isActive = statusFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setStatusFilter(tab.id)}
-                className={`relative flex-1 h-full rounded-full text-[14px] font-medium whitespace-nowrap transition-colors z-10 ${
-                  isActive ? "text-[#007de4]" : "text-[#323232]"
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="my-listings-status-pill"
-                    transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                    className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
-                  />
-                )}
-                {tab.label}
-              </button>
-            );
-          })}
+        {/* Status Segmented Control + Pro Analytics button */}
+        <div className="flex items-center gap-[8px]">
+          <div className="flex-1 min-w-0 h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+            {STATUS_TABS.map((tab) => {
+              const isActive = statusFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`relative flex-1 h-full rounded-full text-[12px] font-medium whitespace-nowrap transition-colors z-10 px-[4px] ${
+                    isActive ? "text-[#007de4]" : "text-[#323232]"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="my-listings-status-pill"
+                      transition={{ type: "spring", stiffness: 450, damping: 34 }}
+                      className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
+                    />
+                  )}
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={() => router.push("/my-listings/analytics")}
+            aria-label="Аналитика объявлений"
+            title="Аналитика объявлений (Pro)"
+            className="size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.04)] shrink-0"
+          >
+            <BarChart3 className="size-[19px]" strokeWidth={2} />
+          </motion.button>
         </div>
       </header>
 
