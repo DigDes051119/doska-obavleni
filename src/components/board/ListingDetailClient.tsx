@@ -85,13 +85,13 @@ export function ListingDetailClient({
 
   return (
     <motion.div
-      initial={{ opacity: 0, filter: "blur(6px)" }}
-      animate={{ opacity: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-dvh pb-[36px]"
     >
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[10px] flex items-center justify-between">
+      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center justify-between">
         <motion.button
           type="button"
           whileTap={{ scale: 0.92 }}

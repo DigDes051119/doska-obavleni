@@ -158,8 +158,8 @@ export default function MyListingsAnalyticsPage() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, filter: "blur(6px)" }}
-      animate={{ opacity: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-dvh pb-[48px]"
     >

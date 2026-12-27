@@ -56,8 +56,23 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
           <div className="w-[36px] h-[4px] bg-[#e2e8f0] rounded-full" />
         </div>
 
+        {/* Sticky Sheet Header */}
+        <div className="shrink-0 flex items-center justify-between gap-[10px] px-[16px] pb-[10px] border-b border-[#f0f4fa]">
+          <h2 className="text-[15px] font-semibold text-[#323232] truncate">
+            {listing.title}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Закрыть"
+            className="size-[34px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232] shrink-0"
+          >
+            <X className="size-[17px]" />
+          </button>
+        </div>
+
         {/* Scrollable Content */}
-        <div className="overflow-y-auto no-scrollbar px-[16px] pb-[28px]">
+        <div className="overflow-y-auto no-scrollbar px-[16px] pt-[12px] pb-[28px]">
           {/* Image Gallery */}
           <div className="relative w-full h-[260px] rounded-[24px] overflow-hidden bg-[#f0f4fa] mb-[14px]">
             <img
@@ -65,14 +80,6 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
               alt={listing.title}
               className="w-full h-full object-cover"
             />
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Закрыть"
-              className="absolute top-[10px] right-[10px] size-[36px] rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#323232] shadow-sm"
-            >
-              <X className="size-[18px]" />
-            </button>
 
             {images.length > 1 && (
               <div className="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex gap-[4px]">

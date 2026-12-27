@@ -198,7 +198,7 @@ export default function EditListingPage({
 
   return (
     <div className="min-h-screen bg-[#e9f0fb] pb-[48px] max-w-[440px] mx-auto px-[16px]">
-      <header className="pt-[16px] pb-[14px] flex items-center gap-[10px]">
+      <header className="sticky top-0 z-30 -mx-[16px] px-[16px] pt-[16px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center gap-[10px]">
         <button
           type="button"
           onClick={() => router.back()}
