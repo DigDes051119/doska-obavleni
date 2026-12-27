@@ -2,8 +2,8 @@
 
 export function BoardSkeleton() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-[7px] md:gap-[16px]">
-      {Array.from({ length: 10 }).map((_, i) => (
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[16px]">
+      {Array.from({ length: 12 }).map((_, i) => (
         <div
           key={i}
           className="bg-white rounded-[28px] w-full min-h-[275px] p-[4px] flex flex-col shadow-[0_2px_12px_rgba(0,30,80,0.03)] animate-pulse"

@@ -27,7 +27,7 @@ export function TopHeader({
 }: TopHeaderProps) {
   return (
     <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[72px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-30 px-[19px] md:px-[28px] pt-[19px] md:pt-[10px] pb-[10px] md:pb-[8px] bg-[#e9f0fb]/85 backdrop-blur-md">
-      <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-[8px] md:gap-[12px]">
+      <div className="max-w-[1920px] mx-auto flex items-center justify-between gap-[8px] md:gap-[12px]">
         {/* Mobile/Tablet Search Toggle Button */}
         <motion.button
           type="button"

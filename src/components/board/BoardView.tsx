@@ -146,7 +146,7 @@ export function BoardView({
         aria-label="Разделы Kido Desk в Бишкеке"
         className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[135px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] px-[19px] md:px-[28px] pt-[6px] pb-[10px]"
       >
-        <div className="max-w-[1360px] mx-auto flex items-center gap-[6px] md:gap-[8px] overflow-x-auto no-scrollbar">
+        <div className="max-w-[1920px] mx-auto flex items-center gap-[6px] md:gap-[8px] overflow-x-auto no-scrollbar">
           {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
             const isSelected = selectedCategoryId === cat.id;
             return (
@@ -176,13 +176,13 @@ export function BoardView({
       </nav>
 
       {/* Responsive Card Grid: 2 cols mobile, 3-5 cols desktop */}
-      <main className="mt-[116px] md:mt-[114px] mx-[19px] md:mx-[28px] h-[calc(100dvh-116px)] md:h-[calc(100dvh-186px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[108px]">
-        <div className="max-w-[1360px] mx-auto">
+      <main className="mt-[116px] md:mt-[114px] mx-[19px] md:mx-[28px] h-[calc(100dvh-116px)] md:h-[calc(100dvh-186px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[40px]">
+        <div className="max-w-[1920px] mx-auto">
           {isLoading ? (
             <BoardSkeleton />
           ) : (
             <>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-[7px] md:gap-[16px]">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[16px]">
                 {visibleListings.map((item, idx) => (
                   <ListingCard
                     key={item.id}

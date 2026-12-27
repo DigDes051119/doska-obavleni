@@ -81,7 +81,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
         aria-label="Основная навигация"
         className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#e9f0fb]/90 backdrop-blur-md"
       >
-        <div className="max-w-[1360px] mx-auto px-[28px] h-[72px] flex items-center justify-between gap-[16px]">
+        <div className="max-w-[1920px] mx-auto px-[28px] h-[72px] flex items-center justify-between gap-[16px]">
           {/* Clean SVG Brand Logo */}
           <Link
             href="/"
@@ -101,6 +101,46 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             />
           </Link>
 
+          {/* Center White Capsule Navigation */}
+          <nav
+            aria-label="Навигация по разделам"
+            className="bg-white rounded-full p-[5px] flex items-center gap-[4px] shadow-[0_6px_22px_rgba(0,30,80,0.06)]"
+          >
+            {NAV_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onTabChange?.(tab.id)}
+                  className={`relative h-[42px] px-[18px] rounded-full flex items-center gap-[8px] text-[15.5px] font-medium whitespace-nowrap transition-colors z-10 ${
+                    isActive
+                      ? "text-white"
+                      : "text-[#323232] hover:bg-[#f4f8ff]"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="desktop-nav-pill"
+                      transition={APPLE_SNAPPY}
+                      className="absolute inset-0 bg-[#007de4] rounded-full -z-10"
+                    />
+                  )}
+                  <img
+                    src={tab.iconSrc}
+                    alt=""
+                    className={`size-[18px] shrink-0 ${
+                      isActive
+                        ? "brightness-0 invert"
+                        : "brightness-0 opacity-75"
+                    }`}
+                  />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
           {/* Right Primary CTA */}
           <Link
             href="/my-listings/new"
@@ -111,46 +151,6 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
           </Link>
         </div>
       </header>
-
-      {/* Desktop Fixed Bottom Capsule Tab Bar */}
-      <nav
-        aria-label="Навигация по разделам"
-        className="hidden md:flex fixed bottom-[24px] left-1/2 -translate-x-1/2 z-40 bg-white rounded-full p-[6px] items-center gap-[4px] shadow-[0_12px_36px_rgba(0,30,80,0.12)]"
-      >
-        {NAV_TABS.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => onTabChange?.(tab.id)}
-              className={`relative h-[44px] px-[20px] rounded-full flex items-center gap-[8px] text-[15.5px] font-medium whitespace-nowrap transition-colors z-10 ${
-                isActive
-                  ? "text-white"
-                  : "text-[#323232] hover:bg-[#f4f8ff]"
-              }`}
-            >
-              {isActive && (
-                <motion.div
-                  layoutId="desktop-nav-pill"
-                  transition={APPLE_SNAPPY}
-                  className="absolute inset-0 bg-[#007de4] rounded-full -z-10"
-                />
-              )}
-              <img
-                src={tab.iconSrc}
-                alt=""
-                className={`size-[18px] shrink-0 ${
-                  isActive
-                    ? "brightness-0 invert"
-                    : "brightness-0 opacity-75"
-                }`}
-              />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-      </nav>
     </>
   );
 }

@@ -342,7 +342,7 @@ export function ProfileView() {
   }
 
   return (
-    <div className="min-h-dvh pb-[104px] md:pb-[112px] px-[19px] md:px-[28px] pt-[19px] md:pt-[28px] max-w-[880px] mx-auto">
+    <div className="min-h-dvh pb-[104px] md:pb-[48px] px-[19px] md:px-[28px] pt-[19px] md:pt-[28px] max-w-[880px] mx-auto">
       {isLoading ? (
         <ProfileSkeleton />
       ) : !profile ? (

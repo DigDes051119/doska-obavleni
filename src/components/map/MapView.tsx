@@ -482,7 +482,7 @@ export function MapView() {
           onClick={() => void loadAirQuality(true)}
           disabled={isRefreshing}
           aria-label="Обновить данные о воздухе"
-          className="fixed bottom-[148px] md:bottom-[152px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
+          className="fixed bottom-[148px] md:bottom-[84px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
         >
           <RefreshCw className={`size-[18px] ${isRefreshing ? "animate-spin" : ""}`} />
         </motion.button>
@@ -494,7 +494,7 @@ export function MapView() {
         whileTap={{ scale: 0.92 }}
         onClick={handleLocateMe}
         aria-label="Моё местоположение"
-        className="fixed bottom-[96px] md:bottom-[96px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)]"
+        className="fixed bottom-[96px] md:bottom-[28px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)]"
       >
         <LocateFixed className="size-[20px]" />
       </motion.button>
@@ -507,7 +507,7 @@ export function MapView() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 16, filter: "blur(4px)" }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-[94px] md:bottom-[96px] left-1/2 -translate-x-1/2 md:left-[28px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[400px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
+            className="fixed bottom-[94px] md:bottom-[28px] left-1/2 -translate-x-1/2 md:left-[28px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[400px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
           >
             <div className="flex items-start justify-between gap-[10px]">
               <div className="min-w-0">

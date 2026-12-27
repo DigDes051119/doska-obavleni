@@ -101,7 +101,7 @@ export function MyListingsView() {
       : listings.filter((item) => item.status === statusFilter);
 
   return (
-    <div className="min-h-dvh pb-[156px] md:pb-[112px]">
+    <div className="min-h-dvh pb-[156px] md:pb-[48px]">
       {/* Top Header */}
       <header className="sticky top-0 md:top-[72px] z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
         <div className="max-w-[1160px] mx-auto">
