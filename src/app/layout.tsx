@@ -122,8 +122,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(GLOBAL_JSON_LD) }}
         />
-        {/* Mobile-only shell (393px iPhone viewport) */}
-        <div className="relative w-full max-w-[393px] min-h-dvh bg-[#e9f0fb] overflow-x-clip">
+        {/* Adaptive shell: mobile-first up to 430px, full width on md+ desktop */}
+        <div className="relative w-full max-w-[430px] md:max-w-none min-h-dvh bg-[#e9f0fb] overflow-x-clip">
           {children}
         </div>
         <VisitTracker />

@@ -56,7 +56,7 @@ export function CookieBanner() {
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: 20, filter: "blur(6px)" }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-[90px] left-1/2 -translate-x-1/2 w-[calc(100%-38px)] max-w-[355px] z-50 bg-white/95 backdrop-blur-md rounded-[24px] p-[14px] shadow-[0_12px_36px_rgba(0,25,70,0.16)] border border-white"
+          className="fixed bottom-[90px] left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[24px] md:bottom-[24px] w-[calc(100%-38px)] max-w-[355px] z-50 bg-white/95 backdrop-blur-md rounded-[24px] p-[14px] shadow-[0_12px_36px_rgba(0,25,70,0.16)] border border-white"
         >
           <div className="flex items-start gap-[10px]">
             <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0 mt-[1px]">

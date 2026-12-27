@@ -138,7 +138,7 @@ export function FunnelPopup() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0f172a]/35 backdrop-blur-[2px] px-[16px] pb-[24px]"
+          className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-[#0f172a]/35 backdrop-blur-[2px] px-[16px] pb-[24px] md:pb-0"
           onClick={handleClose}
         >
           <motion.div

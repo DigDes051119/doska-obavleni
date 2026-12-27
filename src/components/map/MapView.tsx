@@ -436,7 +436,7 @@ export function MapView() {
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-[#e9f0fb]">
       {/* Top Floating Filter Pills + Walkability Banner */}
-      <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 px-[19px] pt-[19px] space-y-[8px]">
+      <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[276px] md:right-0 md:translate-x-0 md:max-w-[500px] md:mx-auto z-30 px-[19px] pt-[19px] space-y-[8px]">
         <div className="h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_4px_18px_rgba(0,30,80,0.08)]">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -482,7 +482,7 @@ export function MapView() {
           onClick={() => void loadAirQuality(true)}
           disabled={isRefreshing}
           aria-label="Обновить данные о воздухе"
-          className="fixed bottom-[148px] right-[19px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
+          className="fixed bottom-[148px] md:bottom-[84px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
         >
           <RefreshCw className={`size-[18px] ${isRefreshing ? "animate-spin" : ""}`} />
         </motion.button>
@@ -494,7 +494,7 @@ export function MapView() {
         whileTap={{ scale: 0.92 }}
         onClick={handleLocateMe}
         aria-label="Моё местоположение"
-        className="fixed bottom-[96px] right-[19px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)]"
+        className="fixed bottom-[96px] md:bottom-[28px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)]"
       >
         <LocateFixed className="size-[20px]" />
       </motion.button>
@@ -507,7 +507,7 @@ export function MapView() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 16, filter: "blur(4px)" }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-[94px] left-1/2 -translate-x-1/2 w-[calc(100%-38px)] max-w-[355px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
+            className="fixed bottom-[94px] md:bottom-[28px] left-1/2 -translate-x-1/2 md:left-[304px] md:translate-x-0 w-[calc(100%-38px)] max-w-[355px] md:max-w-[400px] bg-white rounded-[24px] p-[16px] z-40 shadow-[0_8px_30px_rgba(0,25,70,0.14)]"
           >
             <div className="flex items-start justify-between gap-[10px]">
               <div className="min-w-0">

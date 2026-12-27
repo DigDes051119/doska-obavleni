@@ -48,27 +48,29 @@ export function LegalPageShell({
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-dvh pb-[44px]"
     >
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center gap-[12px]">
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={handleBack}
-          aria-label="Назад"
-          className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
-        >
-          <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
-        </motion.button>
-        <div className="min-w-0">
-          <h1 className="text-[18px] font-semibold text-[#323232] leading-tight truncate">
-            {title}
-          </h1>
-          {subtitle && (
-            <p className="text-[12px] text-[#8a94a6] truncate">{subtitle}</p>
-          )}
+      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+        <div className="max-w-[760px] mx-auto flex items-center gap-[12px]">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={handleBack}
+            aria-label="Назад"
+            className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
+          >
+            <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+          </motion.button>
+          <div className="min-w-0">
+            <h1 className="text-[18px] font-semibold text-[#323232] leading-tight truncate">
+              {title}
+            </h1>
+            {subtitle && (
+              <p className="text-[12px] text-[#8a94a6] truncate">{subtitle}</p>
+            )}
+          </div>
         </div>
       </header>
 
-      <main className="px-[19px] pt-[4px] space-y-[12px]">
+      <main className="max-w-[760px] mx-auto px-[19px] md:px-[28px] pt-[4px] space-y-[12px]">
         {updatedAt && (
           <div className="inline-flex items-center px-[12px] py-[5px] rounded-full bg-white/80 text-[11px] font-medium text-[#8a94a6] shadow-[0_2px_8px_rgba(0,30,80,0.03)]">
             Редакция от {updatedAt}

@@ -31,20 +31,22 @@ export default function TariffsPage() {
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-dvh pb-[40px]"
     >
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center gap-[12px]">
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={() => router.back()}
-          aria-label="Назад"
-          className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
-        >
-          <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
-        </motion.button>
-        <h1 className="text-[20px] font-semibold text-[#323232]">Тарифы</h1>
+      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+        <div className="max-w-[1020px] mx-auto flex items-center gap-[12px]">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={() => router.back()}
+            aria-label="Назад"
+            className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
+          >
+            <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+          </motion.button>
+          <h1 className="text-[20px] font-semibold text-[#323232]">Тарифы</h1>
+        </div>
       </header>
 
-      <main className="px-[19px] pt-[4px] space-y-[12px]">
+      <main className="max-w-[1020px] mx-auto px-[19px] md:px-[28px] pt-[4px] grid grid-cols-1 md:grid-cols-3 gap-[12px] md:gap-[16px] items-stretch">
         {plans.map((planId) => {
           const cfg = PLAN_CONFIGS[planId];
           const isCurrent = currentPlan === planId;
@@ -53,10 +55,11 @@ export default function TariffsPage() {
           return (
             <div
               key={planId}
-              className={`bg-white rounded-[26px] p-[18px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] ${
+              className={`bg-white rounded-[26px] p-[18px] flex flex-col justify-between gap-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.04)] ${
                 isCurrent ? "ring-2 ring-[#007de4]" : ""
               }`}
             >
+              <div className="space-y-[12px]">
               <div className="flex items-center justify-between gap-[8px]">
                 <div className="flex items-center gap-[8px]">
                   <span className="text-[18px] font-semibold text-[#323232]">
@@ -91,6 +94,7 @@ export default function TariffsPage() {
                   </li>
                 ))}
               </ul>
+              </div>
 
               {isCurrent ? (
                 <div className="w-full h-[42px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium flex items-center justify-center">

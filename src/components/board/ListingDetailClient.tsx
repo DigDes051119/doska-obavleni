@@ -91,47 +91,77 @@ export function ListingDetailClient({
       className="min-h-dvh pb-[36px]"
     >
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center justify-between">
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={handleBack}
-          aria-label="Назад"
-          className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)]"
-        >
-          <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
-        </motion.button>
+      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+        <div className="max-w-[1040px] mx-auto flex items-center justify-between">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={handleBack}
+            aria-label="Назад"
+            className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors"
+          >
+            <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+          </motion.button>
+        </div>
       </header>
 
-      <main className="px-[19px] space-y-[12px]">
+      <main className="max-w-[1040px] mx-auto px-[19px] md:px-[28px] space-y-[12px] lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-[24px] lg:items-start">
         {/* Image Gallery */}
-        <div className="relative w-full h-[300px] rounded-[28px] overflow-hidden bg-white p-[4px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-          <div className="relative w-full h-full rounded-[24px] overflow-hidden bg-[#f0f4fa]">
-            <img
-              src={images[activeImage] ?? images[0]}
-              alt={listing.title}
-              className="w-full h-full object-cover"
-            />
-            {images.length > 1 && (
-              <div className="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex gap-[4px]">
-                {images.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    aria-label={`Фото ${idx + 1}`}
-                    onClick={() => setActiveImage(idx)}
-                    className={`h-[6px] rounded-full transition-all ${
-                      idx === activeImage
-                        ? "w-[28px] bg-white"
-                        : "w-[8px] bg-white/60"
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
+        <div className="lg:col-span-7 space-y-[10px]">
+          <div className="relative w-full h-[300px] md:h-[440px] rounded-[28px] overflow-hidden bg-white p-[4px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+            <div className="relative w-full h-full rounded-[24px] overflow-hidden bg-[#f0f4fa]">
+              <img
+                src={images[activeImage] ?? images[0]}
+                alt={listing.title}
+                className="w-full h-full object-cover"
+              />
+              {images.length > 1 && (
+                <div className="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex gap-[4px] md:hidden">
+                  {images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-label={`Фото ${idx + 1}`}
+                      onClick={() => setActiveImage(idx)}
+                      className={`h-[6px] rounded-full transition-all ${
+                        idx === activeImage
+                          ? "w-[28px] bg-white"
+                          : "w-[8px] bg-white/60"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
+
+          {images.length > 1 && (
+            <div className="hidden md:flex items-center gap-[8px] overflow-x-auto no-scrollbar pb-[2px]">
+              {images.map((src, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveImage(idx)}
+                  aria-label={`Фото ${idx + 1}`}
+                  className={`size-[72px] rounded-[16px] overflow-hidden bg-white p-[2px] shrink-0 transition-all ${
+                    idx === activeImage
+                      ? "ring-2 ring-[#007de4] shadow-sm"
+                      : "opacity-75 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={src}
+                    alt={`${listing.title} — ${idx + 1}`}
+                    className="size-full object-cover rounded-[14px]"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
+        {/* Right Sticky Column: Details + Author & Contact */}
+        <div className="lg:col-span-5 lg:sticky lg:top-[84px] space-y-[12px]">
         {/* Details Card */}
         <div className="bg-white rounded-[28px] p-[18px] space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
           <div className="flex items-start justify-between gap-[10px]">
@@ -319,6 +349,7 @@ export function ListingDetailClient({
             )}
           </div>
         )}
+        </div>
       </main>
     </motion.div>
   );

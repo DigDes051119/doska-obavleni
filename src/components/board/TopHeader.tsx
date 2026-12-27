@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import type { ListingType } from "@/types/database";
 
 interface TopHeaderProps {
@@ -26,15 +26,15 @@ export function TopHeader({
   hasActiveFilters = false,
 }: TopHeaderProps) {
   return (
-    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] z-30 px-[19px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
-      <div className="flex items-center justify-between gap-[8px]">
-        {/* Search Button */}
+    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[276px] md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-30 px-[19px] md:px-[28px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <div className="max-w-[1160px] mx-auto flex items-center justify-between gap-[8px] md:gap-[12px]">
+        {/* Mobile/Tablet Search Toggle Button */}
         <motion.button
           type="button"
           whileTap={{ scale: 0.92 }}
           onClick={onToggleSearch}
           aria-label="Поиск"
-          className="size-[45px] shrink-0 rounded-[32px] bg-white flex items-center justify-center p-[8px]"
+          className="lg:hidden size-[45px] shrink-0 rounded-[32px] bg-white flex items-center justify-center p-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]"
         >
           {isSearchOpen ? (
             <X className="size-[20px] text-[#323232]" strokeWidth={1.75} />
@@ -44,7 +44,7 @@ export function TopHeader({
         </motion.button>
 
         {/* Segmented Control: Объявления / Услуги */}
-        <div className="flex-1 h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+        <div className="flex-1 lg:flex-none lg:w-[280px] h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
           {(["ad", "service"] as const).map((tab) => {
             const isActive = activeType === tab;
             const label = tab === "ad" ? "Объявления" : "Услуги";
@@ -70,13 +70,39 @@ export function TopHeader({
           })}
         </div>
 
+        {/* Desktop Inline Search Bar */}
+        <div className="hidden lg:flex flex-1 max-w-[380px] h-[45px] bg-white rounded-full px-[16px] items-center gap-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+          <Search className="size-[17px] text-[#8a94a6] shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder={
+              activeType === "ad"
+                ? "Поиск объявлений..."
+                : "Поиск услуг..."
+            }
+            className="w-full bg-transparent text-[13.5px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchChange("")}
+              aria-label="Очистить поиск"
+              className="text-[#8a94a6] hover:text-[#323232]"
+            >
+              <X className="size-[15px]" />
+            </button>
+          )}
+        </div>
+
         {/* Filter Button */}
         <motion.button
           type="button"
           whileTap={{ scale: 0.92 }}
           onClick={onOpenFilter}
           aria-label="Фильтр"
-          className="relative size-[45px] shrink-0 rounded-[32px] bg-white flex items-center justify-center p-[8px]"
+          className="relative size-[45px] shrink-0 rounded-[32px] bg-white flex items-center justify-center p-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]"
         >
           <img src="/figma/7b371.svg" alt="Фильтр" className="size-[24px]" />
           {hasActiveFilters && (
@@ -85,7 +111,7 @@ export function TopHeader({
         </motion.button>
       </div>
 
-      {/* Expandable Search Input */}
+      {/* Expandable Mobile Search Input */}
       <AnimatePresence>
         {isSearchOpen && (
           <motion.div
@@ -93,7 +119,7 @@ export function TopHeader({
             animate={{ opacity: 1, height: 42, marginTop: 10 }}
             exit={{ opacity: 0, height: 0, marginTop: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="overflow-hidden"
+            className="lg:hidden overflow-hidden"
           >
             <div className="h-[42px] bg-white rounded-full px-[14px] flex items-center gap-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
               <Search className="size-[16px] text-[#8a94a6] shrink-0" />

@@ -144,74 +144,77 @@ export function BoardView({
       {/* Fixed Horizontal Category Pills under TopHeader (for both Ads and Services) */}
       <nav
         aria-label="Разделы Kido Desk в Бишкеке"
-        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[393px] z-20 bg-[#e9f0fb] px-[19px] pt-[6px] pb-[8px] flex items-center gap-[6px] overflow-x-auto no-scrollbar"
+        className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:left-[276px] md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] px-[19px] md:px-[28px] pt-[6px] pb-[8px]"
       >
-        {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
-          const isSelected = selectedCategoryId === cat.id;
-          return (
-            <Link
-              key={cat.slug}
-              href={`/category/${cat.slug}`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (isSelected) {
-                  setSelectedCategoryId(null);
-                } else {
-                  setActiveType(cat.type);
-                  setSelectedCategoryId(cat.id);
-                }
-              }}
-              className={`px-[12px] py-[6px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors ${
-                isSelected
-                  ? "bg-[#007de4] text-white"
-                  : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
-              }`}
-            >
-              {cat.name}
-            </Link>
-          );
-        })}
+        <div className="max-w-[1160px] mx-auto flex items-center gap-[6px] md:gap-[8px] overflow-x-auto no-scrollbar">
+          {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
+            const isSelected = selectedCategoryId === cat.id;
+            return (
+              <Link
+                key={cat.slug}
+                href={`/category/${cat.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (isSelected) {
+                    setSelectedCategoryId(null);
+                  } else {
+                    setActiveType(cat.type);
+                    setSelectedCategoryId(cat.id);
+                  }
+                }}
+                className={`px-[12px] py-[6px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  isSelected
+                    ? "bg-[#007de4] text-white"
+                    : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
+                }`}
+              >
+                {cat.name}
+              </Link>
+            );
+          })}
+        </div>
       </nav>
 
-      {/* 2-Column Card Grid matching Figma (px-[19px], gap-[7px], top-[116px], rounded-t-[28px] scroll viewport) */}
-      <main className="mt-[116px] mx-[19px] h-[calc(100dvh-116px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px]">
-
-        {isLoading ? (
-          <BoardSkeleton />
-        ) : (
-          <>
-            <div className="grid grid-cols-2 gap-[7px]">
-              {visibleListings.map((item, idx) => (
-                <ListingCard
-                  key={item.id}
-                  listing={item}
-                  index={idx}
-                  onSelect={onSelectListing}
-                />
-              ))}
-            </div>
-
-            {visibleListings.length === 0 && (
-              <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-                <img
-                  src="/illustrations/empty-board.jpg"
-                  alt="Пока пусто"
-                  className="size-[136px] mx-auto object-contain rounded-[20px]"
-                />
-                <div className="space-y-[4px]">
-                  <p className="text-[16px] font-semibold text-[#323232]">
-                    Пока ничего нет
-                  </p>
-                  <p className="text-[12px] text-[#8a94a6]">
-                    {activeType === "ad"
-                      ? "Здесь появятся объявления от родителей"
-                      : "Здесь появятся проверенные услуги"}
-                  </p>
-                </div>
+      {/* Responsive Card Grid: 2 cols mobile, 3-5 cols desktop */}
+      <main className="mt-[116px] mx-[19px] md:mx-[28px] h-[calc(100dvh-116px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[36px]">
+        <div className="max-w-[1160px] mx-auto">
+          {isLoading ? (
+            <BoardSkeleton />
+          ) : (
+            <>
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-[7px] md:gap-[14px]">
+                {visibleListings.map((item, idx) => (
+                  <ListingCard
+                    key={item.id}
+                    listing={item}
+                    index={idx}
+                    onSelect={onSelectListing}
+                  />
+                ))}
               </div>
-            )}
-          </>
-        )}
+
+              {visibleListings.length === 0 && (
+                <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] max-w-[420px] mx-auto mt-[16px]">
+                  <img
+                    src="/illustrations/empty-board.jpg"
+                    alt="Пока пусто"
+                    className="size-[136px] mx-auto object-contain rounded-[20px]"
+                  />
+                  <div className="space-y-[4px]">
+                    <p className="text-[16px] font-semibold text-[#323232]">
+                      Пока ничего нет
+                    </p>
+                    <p className="text-[12px] text-[#8a94a6]">
+                      {activeType === "ad"
+                        ? "Здесь появятся объявления от родителей"
+                        : "Здесь появятся проверенные услуги"}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </main>
 
       {/* Filter Bottom Sheet (Portal to body so it's always above BottomNav) */}
@@ -240,7 +243,7 @@ export function BoardView({
                       setIsFilterOpen(false);
                     }
                   }}
-                  className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-white rounded-t-[28px] p-[20px] z-[100] shadow-2xl touch-none"
+                  className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:max-w-[440px] md:rounded-[28px] bg-white rounded-t-[28px] p-[20px] z-[100] shadow-2xl touch-none"
                 >
               <div className="w-[36px] h-[4px] bg-[#e2e8f0] rounded-full mx-auto mb-[16px]" />
               <div className="flex items-center justify-between mb-[16px]">

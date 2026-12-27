@@ -114,7 +114,7 @@ export default async function CategoryPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
-      <div className="min-h-dvh pb-[44px] px-[19px]">
+      <div className="min-h-dvh pb-[44px] px-[19px] md:px-[28px] max-w-[1160px] mx-auto">
         <header className="sticky top-0 z-30 pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center gap-[12px]">
           <Link
             href="/"

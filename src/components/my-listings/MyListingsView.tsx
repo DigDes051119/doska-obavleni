@@ -101,52 +101,53 @@ export function MyListingsView() {
       : listings.filter((item) => item.status === statusFilter);
 
   return (
-    <div className="min-h-dvh pb-[156px]">
+    <div className="min-h-dvh pb-[156px] md:pb-[48px]">
       {/* Top Header */}
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+        <div className="max-w-[1040px] mx-auto">
+          {/* Status Segmented Control + Pro Analytics button */}
+          <div className="max-w-[540px] flex items-center gap-[8px]">
+            <div className="flex-1 min-w-0 h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+              {STATUS_TABS.map((tab) => {
+                const isActive = statusFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setStatusFilter(tab.id)}
+                    className={`relative flex-1 h-full rounded-full text-[12px] md:text-[13px] font-medium whitespace-nowrap transition-colors z-10 px-[4px] ${
+                      isActive ? "text-[#007de4]" : "text-[#323232]"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="my-listings-status-pill"
+                        transition={{ type: "spring", stiffness: 450, damping: 34 }}
+                        className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
+                      />
+                    )}
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Status Segmented Control + Pro Analytics button */}
-        <div className="flex items-center gap-[8px]">
-          <div className="flex-1 min-w-0 h-[45px] bg-white rounded-full p-[4px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
-            {STATUS_TABS.map((tab) => {
-              const isActive = statusFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setStatusFilter(tab.id)}
-                  className={`relative flex-1 h-full rounded-full text-[12px] font-medium whitespace-nowrap transition-colors z-10 px-[4px] ${
-                    isActive ? "text-[#007de4]" : "text-[#323232]"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="my-listings-status-pill"
-                      transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                      className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
-                    />
-                  )}
-                  {tab.label}
-                </button>
-              );
-            })}
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              onClick={() => router.push("/my-listings/analytics")}
+              aria-label="Аналитика объявлений"
+              title="Аналитика объявлений (Pro)"
+              className="size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.04)] shrink-0 hover:bg-[#f4f8ff] transition-colors"
+            >
+              <BarChart3 className="size-[19px]" strokeWidth={2} />
+            </motion.button>
           </div>
-
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.92 }}
-            onClick={() => router.push("/my-listings/analytics")}
-            aria-label="Аналитика объявлений"
-            title="Аналитика объявлений (Pro)"
-            className="size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.04)] shrink-0"
-          >
-            <BarChart3 className="size-[19px]" strokeWidth={2} />
-          </motion.button>
         </div>
       </header>
 
       {/* Listings */}
-      <main className="px-[19px] pt-[4px] space-y-[10px]">
+      <main className="max-w-[1040px] mx-auto px-[19px] md:px-[28px] pt-[4px] space-y-[10px]">
         {isLoading && <MyListingsSkeleton />}
 
         {!isLoading && !isAuthenticated && (
@@ -154,7 +155,7 @@ export function MyListingsView() {
             initial={{ opacity: 0, filter: "blur(6px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+            className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] max-w-[440px] mx-auto mt-[12px]"
           >
             <img
               src="/illustrations/empty-profile.jpg"
@@ -182,7 +183,7 @@ export function MyListingsView() {
         )}
 
         {!isLoading && isAuthenticated && visible.length === 0 && (
-          <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+          <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] max-w-[440px] mx-auto mt-[12px]">
             <img
               src="/illustrations/empty-my-listings.jpg"
               alt="Пока нет объявлений"
@@ -199,6 +200,7 @@ export function MyListingsView() {
           </div>
         )}
 
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[10px] md:gap-[14px]">
         {visible.map((item) => (
           <motion.div
             key={item.id}
@@ -305,15 +307,16 @@ export function MyListingsView() {
             </div>
           </motion.div>
         ))}
+        </div>
       </main>
 
-      {/* Floating Add Button above BottomNav */}
+      {/* Floating Add Button above BottomNav on mobile, bottom-right on desktop */}
       {isAuthenticated && (
         <motion.button
           type="button"
           whileTap={{ scale: 0.94 }}
           onClick={() => router.push("/my-listings/new")}
-          className="fixed bottom-[92px] left-1/2 -translate-x-1/2 z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)]"
+          className="fixed bottom-[92px] left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[32px] md:bottom-[32px] z-30 h-[46px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[14px] font-medium flex items-center gap-[6px] shadow-[0_6px_20px_rgba(0,125,228,0.32)] transition-colors"
         >
           <UiconPlus className="size-[15px]" />
           Добавить

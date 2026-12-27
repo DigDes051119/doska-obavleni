@@ -163,42 +163,44 @@ export default function MyListingsAnalyticsPage() {
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-dvh pb-[48px]"
     >
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center justify-between gap-[10px]">
-        <div className="flex items-center gap-[12px] min-w-0">
+      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+        <div className="max-w-[980px] mx-auto flex items-center justify-between gap-[10px]">
+          <div className="flex items-center gap-[12px] min-w-0">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              onClick={handleBack}
+              aria-label="Назад"
+              className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
+            >
+              <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+            </motion.button>
+            <div className="min-w-0">
+              <h1 className="text-[19px] font-semibold text-[#323232] leading-tight truncate">
+                Аналитика
+              </h1>
+              <p className="text-[11.5px] text-[#8a94a6] truncate">
+                {data && !data.locked
+                  ? `Тариф ${data.plan.toUpperCase()} · последние 30 дней`
+                  : "Просмотры и переходы"}
+              </p>
+            </div>
+          </div>
+
           <motion.button
             type="button"
             whileTap={{ scale: 0.92 }}
-            onClick={handleBack}
-            aria-label="Назад"
-            className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
+            onClick={() => void loadAnalytics(true)}
+            disabled={isRefreshing || isLoading}
+            aria-label="Обновить аналитику"
+            className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#007de4] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0 disabled:opacity-60"
           >
-            <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+            <RefreshCw className={`size-[18px] ${isRefreshing ? "animate-spin" : ""}`} />
           </motion.button>
-          <div className="min-w-0">
-            <h1 className="text-[19px] font-semibold text-[#323232] leading-tight truncate">
-              Аналитика
-            </h1>
-            <p className="text-[11.5px] text-[#8a94a6] truncate">
-              {data && !data.locked
-                ? `Тариф ${data.plan.toUpperCase()} · последние 30 дней`
-                : "Просмотры и переходы"}
-            </p>
-          </div>
         </div>
-
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={() => void loadAnalytics(true)}
-          disabled={isRefreshing || isLoading}
-          aria-label="Обновить аналитику"
-          className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#007de4] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0 disabled:opacity-60"
-        >
-          <RefreshCw className={`size-[18px] ${isRefreshing ? "animate-spin" : ""}`} />
-        </motion.button>
       </header>
 
-      <main className="px-[19px] pt-[4px] space-y-[12px]">
+      <main className="max-w-[980px] mx-auto px-[19px] md:px-[28px] pt-[4px] space-y-[12px]">
         {isLoading && (
           <div className="py-[56px] flex justify-center">
             <Loader2 className="size-[26px] animate-spin text-[#007de4]" />
@@ -287,7 +289,7 @@ export default function MyListingsAnalyticsPage() {
         {!isLoading && !unauth && data && !data.locked && (
           <>
             {/* 4 KPI Cards */}
-            <div className="grid grid-cols-2 gap-[10px]">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-[10px] md:gap-[12px]">
               <div className="bg-white rounded-[22px] p-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                 <div className="size-[32px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
                   <Eye className="size-[16px]" />
@@ -406,7 +408,7 @@ export default function MyListingsAnalyticsPage() {
                   Пока нет объявлений для анализа
                 </div>
               ) : (
-                <div className="space-y-[8px]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-[8px] md:gap-[12px]">
                   {(data.listings ?? []).map((item) => {
                     const barPct = Math.max(
                       4,
@@ -488,15 +490,17 @@ export default function MyListingsAnalyticsPage() {
             </section>
 
             {/* Audience Breakdown */}
-            <BarSection
-              title="Устройства покупателей (30 дн.)"
-              items={data.devices ?? []}
-              labelMap={DEVICE_LABELS}
-            />
-            <BarSection
-              title="Откуда переходят (30 дн.)"
-              items={data.referrers ?? []}
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px]">
+              <BarSection
+                title="Устройства покупателей (30 дн.)"
+                items={data.devices ?? []}
+                labelMap={DEVICE_LABELS}
+              />
+              <BarSection
+                title="Откуда переходят (30 дн.)"
+                items={data.referrers ?? []}
+              />
+            </div>
           </>
         )}
       </main>

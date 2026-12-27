@@ -60,7 +60,7 @@ export function CategoryFeedClient({ listings }: CategoryFeedClientProps) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-[7px]">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[7px] md:gap-[14px]">
         {listings.map((item, idx) => (
           <ListingCard
             key={item.id}

@@ -276,31 +276,33 @@ export default function AdminPage() {
       className="min-h-dvh pb-[110px]"
     >
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center justify-between">
-        <div>
-          <h1 className="text-[20px] font-semibold text-[#323232] leading-tight">
-            Kido Admin
-          </h1>
-          <p className="text-[12px] text-[#8a94a6]">
-            {tab === "analytics"
-            ? "Аналитика и посещаемость"
-            : tab === "funnel"
-              ? "Воронка и Push-уведомления"
-              : `Пользователи • ${users.length}`}
-          </p>
+      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+        <div className="max-w-[1080px] mx-auto flex items-center justify-between">
+          <div>
+            <h1 className="text-[20px] font-semibold text-[#323232] leading-tight">
+              Kido Admin
+            </h1>
+            <p className="text-[12px] text-[#8a94a6]">
+              {tab === "analytics"
+              ? "Аналитика и посещаемость"
+              : tab === "funnel"
+                ? "Воронка и Push-уведомления"
+                : `Пользователи • ${users.length}`}
+            </p>
+          </div>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={loadData}
+            aria-label="Обновить"
+            className="size-[42px] rounded-full bg-white flex items-center justify-center text-[#007de4] shadow-[0_2px_10px_rgba(0,30,80,0.05)]"
+          >
+            <RefreshCw className={`size-[18px] ${isLoading ? "animate-spin" : ""}`} />
+          </motion.button>
         </div>
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={loadData}
-          aria-label="Обновить"
-          className="size-[42px] rounded-full bg-white flex items-center justify-center text-[#007de4] shadow-[0_2px_10px_rgba(0,30,80,0.05)]"
-        >
-          <RefreshCw className={`size-[18px] ${isLoading ? "animate-spin" : ""}`} />
-        </motion.button>
       </header>
 
-      <main className="px-[19px] space-y-[14px]">
+      <main className="max-w-[1080px] mx-auto px-[19px] md:px-[28px] space-y-[14px]">
         {/* Funnel Tab */}
         {tab === "funnel" && <AdminFunnelTab />}
 
@@ -316,7 +318,7 @@ export default function AdminPage() {
                     </div>
                     <h2 className="text-[14px] font-semibold text-[#323232]">Посещаемость сайта</h2>
                   </div>
-                  <div className="grid grid-cols-2 gap-[8px]">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-[8px] md:gap-[12px]">
                     {[
                       { label: "Сегодня", value: analytics.traffic.visitorsToday },
                       { label: "За 7 дней", value: analytics.traffic.visitors7d },
@@ -372,15 +374,17 @@ export default function AdminPage() {
                   </div>
                 )}
 
-                <BarList title="Операционные системы" items={analytics.traffic.os} />
-                <BarList title="Браузеры и приложения" items={analytics.traffic.browsers} />
-                <BarList title="Источники переходов" items={analytics.traffic.referrers} />
-                <BarList title="Популярные страницы" items={analytics.traffic.topPages} />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-[14px]">
+                  <BarList title="Операционные системы" items={analytics.traffic.os} />
+                  <BarList title="Браузеры и приложения" items={analytics.traffic.browsers} />
+                  <BarList title="Источники переходов" items={analytics.traffic.referrers} />
+                  <BarList title="Популярные страницы" items={analytics.traffic.topPages} />
+                </div>
               </>
             )}
 
             <h2 className="text-[13px] font-semibold text-[#6b7688] pt-[4px] px-[4px]">Контент и пользователи</h2>
-            <div className="grid grid-cols-2 gap-[8px]">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-[8px] md:gap-[12px]">
               <div className="bg-white rounded-[24px] p-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
                 <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[10px]">
                   <Users className="size-[17px]" />
@@ -544,7 +548,7 @@ export default function AdminPage() {
         </div>
 
         {/* Users List */}
-        <div className="space-y-[10px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[10px] md:gap-[12px]">
           {filteredUsers.map((u) => (
             <div
               key={u.id}

@@ -52,7 +52,7 @@ export function AppShell({
   }, []);
 
   return (
-    <div className="relative min-h-dvh">
+    <div className="relative min-h-dvh md:pl-[276px]">
       {!skipSplash && <SplashLoader />}
       <InstallPromptBanner />
       <AnimatePresence mode="wait">

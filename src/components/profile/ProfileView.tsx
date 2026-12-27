@@ -342,7 +342,7 @@ export function ProfileView() {
   }
 
   return (
-    <div className="min-h-dvh pb-[104px] px-[19px] pt-[19px]">
+    <div className="min-h-dvh pb-[104px] md:pb-[48px] px-[19px] md:px-[28px] pt-[19px] md:pt-[28px] max-w-[880px] mx-auto">
       {isLoading ? (
         <ProfileSkeleton />
       ) : !profile ? (
@@ -350,7 +350,7 @@ export function ProfileView() {
           initial={{ opacity: 0, filter: "blur(6px)" }}
           animate={{ opacity: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
+          className="max-w-[440px] mx-auto bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
         >
           <img
             src="/illustrations/empty-profile.jpg"
@@ -395,10 +395,12 @@ export function ProfileView() {
           initial={{ opacity: 0, filter: "blur(6px)" }}
           animate={{ opacity: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-[18px]"
+          className="space-y-[18px] md:space-y-0 md:grid md:grid-cols-12 md:gap-[20px] md:items-start"
         >
+          {/* Left Column: Identity + Tariff + App + Push */}
+          <div className="space-y-[18px] md:space-y-[14px] md:col-span-5">
           {/* Telegram-style Centered Avatar Hero */}
-          <div className="flex flex-col items-center pt-[12px] pb-[4px]">
+          <div className="flex flex-col items-center pt-[12px] pb-[4px] md:bg-white md:rounded-[28px] md:p-[20px] md:shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
             <label className="relative cursor-pointer group">
               <div className="size-[96px] rounded-full bg-white p-[3px] shadow-[0_6px_24px_rgba(0,30,80,0.08)]">
                 <div className="size-full rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center overflow-hidden">
@@ -501,6 +503,19 @@ export function ProfileView() {
             )}
           </div>
 
+          <div className="hidden md:block">
+            <PushSettingsCard
+              segment={
+                profile.plan === "pro" || profile.plan === "max"
+                  ? "business"
+                  : "parent"
+              }
+            />
+          </div>
+          </div>
+
+          {/* Right Column: Settings + Legal + Logout */}
+          <div className="space-y-[18px] md:space-y-[14px] md:col-span-7">
           {/* Telegram / iOS Grouped Settings Card */}
           <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
             <div className="px-[18px] py-[12px] flex items-center gap-[14px]">
@@ -592,13 +607,15 @@ export function ProfileView() {
               )}
             </motion.button>
 
-            <PushSettingsCard
-              segment={
-                profile.plan === "pro" || profile.plan === "max"
-                  ? "business"
-                  : "parent"
-              }
-            />
+            <div className="md:hidden">
+              <PushSettingsCard
+                segment={
+                  profile.plan === "pro" || profile.plan === "max"
+                    ? "business"
+                    : "parent"
+                }
+              />
+            </div>
 
             <LegalLinksSection />
 
@@ -612,11 +629,12 @@ export function ProfileView() {
               Выйти из аккаунта
             </motion.button>
           </div>
+          </div>
         </motion.div>
       )}
 
       {!isLoading && !profile && (
-        <div className="mt-[18px] space-y-[18px]">
+        <div className="mt-[18px] space-y-[18px] max-w-[440px] mx-auto">
           <PushSettingsCard segment="parent" />
           <LegalLinksSection />
         </div>

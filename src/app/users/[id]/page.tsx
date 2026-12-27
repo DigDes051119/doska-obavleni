@@ -122,19 +122,21 @@ export default function PublicUserProfilePage({
       className="min-h-dvh pb-[40px]"
     >
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 px-[19px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md flex items-center">
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={() => router.back()}
-          aria-label="Назад"
-          className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)]"
-        >
-          <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
-        </motion.button>
+      <header className="sticky top-0 z-30 px-[19px] md:px-[28px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+        <div className="max-w-[980px] mx-auto flex items-center">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={() => router.back()}
+            aria-label="Назад"
+            className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)]"
+          >
+            <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+          </motion.button>
+        </div>
       </header>
 
-      <main className="px-[19px] space-y-[18px]">
+      <main className="max-w-[980px] mx-auto px-[19px] md:px-[28px] space-y-[18px]">
         {/* User Hero */}
         <div className="bg-white rounded-[28px] p-[22px] flex flex-col items-center text-center shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
           <div className="size-[88px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center overflow-hidden shadow-sm">
@@ -190,7 +192,7 @@ export default function PublicUserProfilePage({
               Активных объявлений пока нет
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-[7px]">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[7px] md:gap-[14px]">
               {listings.map((item, idx) => (
                 <ListingCard
                   key={item.id}
