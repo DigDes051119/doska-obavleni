@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   MapPin,
@@ -11,10 +12,26 @@ import {
   User as UserIcon,
   ShieldCheck,
   Lock,
+  Maximize2,
+  X,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { getPlanConfig } from "@/lib/plans";
 import type { ListingWithDetails } from "@/types/database";
+
+function maskPhone(phone: string): string {
+  let digitsToMask = 4;
+  const chars = phone.split("");
+  for (let i = chars.length - 1; i >= 0 && digitsToMask > 0; i--) {
+    if (/\d/.test(chars[i])) {
+      chars[i] = "*";
+      digitsToMask--;
+    }
+  }
+  return chars.join("");
+}
 
 interface ListingDetailClientProps {
   listing: ListingWithDetails;
@@ -27,6 +44,8 @@ export function ListingDetailClient({
 }: ListingDetailClientProps) {
   const router = useRouter();
   const [activeImage, setActiveImage] = useState(0);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   const images =
     listing.images && listing.images.length > 0
@@ -46,15 +65,20 @@ export function ListingDetailClient({
     }
   }
 
-  async function handleGoogleLogin() {
-    const supabase = createClient();
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/api/auth/callback?next=/listings/${listing.id}`,
-      },
-    });
-  }
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setIsLightboxOpen(false);
+      } else if (e.key === "ArrowRight" && images.length > 1) {
+        setActiveImage((prev) => (prev + 1) % images.length);
+      } else if (e.key === "ArrowLeft" && images.length > 1) {
+        setActiveImage((prev) => (prev - 1 + images.length) % images.length);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isLightboxOpen, images.length]);
 
   const rawPhone = listing.contact_phone || listing.author?.phone || "";
   const digits = rawPhone.replace(/\D/g, "");
@@ -113,8 +137,17 @@ export function ListingDetailClient({
               <img
                 src={images[activeImage] ?? images[0]}
                 alt={listing.title}
-                className="w-full h-full object-cover"
+                onClick={() => setIsLightboxOpen(true)}
+                className="w-full h-full object-cover cursor-zoom-in"
               />
+              <button
+                type="button"
+                onClick={() => setIsLightboxOpen(true)}
+                aria-label="Открыть фото в полном размере"
+                className="absolute top-[12px] right-[12px] z-10 size-[38px] rounded-full bg-black/45 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/60 active:scale-95 transition"
+              >
+                <Maximize2 className="size-[18px]" />
+              </button>
               {images.length > 1 && (
                 <div className="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex gap-[4px] md:hidden">
                   {images.map((_, idx) => (
@@ -237,14 +270,36 @@ export function ListingDetailClient({
         {listing.type === "service" ? (
           <div className="pt-[2px]">
             {!isAuthenticated ? (
-              <button
-                type="button"
-                onClick={handleGoogleLogin}
-                className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
-              >
-                <Lock className="size-[15px]" />
-                Войти, чтобы связаться
-              </button>
+              rawPhone ? (
+                isWhatsapp ? (
+                  <button
+                    type="button"
+                    onClick={() => setIsAuthModalOpen(true)}
+                    className="w-full h-[48px] rounded-[20px] bg-[#16a34a] text-white text-[17px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(22,163,74,0.24)] active:scale-95 transition-transform"
+                  >
+                    <Phone className="size-[16px]" />
+                    Написать WhatsApp
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsAuthModalOpen(true)}
+                    className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[17px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
+                  >
+                    <Phone className="size-[16px]" />
+                    <span>{maskPhone(rawPhone)}</span>
+                  </button>
+                )
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsAuthModalOpen(true)}
+                  className="w-full h-[48px] rounded-[20px] bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_16px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
+                >
+                  <Lock className="size-[15px]" />
+                  Войти, чтобы связаться
+                </button>
+              )
             ) : (
               rawPhone &&
               (isWhatsapp ? (
@@ -276,7 +331,7 @@ export function ListingDetailClient({
               type="button"
               onClick={() => {
                 if (!isAuthenticated) {
-                  handleGoogleLogin();
+                  setIsAuthModalOpen(true);
                   return;
                 }
                 if (listing.author?.id) {
@@ -317,14 +372,36 @@ export function ListingDetailClient({
             </button>
 
             {!isAuthenticated ? (
-              <button
-                type="button"
-                onClick={handleGoogleLogin}
-                className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
-              >
-                <Lock className="size-[13px]" />
-                Войти, чтобы связаться
-              </button>
+              rawPhone ? (
+                isWhatsapp ? (
+                  <button
+                    type="button"
+                    onClick={() => setIsAuthModalOpen(true)}
+                    className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
+                  >
+                    <Phone className="size-[14px]" />
+                    WhatsApp
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsAuthModalOpen(true)}
+                    className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform whitespace-nowrap"
+                  >
+                    <Phone className="size-[14px]" />
+                    <span>{maskPhone(rawPhone)}</span>
+                  </button>
+                )
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsAuthModalOpen(true)}
+                  className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
+                >
+                  <Lock className="size-[13px]" />
+                  Войти, чтобы связаться
+                </button>
+              )
             ) : (
               rawPhone &&
               (isWhatsapp ? (
@@ -332,6 +409,7 @@ export function ListingDetailClient({
                   href={`https://wa.me/${digits}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={trackContactClick}
                   className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0"
                 >
                   <Phone className="size-[14px]" />
@@ -340,6 +418,7 @@ export function ListingDetailClient({
               ) : (
                 <a
                   href={`tel:${rawPhone}`}
+                  onClick={trackContactClick}
                   className="h-[40px] px-[16px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0"
                 >
                   <Phone className="size-[14px]" />
@@ -351,6 +430,90 @@ export function ListingDetailClient({
         )}
         </div>
       </main>
+
+      <AuthPromptModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        nextPath={`/listings/${listing.id}`}
+        description="Войдите в аккаунт, чтобы увидеть номер телефона и связаться с продавцом"
+      />
+
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {isLightboxOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setIsLightboxOpen(false)}
+                className="fixed inset-0 z-[120] bg-black/95 flex items-center justify-center p-[16px]"
+              >
+                {images.length > 1 && (
+                  <div className="absolute top-[18px] left-[20px] px-[12px] py-[6px] rounded-full bg-white/15 backdrop-blur-md text-white text-[14px] font-medium">
+                    {activeImage + 1} / {images.length}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsLightboxOpen(false);
+                  }}
+                  aria-label="Закрыть просмотр"
+                  className="absolute top-[16px] right-[16px] z-10 size-[42px] rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/25 active:scale-95 transition"
+                >
+                  <X className="size-[22px]" />
+                </button>
+
+                {images.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveImage(
+                        (prev) => (prev - 1 + images.length) % images.length
+                      );
+                    }}
+                    aria-label="Предыдущее фото"
+                    className="absolute left-[14px] top-1/2 -translate-y-1/2 z-10 size-[44px] rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/25 active:scale-95 transition"
+                  >
+                    <ChevronLeft className="size-[24px]" />
+                  </button>
+                )}
+
+                <motion.img
+                  key={activeImage}
+                  initial={{ opacity: 0.6, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.2 }}
+                  src={images[activeImage] ?? images[0]}
+                  alt={listing.title}
+                  onClick={(e) => e.stopPropagation()}
+                  className="max-w-[94vw] max-h-[86dvh] object-contain rounded-[12px] select-none"
+                />
+
+                {images.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveImage((prev) => (prev + 1) % images.length);
+                    }}
+                    aria-label="Следующее фото"
+                    className="absolute right-[14px] top-1/2 -translate-y-1/2 z-10 size-[44px] rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/25 active:scale-95 transition"
+                  >
+                    <ChevronRight className="size-[24px]" />
+                  </button>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </motion.div>
   );
 }

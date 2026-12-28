@@ -10,7 +10,6 @@ import { MapView } from "@/components/map/MapView";
 import { MyListingsView } from "@/components/my-listings/MyListingsView";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
-import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { SectionOnboarding } from "@/components/onboarding/SectionOnboarding";
 import { InstallPromptBanner } from "@/components/pwa/InstallPromptBanner";
 import { SplashLoader } from "@/components/ui/SplashLoader";
@@ -33,7 +32,6 @@ export function AppShell({
 }: AppShellProps) {
   const [activeTab, setActiveTab] = useState<NavTab>(initialTab);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -68,10 +66,6 @@ export function AppShell({
               initialListings={initialListings}
               initialCategories={initialCategories}
               onSelectListing={(listing) => {
-                if (!isAuthenticated) {
-                  setIsAuthModalOpen(true);
-                  return;
-                }
                 router.push(`/listings/${listing.id}`);
               }}
               hideBottomNav
@@ -121,11 +115,6 @@ export function AppShell({
       <SectionOnboarding
         section={activeTab}
         isAuthenticated={isAuthenticated}
-      />
-
-      <AuthPromptModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
       />
 
       <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />

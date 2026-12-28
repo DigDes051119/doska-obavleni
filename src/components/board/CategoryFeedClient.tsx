@@ -1,11 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { ListingCard } from "@/components/board/ListingCard";
-import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import type { ListingWithDetails } from "@/types/database";
 
 interface CategoryFeedClientProps {
@@ -14,23 +11,6 @@ interface CategoryFeedClientProps {
 
 export function CategoryFeedClient({ listings }: CategoryFeedClientProps) {
   const router = useRouter();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      setIsAuthenticated(Boolean(user));
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsAuthenticated(Boolean(session?.user));
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
 
   if (listings.length === 0) {
     return (
@@ -59,28 +39,17 @@ export function CategoryFeedClient({ listings }: CategoryFeedClientProps) {
   }
 
   return (
-    <>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[7px] md:gap-[14px]">
-        {listings.map((item, idx) => (
-          <ListingCard
-            key={item.id}
-            listing={item}
-            index={idx}
-            onSelect={(selected) => {
-              if (!isAuthenticated) {
-                setIsAuthModalOpen(true);
-                return;
-              }
-              router.push(`/listings/${selected.id}`);
-            }}
-          />
-        ))}
-      </div>
-
-      <AuthPromptModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-      />
-    </>
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[7px] md:gap-[14px]">
+      {listings.map((item, idx) => (
+        <ListingCard
+          key={item.id}
+          listing={item}
+          index={idx}
+          onSelect={(selected) => {
+            router.push(`/listings/${selected.id}`);
+          }}
+        />
+      ))}
+    </div>
   );
 }

@@ -9,17 +9,27 @@ import { UiconEnvelope, UiconUser } from "@/components/ui/Uicons";
 interface AuthPromptModalProps {
   isOpen: boolean;
   onClose: () => void;
+  nextPath?: string;
+  description?: string;
 }
 
-export function AuthPromptModal({ isOpen, onClose }: AuthPromptModalProps) {
+export function AuthPromptModal({
+  isOpen,
+  onClose,
+  nextPath,
+  description,
+}: AuthPromptModalProps) {
   if (typeof document === "undefined") return null;
 
   async function handleGoogleLogin() {
     const supabase = createClient();
+    const redirectTo = nextPath
+      ? `${window.location.origin}/api/auth/callback?next=${encodeURIComponent(nextPath)}`
+      : `${window.location.origin}/api/auth/callback`;
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/api/auth/callback`,
+        redirectTo,
       },
     });
   }
@@ -61,7 +71,8 @@ export function AuthPromptModal({ isOpen, onClose }: AuthPromptModalProps) {
                 Нужна авторизация
               </h2>
               <p className="text-[15px] text-[#8a94a6] leading-[1.45]">
-                Войдите в аккаунт, чтобы открыть объявление и продолжить взаимодействие
+                {description ??
+                  "Войдите в аккаунт, чтобы увидеть контакты и связаться с продавцом"}
               </p>
             </div>
 
