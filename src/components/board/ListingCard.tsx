@@ -3,7 +3,6 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { UiconHeart } from "@/components/ui/Uicons";
-import { APPLE_SNAPPY, IOS_BEZIER } from "@/lib/motion";
 import { useFavorites } from "@/lib/favorites";
 import {
   HIGH_SIGNAL_TRUST_TAGS,
@@ -78,14 +77,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 12, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{
-        duration: 0.28,
-        delay: Math.min(index, 8) * 0.02,
-        ease: IOS_BEZIER,
-      }}
-      whileTap={{ scale: 0.97, transition: APPLE_SNAPPY }}
+      whileTap={{ scale: 0.975, transition: { duration: 0.12 } }}
       onClick={handleCardClick}
       className="bg-white rounded-[28px] w-full min-w-0 overflow-hidden min-h-[275px] p-[4px] md:p-[6px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] md:hover:-translate-y-[2px] md:hover:shadow-[0_10px_28px_rgba(0,30,80,0.08)] transition-all select-none"
     >

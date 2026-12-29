@@ -58,6 +58,7 @@ export function BoardView({
   const [activeType, setActiveType] = useState<ListingType>("ad");
   const [activeCatalog, setActiveCatalog] = useState<CatalogKey | null>(null);
   const [catalogDirection, setCatalogDirection] = useState<number>(1);
+  const [hasNavigatedCatalog, setHasNavigatedCatalog] = useState(false);
   const [clinicSubTab, setClinicSubTab] = useState<ClinicSubTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -333,6 +334,7 @@ export function BoardView({
   );
 
   const handleSelectCatalog = useCallback((catalog: CatalogKey) => {
+    setHasNavigatedCatalog(true);
     setCatalogDirection(1);
     setActiveCatalog(catalog);
     setSelectedCategoryId(null);
@@ -345,6 +347,7 @@ export function BoardView({
   }, []);
 
   const handleBackFromCatalog = useCallback(() => {
+    setHasNavigatedCatalog(true);
     setCatalogDirection(-1);
     setActiveCatalog(null);
     setSelectedCategoryId(null);
@@ -432,7 +435,17 @@ export function BoardView({
 
       {/* Main Scrollable Content (Unified for Mobile & Desktop) */}
       <main className="mt-[76px] md:mt-[76px] px-[19px] md:px-0 h-[calc(100dvh-76px)] md:h-[calc(100dvh-156px)] overflow-y-auto overflow-x-hidden no-scrollbar pb-[104px] md:pb-[40px]">
-        <div className="w-full max-w-[1920px] mx-auto md:px-[36px] overflow-x-hidden">
+        <motion.div
+          key={activeCatalog ?? "home"}
+          initial={
+            hasNavigatedCatalog
+              ? { opacity: 0.15, x: catalogDirection >= 0 ? 18 : -18 }
+              : false
+          }
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.22, ease: IOS_BEZIER }}
+          className="w-full max-w-[1920px] mx-auto md:px-[36px] overflow-x-hidden"
+        >
           {/* Mobile Smart Filter Chips Row */}
           <div className="flex md:hidden items-center gap-[6px] overflow-x-auto no-scrollbar pb-[10px]">
             <button
@@ -496,7 +509,6 @@ export function BoardView({
             categoryCounts={categoryCounts}
             searchQuery={searchQuery}
             clinics={BISHKEK_CLINICS}
-            direction={catalogDirection}
           />
 
           {/* Feed Heading */}
@@ -531,13 +543,7 @@ export function BoardView({
           ) : (
             <>
               {feedResult.listings.length > 0 && (
-                <motion.div
-                  key={`${activeCatalog ?? "home"}-${selectedCategoryId ?? "all"}-${clinicSubTab}`}
-                  initial={{ opacity: 0.4, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2, ease: IOS_BEZIER }}
-                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[20px]"
-                >
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[20px]">
                   {feedResult.listings.map((item, idx) => (
                     <ListingCard
                       key={item.id}
@@ -546,7 +552,7 @@ export function BoardView({
                       onSelect={handleSelectListing}
                     />
                   ))}
-                </motion.div>
+                </div>
               )}
 
               {feedResult.listings.length === 0 && !hideEmptyStateOnClinicsHospitals && (
@@ -581,7 +587,7 @@ export function BoardView({
             </>
           )}
           {seoFooter}
-        </div>
+        </motion.div>
       </main>
 
       {/* Filter Bottom Sheet (Portal to body so it's always above BottomNav) */}

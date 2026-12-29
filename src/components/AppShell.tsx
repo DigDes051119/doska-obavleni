@@ -2,8 +2,8 @@
 
 import { useState, useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { IOS_TAB_TRANSITION } from "@/lib/motion";
+import { motion } from "framer-motion";
+import { IOS_BEZIER } from "@/lib/motion";
 import { createClient } from "@/lib/supabase/client";
 import { BoardView } from "@/components/board/BoardView";
 import { FavoritesClient } from "@/components/favorites/FavoritesClient";
@@ -67,75 +67,32 @@ export function AppShell({
     <div className="relative min-h-dvh md:pt-[80px]">
       {!skipSplash && <SplashLoader />}
       <InstallPromptBanner />
-      <AnimatePresence mode="wait">
+      <motion.div
+        key={activeTab}
+        initial={{ opacity: 0.15 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.15, ease: IOS_BEZIER }}
+      >
         {activeTab === "board" && (
-          <motion.div
-            key="board"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={IOS_TAB_TRANSITION}
-          >
-            <BoardView
-              initialListings={initialListings}
-              initialCategories={initialCategories}
-              seoFooter={seoFooter}
-              onSelectListing={(listing) => {
-                router.push(`/listings/${listing.id}`);
-              }}
-              hideBottomNav
-            />
-          </motion.div>
+          <BoardView
+            initialListings={initialListings}
+            initialCategories={initialCategories}
+            seoFooter={seoFooter}
+            onSelectListing={(listing) => {
+              router.push(`/listings/${listing.id}`);
+            }}
+            hideBottomNav
+          />
         )}
 
-        {activeTab === "favorites" && (
-          <motion.div
-            key="favorites"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={IOS_TAB_TRANSITION}
-          >
-            <FavoritesClient embedded />
-          </motion.div>
-        )}
+        {activeTab === "favorites" && <FavoritesClient embedded />}
 
-        {activeTab === "map" && (
-          <motion.div
-            key="map"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={IOS_TAB_TRANSITION}
-          >
-            <MapView />
-          </motion.div>
-        )}
+        {activeTab === "map" && <MapView />}
 
-        {activeTab === "my-listings" && (
-          <motion.div
-            key="my-listings"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={IOS_TAB_TRANSITION}
-          >
-            <MyListingsView />
-          </motion.div>
-        )}
+        {activeTab === "my-listings" && <MyListingsView />}
 
-        {activeTab === "profile" && (
-          <motion.div
-            key="profile"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={IOS_TAB_TRANSITION}
-          >
-            <ProfileView />
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {activeTab === "profile" && <ProfileView />}
+      </motion.div>
 
       <SectionOnboarding
         section={activeTab}
