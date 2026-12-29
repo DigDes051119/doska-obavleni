@@ -10,6 +10,7 @@ export type NavTab = "board" | "map" | "my-listings" | "profile";
 interface BottomNavProps {
   activeTab: NavTab;
   onTabChange?: (tab: NavTab) => void;
+  desktopOnly?: boolean;
 }
 
 const NAV_TABS: { id: NavTab; label: string; iconSrc: string }[] = [
@@ -19,14 +20,19 @@ const NAV_TABS: { id: NavTab; label: string; iconSrc: string }[] = [
   { id: "profile", label: "Профиль", iconSrc: "/figma/26487.svg" },
 ];
 
-export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
+export function BottomNav({
+  activeTab,
+  onTabChange,
+  desktopOnly = false,
+}: BottomNavProps) {
   return (
     <>
       {/* Mobile Bottom Capsule Bar */}
-      <nav
-        aria-label="Основная навигация"
-        className="md:hidden fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[332px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_180px_25px_rgba(0,0,0,0),0px_115px_23px_rgba(0,0,0,0.01),0px_65px_19.5px_rgba(0,0,0,0.04),0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
-      >
+      {!desktopOnly && (
+        <nav
+          aria-label="Основная навигация"
+          className="md:hidden fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[332px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_180px_25px_rgba(0,0,0,0),0px_115px_23px_rgba(0,0,0,0.01),0px_65px_19.5px_rgba(0,0,0,0.04),0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
+        >
         {NAV_TABS.map((tab) => {
           const isActive = activeTab === tab.id;
 
@@ -74,7 +80,8 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             </motion.button>
           );
         })}
-      </nav>
+        </nav>
+      )}
 
       {/* Desktop Top Marketplace Navbar */}
       <header

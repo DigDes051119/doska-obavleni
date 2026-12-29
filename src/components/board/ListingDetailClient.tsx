@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { StoryCardModal } from "@/components/board/StoryCardModal";
+import { TopHeader } from "@/components/board/TopHeader";
+import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
 import { useFavorites } from "@/lib/favorites";
 import {
   getAgeGroupLabel,
@@ -58,8 +60,29 @@ export function ListingDetailClient({
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isStoryOpen, setIsStoryOpen] = useState(false);
-  const { isFavorite, toggleFavorite } = useFavorites();
+  const [searchQuery, setSearchQuery] = useState("");
+  const { isFavorite, toggleFavorite, count: favoritesCount } = useFavorites();
   const fav = isFavorite(listing.id);
+
+  function handleDesktopTabChange(tab: NavTab) {
+    if (tab === "board") {
+      router.push("/");
+    } else if (tab === "my-listings") {
+      router.push("/my-listings");
+    } else if (tab === "map") {
+      router.push("/map");
+    } else {
+      router.push("/?tab=profile");
+    }
+  }
+
+  function handleDesktopSearchSubmit() {
+    const params = new URLSearchParams({ type: listing.type });
+    if (searchQuery.trim()) {
+      params.set("q", searchQuery.trim());
+    }
+    router.push(`/?${params.toString()}`);
+  }
 
   const ageLabel = getAgeGroupLabel(listing.age_group, true);
   const genderLabel = getGenderLabel(listing.gender);
@@ -132,10 +155,29 @@ export function ListingDetailClient({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-      className="min-h-dvh pb-[36px]"
+      className="min-h-dvh pb-[36px] md:pt-[156px]"
     >
+      {/* Desktop Top Marketplace Navbar + Search Bar */}
+      <BottomNav
+        activeTab="board"
+        desktopOnly
+        onTabChange={handleDesktopTabChange}
+      />
+      <TopHeader
+        desktopOnly
+        activeType={listing.type}
+        onTypeChange={(t) => router.push(`/?type=${t}`)}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onSearchSubmit={handleDesktopSearchSubmit}
+        isSearchOpen={false}
+        onToggleSearch={() => {}}
+        onOpenFilter={() => router.push(`/?type=${listing.type}&filter=1`)}
+        favoritesCount={favoritesCount}
+      />
+
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 px-[19px] md:px-[36px] pt-[19px] pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+      <header className="sticky top-0 md:static z-20 px-[19px] md:px-[36px] pt-[19px] md:pt-[10px] pb-[10px] md:pb-[14px] bg-[#e9f0fb]/85 md:bg-transparent backdrop-blur-md md:backdrop-blur-none">
         <div className="max-w-[1040px] mx-auto flex items-center justify-between">
           <motion.button
             type="button"
@@ -246,7 +288,7 @@ export function ListingDetailClient({
         </div>
 
         {/* Right Sticky Column: Details + Author & Contact */}
-        <div className="lg:col-span-5 lg:sticky lg:top-[84px] space-y-[12px]">
+        <div className="lg:col-span-5 lg:sticky lg:top-[176px] space-y-[12px]">
         {/* Details Card */}
         <div className="bg-white rounded-[28px] p-[18px] md:p-[24px] space-y-[12px] md:space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
           <div className="flex items-start justify-between gap-[10px]">

@@ -10,11 +10,13 @@ interface TopHeaderProps {
   onTypeChange: (type: ListingType) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  onSearchSubmit?: () => void;
   isSearchOpen: boolean;
   onToggleSearch: () => void;
   onOpenFilter: () => void;
   hasActiveFilters?: boolean;
   favoritesCount?: number;
+  desktopOnly?: boolean;
 }
 
 export function TopHeader({
@@ -22,14 +24,20 @@ export function TopHeader({
   onTypeChange,
   searchQuery,
   onSearchChange,
+  onSearchSubmit,
   isSearchOpen,
   onToggleSearch,
   onOpenFilter,
   hasActiveFilters = false,
   favoritesCount = 0,
+  desktopOnly = false,
 }: TopHeaderProps) {
   return (
-    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[80px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-30 px-[19px] md:px-0 pt-[19px] md:pt-[12px] pb-[10px] md:pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md">
+    <header
+      className={`${
+        desktopOnly ? "hidden md:block " : ""
+      }fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[80px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-30 px-[19px] md:px-0 pt-[19px] md:pt-[12px] pb-[10px] md:pb-[10px] bg-[#e9f0fb]/85 backdrop-blur-md`}
+    >
       <div className="max-w-[1920px] mx-auto md:px-[36px] flex items-center justify-between gap-[8px] md:gap-[16px]">
         {/* Mobile/Tablet Search Toggle Button */}
         <motion.button
@@ -80,6 +88,11 @@ export function TopHeader({
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                onSearchSubmit?.();
+              }
+            }}
             placeholder={
               activeType === "ad"
                 ? "Поиск объявлений..."

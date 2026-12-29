@@ -35,6 +35,18 @@ export function AppShell({
   const router = useRouter();
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const tabParam = new URLSearchParams(window.location.search).get("tab");
+      if (
+        tabParam === "board" ||
+        tabParam === "map" ||
+        tabParam === "my-listings" ||
+        tabParam === "profile"
+      ) {
+        setActiveTab(tabParam);
+      }
+    }
+
     const supabase = createClient();
     supabase.auth.getUser().then(({ data: { user } }) => {
       setIsAuthenticated(Boolean(user));

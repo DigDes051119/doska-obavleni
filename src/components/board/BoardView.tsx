@@ -53,10 +53,18 @@ export function BoardView({
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const qParam = new URLSearchParams(window.location.search).get("q");
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get("q");
       if (qParam && qParam.trim()) {
         setSearchQuery(qParam.trim());
         setIsSearchOpen(true);
+      }
+      const typeParam = params.get("type");
+      if (typeParam === "service" || typeParam === "ad") {
+        setActiveType(typeParam);
+      }
+      if (params.get("filter") === "1") {
+        setIsFilterOpen(true);
       }
     }
 
