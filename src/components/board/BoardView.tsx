@@ -373,13 +373,64 @@ export function BoardView({
         hasActiveFilters={
           selectedCategoryId !== null || sortOrder !== "newest" || isChildFilterActive
         }
+        desktopSearchAddon={
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                if (!childProfile) {
+                  setIsChildModalOpen(true);
+                } else {
+                  setIsChildFilterActive((prev) => !prev);
+                }
+              }}
+              className={`h-[52px] px-[18px] rounded-full text-[16px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)] transition-colors ${
+                isChildFilterActive && childProfile
+                  ? "bg-[#007de4] text-white"
+                  : "bg-white text-[#323232] hover:bg-[#f4f8ff]"
+              }`}
+            >
+              <UiconBaby
+                className={`size-[18px] shrink-0 ${
+                  isChildFilterActive && childProfile ? "text-white" : "text-[#007de4]"
+                }`}
+              />
+              <span>
+                {childProfile
+                  ? `${childProfile.name ? `${childProfile.name} · ` : ""}${getAgeGroupLabel(childProfile.ageGroup, true) ?? "Малыш"}`
+                  : "Для моего малыша"}
+              </span>
+            </button>
+            {childProfile && (
+              <button
+                type="button"
+                onClick={() => setIsChildModalOpen(true)}
+                aria-label="Изменить профиль малыша"
+                title="Изменить профиль малыша"
+                className="size-[52px] rounded-full bg-white text-[#007de4] flex items-center justify-center shrink-0 shadow-[0_2px_10px_rgba(0,30,80,0.04)] hover:bg-[#f4f8ff] transition-colors"
+              >
+                <UiconSliders className="size-[19px]" />
+              </button>
+            )}
+            {searchQuery.trim().length >= 2 && (
+              <button
+                type="button"
+                onClick={() => setIsRadarModalOpen(true)}
+                className="h-[52px] px-[18px] rounded-full text-[16px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[7px] bg-[#e8f8ee] text-[#15803d] hover:bg-[#daf3e4] transition-colors"
+              >
+                <UiconBellRing className="size-[17px] shrink-0" />
+                Подписаться на поиск
+              </button>
+            )}
+          </>
+        }
       />
 
       {/* Main Scrollable Content (Unified for Mobile & Desktop) */}
       <main className="mt-[76px] md:mt-[76px] px-[19px] md:px-0 h-[calc(100dvh-76px)] md:h-[calc(100dvh-156px)] overflow-y-auto overflow-x-hidden no-scrollbar pb-[104px] md:pb-[40px]">
         <div className="w-full max-w-[1920px] mx-auto md:px-[36px] overflow-x-hidden">
-          {/* Smart Filter Chips Row */}
-          <div className="flex items-center gap-[6px] md:gap-[10px] overflow-x-auto no-scrollbar pb-[10px] md:pb-[16px]">
+          {/* Mobile Smart Filter Chips Row */}
+          <div className="flex md:hidden items-center gap-[6px] overflow-x-auto no-scrollbar pb-[10px]">
             <button
               type="button"
               onClick={() => {

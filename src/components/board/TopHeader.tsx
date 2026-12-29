@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
   UiconArrowLeft,
@@ -24,6 +25,7 @@ interface TopHeaderProps {
   activeCatalogTitle?: string | null;
   onBackFromCatalog?: () => void;
   onOpenNotifications?: () => void;
+  desktopSearchAddon?: ReactNode;
 }
 
 export function TopHeader({
@@ -36,6 +38,7 @@ export function TopHeader({
   activeCatalogTitle = null,
   onBackFromCatalog,
   onOpenNotifications,
+  desktopSearchAddon,
 }: TopHeaderProps) {
   const isInsideCatalog = Boolean(activeCatalogTitle && onBackFromCatalog);
 
@@ -165,6 +168,8 @@ export function TopHeader({
             </button>
           )}
         </div>
+
+        {desktopSearchAddon}
 
         {/* Filter Button */}
         <motion.button
