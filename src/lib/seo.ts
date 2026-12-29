@@ -264,9 +264,9 @@ export async function getPublicInitialBoardData(): Promise<{
   listings: ListingWithDetails[];
   categories: Category[];
 }> {
-  const fallbackCategories: Category[] = SEO_CATEGORIES.filter(
-    (c) => c.type === "ad"
-  ).map(({ seoTitle: _t, seoDescription: _d, ...cat }) => cat);
+  const fallbackCategories: Category[] = SEO_CATEGORIES.map(
+    ({ seoTitle: _t, seoDescription: _d, ...cat }) => cat
+  );
 
   try {
     const supabase = createPublicSupabaseClient();
@@ -275,13 +275,11 @@ export async function getPublicInitialBoardData(): Promise<{
         .from("listings")
         .select(PUBLIC_LISTING_SELECT)
         .eq("status", "active")
-        .eq("type", "ad")
         .order("created_at", { ascending: false })
-        .limit(40),
+        .limit(50),
       supabase
         .from("categories")
         .select("id, slug, name, type, icon, sort_order")
-        .eq("type", "ad")
         .order("sort_order", { ascending: true }),
     ]);
 
