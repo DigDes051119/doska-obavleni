@@ -7,6 +7,7 @@ import { ArrowLeft, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import { convertToWebp } from "@/lib/image/toWebp";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import { ListingAttributesPicker } from "@/components/my-listings/ListingAttributesPicker";
+import { AiAutofillButton } from "@/components/my-listings/AiAutofillButton";
 import type { AgeGroupId, ChildGender } from "@/lib/listing-features";
 import type {
   Category,
@@ -271,6 +272,33 @@ export default function NewListingPage() {
                 </div>
               ))}
             </div>
+            {images[0] && (
+              <div className="mt-[8px]">
+                <AiAutofillButton
+                  imageUrl={images[0]}
+                  type={type}
+                  onApplied={(s) => {
+                    setTitle(s.title);
+                    setDescription(s.description);
+                    if (categories.some((c) => c.id === s.category_id)) {
+                      setCategoryId(s.category_id);
+                    }
+                    if (type === "ad" && s.price !== null) {
+                      setPrice(String(s.price));
+                      setCurrency("KGS");
+                    }
+                    if (s.age_group) setAgeGroup(s.age_group);
+                    if (s.gender) setGender(s.gender);
+                    if (type === "ad" && s.trust_tags.length > 0) {
+                      setTrustTags(s.trust_tags);
+                    }
+                    setError(null);
+                  }}
+                  onLimitReached={(msg) => setLimitMessage(msg)}
+                  onError={(msg) => setError(msg)}
+                />
+              </div>
+            )}
           </div>
 
           {/* Categories */}

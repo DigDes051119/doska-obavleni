@@ -17,6 +17,7 @@ export interface PlanConfig {
   priorityWeight: number; // 0 = free, 1 = pro, 2 = max
   hasVipBadge: boolean;
   hasMapPin: boolean;
+  aiAutofillLimit: number;
   features: string[];
 }
 
@@ -38,8 +39,10 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
     priorityWeight: 0,
     hasVipBadge: false,
     hasMapPin: false,
+    aiAutofillLimit: 2,
     features: [
       "До 2 объявлений и 1 услуги (до 3 фото)",
+      "2 бесплатных ИИ-заполнения объявлений по фото",
       "Безлимитные просмотры деталей объявлений",
       "Удаление карточек без сброса лимита",
     ],
@@ -61,8 +64,10 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
     priorityWeight: 1,
     hasVipBadge: false,
     hasMapPin: false,
+    aiAutofillLimit: 30,
     features: [
       "До 25 публикаций (объявления и услуги, до 8 фото)",
+      "ИИ-заполнение объявлений по фото (30/мес)",
       "Статус «Проверен» и ссылка на Instagram",
       "Личный кабинет аналитики: просмотры каждого объявления, клики в контакты, CTR и график за 7 дней",
       "Бейдж «Выезд на дом» для услуг и приоритет в поиске",
@@ -86,8 +91,10 @@ export const PLAN_CONFIGS: Record<UserPlan, PlanConfig> = {
     priorityWeight: 2,
     hasVipBadge: true,
     hasMapPin: true,
+    aiAutofillLimit: 150,
     features: [
       "Безлимитные публикации (до 8 фото)",
+      "ИИ-заполнение объявлений по фото (150/мес)",
       "Всё из Pro + закрепление в топе («Рекомендуем»)",
       "Точка клиники / магазина на карте Бишкека",
       "Ежедневное автоподнятие и витрина магазина",
