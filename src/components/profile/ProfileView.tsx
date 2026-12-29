@@ -24,6 +24,8 @@ import {
 } from "lucide-react";
 import { ChildProfileModal } from "@/components/board/ChildProfileModal";
 import { ProductRadarModal } from "@/components/board/ProductRadarModal";
+import { SeoFooterBlock } from "@/components/seo/SeoFooterBlock";
+import { HOME_FAQS } from "@/lib/seo";
 import { useFavorites, getOrCreateVisitorId } from "@/lib/favorites";
 import {
   CHILD_PROFILE_EVENT,
@@ -812,6 +814,8 @@ export function ProfileView() {
 
             <LegalLinksSection />
 
+            <SeoFooterBlock faqs={HOME_FAQS} className="mt-0" />
+
             <motion.button
               type="button"
               whileTap={{ scale: 0.97 }}
@@ -887,6 +891,7 @@ export function ProfileView() {
           {quickFeatureCards}
           <PushSettingsCard segment="parent" />
           <LegalLinksSection />
+          <SeoFooterBlock faqs={HOME_FAQS} className="mt-0" />
         </div>
       )}
 

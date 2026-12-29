@@ -126,7 +126,7 @@ export function TopHeader({
             strokeWidth={1.85}
           />
           {favoritesCount > 0 && (
-            <span className="absolute -top-[2px] -right-[2px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-[#007de4] text-white text-[11px] font-semibold flex items-center justify-center ring-2 ring-[#e9f0fb]">
+            <span className="absolute -top-[2px] -right-[2px] min-w-[18px] h-[18px] px-[4px] md:min-w-[24px] md:h-[24px] md:px-[6px] rounded-full bg-[#007de4] text-white text-[11px] font-semibold flex items-center justify-center ring-2 ring-[#e9f0fb]">
               {favoritesCount > 99 ? "99+" : favoritesCount}
             </span>
           )}

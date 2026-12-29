@@ -7,6 +7,7 @@ interface SeoFooterBlockProps {
   body?: string;
   faqs?: SeoFaqItem[];
   excludeLandingSlug?: string;
+  className?: string;
 }
 
 export function SeoFooterBlock({
@@ -14,11 +15,12 @@ export function SeoFooterBlock({
   body = "Kido Desk — локальная площадка для родителей Бишкека. Покупайте, продавайте, обменивайте и отдавайте даром детскую одежду б/у и новую, обувь, коляски, кроватки и развивающие игрушки напрямую без комиссии. В разделе услуг собраны проверенные педиатры, няни и специалисты по детскому массажу, а на карте — актуальная чистота воздуха и парки города.",
   faqs = [],
   excludeLandingSlug,
+  className = "mt-[28px]",
 }: SeoFooterBlockProps) {
   const landings = SEO_LANDINGS.filter((l) => l.slug !== excludeLandingSlug);
 
   return (
-    <footer className="mt-[28px]" aria-label="Популярные разделы и вопросы о Kido Desk">
+    <footer className={className} aria-label="Популярные разделы и вопросы о Kido Desk">
       <details className="group bg-white/65 hover:bg-white/90 open:bg-white rounded-[22px] transition-colors shadow-[0_2px_10px_rgba(0,30,80,0.025)]">
         <summary className="list-none cursor-pointer px-[16px] py-[11px] flex items-center justify-between gap-[10px] text-[13.5px] font-medium text-[#7b8698] select-none">
           <span className="truncate">{heading}</span>

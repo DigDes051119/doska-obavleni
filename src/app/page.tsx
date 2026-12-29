@@ -1,5 +1,4 @@
 import { AppShell } from "@/components/AppShell";
-import { SeoFooterBlock } from "@/components/seo/SeoFooterBlock";
 import {
   HOME_FAQS,
   buildFaqPageJsonLd,
@@ -36,7 +35,6 @@ export default async function HomePage() {
       <AppShell
         initialListings={listings}
         initialCategories={categories}
-        seoFooter={<SeoFooterBlock faqs={HOME_FAQS} />}
       />
     </>
   );

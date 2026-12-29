@@ -486,7 +486,7 @@ export function ListingDetailClient({
                     {listing.author?.full_name || "Пользователь"}
                   </p>
                   {getPlanConfig(listing.author?.plan).isVerified && (
-                    <span className="inline-flex items-center gap-[3px] px-[6px] py-[1px] rounded-full bg-[#deeaff] text-[#007de4] text-[12px] font-medium shrink-0">
+                    <span className="inline-flex items-center gap-[3px] px-[6px] py-[1px] md:px-[8px] md:py-[3px] rounded-full bg-[#deeaff] text-[#007de4] text-[12px] font-medium shrink-0">
                       <ShieldCheck className="size-[10px]" />
                       Проверен
                     </span>
@@ -506,7 +506,7 @@ export function ListingDetailClient({
                   <button
                     type="button"
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
+                    className="h-[40px] md:h-[44px] px-[16px] md:px-[18px] rounded-full bg-[#16a34a] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
                   >
                     <Phone className="size-[14px]" />
                     WhatsApp
@@ -515,7 +515,7 @@ export function ListingDetailClient({
                   <button
                     type="button"
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform whitespace-nowrap"
+                    className="h-[40px] md:h-[44px] px-[14px] md:px-[18px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform whitespace-nowrap"
                   >
                     <Phone className="size-[14px]" />
                     <span>{maskPhone(rawPhone)}</span>
@@ -525,7 +525,7 @@ export function ListingDetailClient({
                 <button
                   type="button"
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="h-[40px] px-[14px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
+                  className="h-[40px] md:h-[44px] px-[14px] md:px-[18px] rounded-full bg-[#007de4] text-white text-[14px] font-medium flex items-center gap-[6px] shrink-0 active:scale-95 transition-transform"
                 >
                   <Lock className="size-[13px]" />
                   Войти, чтобы связаться
@@ -539,7 +539,7 @@ export function ListingDetailClient({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={trackContactClick}
-                  className="h-[40px] px-[16px] rounded-full bg-[#16a34a] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0"
+                  className="h-[40px] md:h-[44px] px-[16px] md:px-[18px] rounded-full bg-[#16a34a] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0"
                 >
                   <Phone className="size-[14px]" />
                   WhatsApp
@@ -548,7 +548,7 @@ export function ListingDetailClient({
                 <a
                   href={`tel:${rawPhone}`}
                   onClick={trackContactClick}
-                  className="h-[40px] px-[16px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0"
+                  className="h-[40px] md:h-[44px] px-[16px] md:px-[18px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center gap-[6px] shrink-0"
                 >
                   <Phone className="size-[14px]" />
                   Позвонить

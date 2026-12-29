@@ -273,7 +273,7 @@ export function MyListingsView() {
               <button
                 type="button"
                 onClick={() => router.push(`/my-listings/${item.id}/edit`)}
-                className="h-[34px] px-[6px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
+                className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
                 <Pencil className="size-[13px] shrink-0" />
                 <span className="truncate">Изменить</span>
@@ -282,7 +282,7 @@ export function MyListingsView() {
                 type="button"
                 onClick={() => setStoryListing(item)}
                 title="Скачать карточку для Instagram Stories (9:16)"
-                className="h-[34px] px-[6px] rounded-[12px] bg-[#f4f0ff] text-[#6d28d9] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
+                className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#f4f0ff] text-[#6d28d9] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
                 <Sparkles className="size-[13px] shrink-0" />
                 <span className="truncate">Stories</span>
@@ -291,7 +291,7 @@ export function MyListingsView() {
                 <button
                   type="button"
                   onClick={() => updateStatus(item.id, "active")}
-                  className="h-[34px] px-[6px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
+                  className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
                 >
                   <CheckCircle2 className="size-[13px] shrink-0" />
                   <span className="truncate">Актив</span>
@@ -300,7 +300,7 @@ export function MyListingsView() {
                 <button
                   type="button"
                   onClick={() => updateStatus(item.id, "archived")}
-                  className="h-[34px] px-[6px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
+                  className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
                 >
                   <Archive className="size-[13px] shrink-0" />
                   <span className="truncate">Архив</span>
@@ -310,7 +310,7 @@ export function MyListingsView() {
                 type="button"
                 onClick={() => deleteListing(item.id)}
                 aria-label="Удалить объявление"
-                className="h-[34px] px-[6px] rounded-[12px] bg-red-50 text-red-500 text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
+                className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-red-50 text-red-500 text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
                 <Trash2 className="size-[13px] shrink-0" />
                 <span className="truncate">Удалить</span>
