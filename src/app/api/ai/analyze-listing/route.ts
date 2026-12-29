@@ -5,6 +5,7 @@ import { listingTypeSchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 import {
   AiNotConfiguredError,
+  AiPipelineError,
   runListingAutofill,
   type AiListingSuggestion,
 } from "@/lib/ai/listing-autofill";
@@ -16,7 +17,7 @@ const analyzeSchema = z.object({
     .string()
     .trim()
     .min(100, "Изображение слишком маленькое")
-    .max(220000, "Изображение слишком большое для анализа"),
+    .max(350000, "Изображение слишком большое для анализа"),
   type: listingTypeSchema.default("ad"),
 });
 
@@ -189,6 +190,26 @@ export async function POST(request: NextRequest) {
             "ИИ-автозаполнение пока не настроено на сервере (добавьте DEEPSEEK_API_KEY или Cloudflare Workers AI токен).",
         },
         { status: 503 }
+      );
+    }
+    if (err instanceof AiPipelineError) {
+      console.error(
+        "[POST /api/ai/analyze-listing] pipeline error:",
+        err.code,
+        err.message
+      );
+      const userMessage =
+        err.code === "CF_401" || err.code === "CF_403"
+          ? `Ошибка доступа к Cloudflare Workers AI (${err.code}). Проверьте CLOUDFLARE_ACCOUNT_ID и права токена CLOUDFLARE_API_TOKEN (Workers AI Read/Write).`
+          : err.code === "CF_429"
+            ? "Превышен дневной бесплатный лимит Cloudflare Workers AI. Попробуйте позже."
+            : `Не удалось проанализировать фото (${err.code}). Попробуйте ещё раз.`;
+      return NextResponse.json(
+        {
+          error: userMessage,
+          details: { code: err.code },
+        },
+        { status: err.status === 429 ? 429 : 502 }
       );
     }
     console.error("[POST /api/ai/analyze-listing] error:", err);
