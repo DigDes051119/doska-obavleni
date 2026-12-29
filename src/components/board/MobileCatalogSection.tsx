@@ -99,7 +99,7 @@ export function MobileCatalogSection({
               <span className="max-w-[66%] text-[14.5px] font-semibold text-[#323232] leading-[1.18] relative z-10">
                 {tile.title}
               </span>
-              <span className="text-[12px] font-medium text-[#8a94a6] relative z-10">
+              <span className="text-[14px] font-medium text-[#8a94a6] relative z-10">
                 {tile.formatCount(counts[tile.key])}
               </span>
               <img
@@ -138,7 +138,7 @@ export function MobileCatalogSection({
         <h2 className="text-[18px] font-semibold text-[#323232] leading-tight">
           {CATALOG_TITLES[activeCatalog]}
         </h2>
-        <span className="text-[13px] font-medium text-[#8a94a6] shrink-0">
+        <span className="text-[14px] font-medium text-[#8a94a6] shrink-0">
           {counts[activeCatalog]}
         </span>
       </div>

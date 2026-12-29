@@ -589,7 +589,7 @@ export function BoardView({
                 )}
               </h2>
               {activeCatalog === null && !searchQuery.trim() && (
-                <span className="text-[12.5px] font-medium text-[#8a94a6]">
+                <span className="text-[14px] font-medium text-[#8a94a6]">
                   {mobileFeedResult.listings.length}
                 </span>
               )}
