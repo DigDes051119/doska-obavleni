@@ -16,14 +16,19 @@ const interTight = Inter_Tight({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kido Desk — Детские товары, услуги, няни и карта воздуха в Бишкеке",
+    default: "Детские вещи Бишкек — Kido Desk | Детская одежда, коляски, игрушки и услуги",
     template: "%s | Kido Desk",
   },
   description:
-    "Kido Desk — мобильная доска детских объявлений и услуг в Бишкеке: коляски, детская одежда, подгузники, отдам даром, проверенные педиатры, няни и карта чистого воздуха.",
+    "Детские вещи в Бишкеке на Kido Desk: купить, продать или отдать даром детскую одежду б/у и новую, коляски, игрушки, подгузники, а также педиатры, няни, детский массаж и карта чистого воздуха.",
   applicationName: SITE_NAME,
   alternates: {
     canonical: "/",
+    languages: {
+      "ru-KG": SITE_URL,
+      ru: SITE_URL,
+      "x-default": SITE_URL,
+    },
   },
   manifest: "/manifest.json",
   appleWebApp: {
@@ -32,6 +37,12 @@ export const metadata: Metadata = {
     title: SITE_NAME,
   },
   keywords: [
+    "детские вещи",
+    "детские вещи Бишкек",
+    "детские вещи б/у Бишкек",
+    "купить детские вещи Бишкек",
+    "вещи для новорожденных Бишкек",
+    "детские игрушки Бишкек",
     "Kido Desk",
     "доска объявлений Бишкек",
     "детские товары Бишкек",
@@ -49,7 +60,7 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Kido Desk — Детские товары, услуги, няни и карта воздуха в Бишкеке",
+    title: "Детские вещи Бишкек — Kido Desk | Одежда, коляски, игрушки и услуги",
     description:
       "Покупайте, продавайте и отдавайте даром детские вещи в Бишкеке, находите педиатров и нянь и проверяйте чистоту воздуха перед прогулкой.",
     images: [
@@ -57,15 +68,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Kido Desk — Доска детских объявлений, услуг и карта воздуха Бишкека",
+        alt: "Kido Desk — Детские вещи, объявления, услуги и карта воздуха Бишкека",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kido Desk — Детские товары, услуги и карта воздуха в Бишкеке",
+    title: "Детские вещи Бишкек — Kido Desk | Одежда, коляски, игрушки и услуги",
     description:
-      "Мобильная доска детских объявлений, проверенных услуг и карта чистого воздуха Бишкека.",
+      "Доска детских объявлений, одежды, колясок, проверенных услуг и карта чистого воздуха Бишкека.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -98,6 +109,11 @@ const GLOBAL_JSON_LD = {
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.png`,
       areaServed: "Бишкек, Кыргызстан",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Бишкек",
+        addressCountry: "KG",
+      },
     },
     {
       "@type": "WebSite",
@@ -106,6 +122,11 @@ const GLOBAL_JSON_LD = {
       name: SITE_NAME,
       inLanguage: "ru-KG",
       publisher: { "@id": `${SITE_URL}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
     },
   ],
 };

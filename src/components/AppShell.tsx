@@ -65,6 +65,7 @@ export function AppShell({
             <BoardView
               initialListings={initialListings}
               initialCategories={initialCategories}
+              seoFooter={seoFooter}
               onSelectListing={(listing) => {
                 router.push(`/listings/${listing.id}`);
               }}
@@ -109,8 +110,6 @@ export function AppShell({
           </motion.div>
         )}
       </AnimatePresence>
-
-      {activeTab === initialTab && seoFooter}
 
       <SectionOnboarding
         section={activeTab}

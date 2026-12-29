@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,6 +28,7 @@ interface BoardViewProps {
   hideBottomNav?: boolean;
   initialListings?: ListingWithDetails[];
   initialCategories?: Category[];
+  seoFooter?: ReactNode;
 }
 
 export function BoardView({
@@ -35,6 +36,7 @@ export function BoardView({
   hideBottomNav = false,
   initialListings,
   initialCategories,
+  seoFooter,
 }: BoardViewProps = {}) {
   const [activeType, setActiveType] = useState<ListingType>("ad");
   const [searchQuery, setSearchQuery] = useState("");
@@ -50,6 +52,14 @@ export function BoardView({
   const [isRadarModalOpen, setIsRadarModalOpen] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const qParam = new URLSearchParams(window.location.search).get("q");
+      if (qParam && qParam.trim()) {
+        setSearchQuery(qParam.trim());
+        setIsSearchOpen(true);
+      }
+    }
+
     const local = getLocalChildProfile();
     if (local) setChildProfile(local);
 
@@ -318,6 +328,7 @@ export function BoardView({
               )}
             </>
           )}
+          {seoFooter}
         </div>
       </main>
 

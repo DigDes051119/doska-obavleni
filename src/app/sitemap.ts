@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import {
   SEO_CATEGORIES,
+  SEO_LANDINGS,
   SITE_URL,
   createPublicSupabaseClient,
 } from "@/lib/seo";
@@ -55,6 +56,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const landingEntries: MetadataRoute.Sitemap = SEO_LANDINGS.map((landing) => ({
+    url: `${SITE_URL}/bishkek/${landing.slug}`,
+    lastModified: now,
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
+
   const categoryEntries: MetadataRoute.Sitemap = SEO_CATEGORIES.map((cat) => ({
     url: `${SITE_URL}/category/${cat.slug}`,
     lastModified: now,
@@ -84,5 +92,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listingEntries = [];
   }
 
-  return [...staticEntries, ...categoryEntries, ...listingEntries];
+  return [...staticEntries, ...landingEntries, ...categoryEntries, ...listingEntries];
 }

@@ -6,10 +6,12 @@ import {
   SEO_CATEGORIES,
   SITE_NAME,
   SITE_URL,
+  buildRichItemListJsonLd,
   getPublicCategoryData,
   safeJsonLd,
 } from "@/lib/seo";
 import { CategoryFeedClient } from "@/components/board/CategoryFeedClient";
+import { SeoFooterBlock } from "@/components/seo/SeoFooterBlock";
 
 export const revalidate = 300;
 
@@ -33,6 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: cat.seoDescription,
     alternates: {
       canonical: `/category/${cat.slug}`,
+      languages: {
+        "ru-KG": `${SITE_URL}/category/${cat.slug}`,
+        ru: `${SITE_URL}/category/${cat.slug}`,
+        "x-default": `${SITE_URL}/category/${cat.slug}`,
+      },
     },
     openGraph: {
       type: "website",
@@ -94,17 +101,7 @@ export default async function CategoryPage({ params }: Props) {
           },
         ],
       },
-      {
-        "@type": "ItemList",
-        name: category.name,
-        numberOfItems: listings.length,
-        itemListElement: listings.map((item, idx) => ({
-          "@type": "ListItem",
-          position: idx + 1,
-          url: `${SITE_URL}/listings/${item.id}`,
-          name: item.title,
-        })),
-      },
+      buildRichItemListJsonLd(category.name, listings.slice(0, 24)),
     ],
   };
 
@@ -154,6 +151,11 @@ export default async function CategoryPage({ params }: Props) {
         </nav>
 
         <CategoryFeedClient listings={listings} />
+
+        <SeoFooterBlock
+          heading={category.seoTitle}
+          body={category.seoDescription}
+        />
       </div>
     </>
   );

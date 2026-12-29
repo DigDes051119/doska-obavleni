@@ -96,7 +96,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
             key={activeImage}
             custom={swipeDir}
             src={images[activeImage] ?? images[0]}
-            alt={listing.title}
+            alt={`${listing.title}${listing.category ? ` — ${listing.category.name}` : ""} в ${listing.location || "Бишкеке"}`}
             initial={{ opacity: 0, x: swipeDir * 36, scale: 1.03 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: swipeDir * -36, scale: 0.98 }}

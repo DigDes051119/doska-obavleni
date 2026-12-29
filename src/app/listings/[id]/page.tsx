@@ -6,6 +6,7 @@ import { uuidSchema } from "@/lib/validations/listing";
 import {
   SITE_NAME,
   SITE_URL,
+  buildProductOfferJsonLd,
   getPublicListingById,
   normalizePublicListing,
   safeJsonLd,
@@ -59,6 +60,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: {
       canonical: `/listings/${listing.id}`,
+      languages: {
+        "ru-KG": `${SITE_URL}/listings/${listing.id}`,
+        ru: `${SITE_URL}/listings/${listing.id}`,
+        "x-default": `${SITE_URL}/listings/${listing.id}`,
+      },
     },
     openGraph: {
       type: "article",
@@ -192,16 +198,7 @@ export default async function ListingDetailPage({ params }: Props) {
           image: imageList,
           category: listing.category?.name,
           url: listingUrl,
-          offers: {
-            "@type": "Offer",
-            priceCurrency: currencyCode,
-            ...(listing.price !== null && listing.price !== undefined
-              ? { price: listing.price }
-              : { price: 0 }),
-            availability: "https://schema.org/InStock",
-            url: listingUrl,
-            areaServed: listing.location || "Бишкек",
-          },
+          offers: buildProductOfferJsonLd(listing, listingUrl),
         }
       : {
           "@type": "Service",
