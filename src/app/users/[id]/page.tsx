@@ -152,12 +152,12 @@ export default function PublicUserProfilePage({
           </div>
 
           <div className="mt-[12px] flex items-center gap-[6px]">
-            <h1 className="text-[22px] font-semibold text-[#323232]">
+            <h1 className="text-[20px] font-semibold text-[#323232]">
               {profile.full_name || "Пользователь"}
             </h1>
             {isVerified && (
               <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
-                <ShieldCheck className="size-[12px]" />
+                <ShieldCheck className="size-[14px]" />
                 Проверен
               </span>
             )}

@@ -182,14 +182,14 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
                   e.stopPropagation();
                   toggleFavorite(listing.id);
                 }}
-                className={`size-[30px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                className={`size-[32px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
                   fav
                     ? "bg-[#ffe8ed] text-[#e11d48]"
                     : "bg-[#f4f7fc] text-[#8a94a6] hover:text-[#e11d48]"
                 }`}
               >
                 <Heart
-                  className={`size-[15px] ${fav ? "fill-current" : ""}`}
+                  className={`size-[16px] ${fav ? "fill-current" : ""}`}
                   strokeWidth={2}
                 />
               </button>
@@ -224,14 +224,14 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
                 e.stopPropagation();
                 toggleFavorite(listing.id);
               }}
-              className={`size-[30px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
+              className={`size-[32px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
                 fav
                   ? "bg-[#ffe8ed] text-[#e11d48]"
                   : "bg-[#f4f7fc] text-[#8a94a6] hover:text-[#e11d48]"
               }`}
             >
               <Heart
-                className={`size-[15px] ${fav ? "fill-current" : ""}`}
+                className={`size-[16px] ${fav ? "fill-current" : ""}`}
                 strokeWidth={2}
               />
             </button>

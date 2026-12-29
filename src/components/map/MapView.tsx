@@ -457,7 +457,7 @@ export function MapView() {
                     className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
                   />
                 )}
-                <Icon className="size-[13px] shrink-0" />
+                <Icon className="size-[16px] shrink-0" />
                 <span>{tab.label}</span>
               </button>
             );
@@ -482,9 +482,9 @@ export function MapView() {
           onClick={() => void loadAirQuality(true)}
           disabled={isRefreshing}
           aria-label="Обновить данные о воздухе"
-          className="fixed bottom-[148px] md:bottom-[84px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
+          className="fixed bottom-[150px] md:bottom-[86px] right-[19px] md:right-[28px] z-30 size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)] disabled:opacity-70"
         >
-          <RefreshCw className={`size-[18px] ${isRefreshing ? "animate-spin" : ""}`} />
+          <RefreshCw className={`size-[20px] ${isRefreshing ? "animate-spin" : ""}`} />
         </motion.button>
       )}
 
@@ -494,7 +494,7 @@ export function MapView() {
         whileTap={{ scale: 0.92 }}
         onClick={handleLocateMe}
         aria-label="Моё местоположение"
-        className="fixed bottom-[96px] md:bottom-[28px] right-[19px] md:right-[28px] z-30 size-[44px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)]"
+        className="fixed bottom-[96px] md:bottom-[28px] right-[19px] md:right-[28px] z-30 size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_4px_16px_rgba(0,30,80,0.12)]"
       >
         <LocateFixed className="size-[20px]" />
       </motion.button>
@@ -545,9 +545,9 @@ export function MapView() {
               <button
                 type="button"
                 onClick={() => setSelectedSpot(null)}
-                className="size-[28px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232] shrink-0"
+                className="size-[32px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232] shrink-0"
               >
-                <X className="size-[14px]" />
+                <X className="size-[16px]" />
               </button>
             </div>
           </motion.div>

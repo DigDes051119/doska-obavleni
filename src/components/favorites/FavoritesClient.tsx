@@ -102,10 +102,10 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
               </motion.button>
             )}
             <div className="min-w-0">
-              <h1 className="text-[21px] font-semibold text-[#323232] truncate leading-tight">
+              <h1 className="text-[20px] font-semibold text-[#323232] truncate leading-tight">
                 {isSharedMode ? "Подборка от близких" : "Избранное"}
               </h1>
-              <p className="text-[13px] text-[#8a94a6]">
+              <p className="text-[14px] text-[#8a94a6]">
                 {listings.length}{" "}
                 {listings.length === 1
                   ? "объявление"
@@ -124,18 +124,18 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
                 onClick={() => setIsShareOpen(true)}
                 aria-label="Отправить подборку"
                 title="Отправить мужу / бабушке"
-                className="size-[40px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors shrink-0"
+                className="size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors shrink-0"
               >
-                <Share2 className="size-[18px]" strokeWidth={1.9} />
+                <Share2 className="size-[20px]" strokeWidth={1.85} />
               </motion.button>
 
               <button
                 type="button"
                 onClick={clearFavorites}
                 aria-label="Очистить избранное"
-                className="h-[40px] px-[12px] rounded-full bg-white text-[#8a94a6] hover:text-red-500 text-[14px] font-medium flex items-center gap-[6px] shadow-[0_2px_10px_rgba(0,30,80,0.04)] transition-colors shrink-0"
+                className="size-[45px] sm:w-auto sm:px-[16px] rounded-full bg-white text-[#8a94a6] hover:text-red-500 text-[14px] font-medium flex items-center justify-center gap-[6px] shadow-[0_2px_10px_rgba(0,30,80,0.06)] transition-colors shrink-0"
               >
-                <Trash2 className="size-[15px]" />
+                <Trash2 className="size-[20px]" strokeWidth={1.85} />
                 <span className="hidden sm:inline">Очистить</span>
               </button>
             </div>

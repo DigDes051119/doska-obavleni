@@ -17,10 +17,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
-  Sparkles,
   Check,
   Baby,
   Share2,
+  ImageDown,
 } from "lucide-react";
 import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { StoryCardModal } from "@/components/board/StoryCardModal";
@@ -194,29 +194,15 @@ export function ListingDetailClient({
           </motion.button>
 
           <div className="flex items-center gap-[8px]">
-            {fav && (
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.92 }}
-                onClick={() => setIsFamilyShareOpen(true)}
-                aria-label="Отправить подборку"
-                title="Отправить мужу / бабушке"
-                className="size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors"
-              >
-                <Share2 className="size-[19px]" strokeWidth={1.9} />
-              </motion.button>
-            )}
-
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
-              onClick={() => setIsStoryOpen(true)}
-              aria-label="Карточка для Stories"
-              title="Создать карточку для Instagram Stories (9:16)"
-              className="h-[45px] px-[14px] rounded-full bg-white flex items-center gap-[6px] text-[#007de4] text-[14px] font-medium shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors"
+              onClick={() => setIsFamilyShareOpen(true)}
+              aria-label="Поделиться"
+              title="Поделиться объявлением или избранным"
+              className="size-[45px] rounded-full bg-white text-[#323232] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors"
             >
-              <Sparkles className="size-[17px]" strokeWidth={2} />
-              <span className="hidden sm:inline">Stories</span>
+              <Share2 className="size-[20px]" strokeWidth={1.85} />
             </motion.button>
 
             <motion.button
@@ -348,7 +334,7 @@ export function ListingDetailClient({
 
           {listing.location && (
             <div className="flex items-center gap-[5px] text-[14px] text-[#8a94a6]">
-              <MapPin className="size-[14px]" />
+              <MapPin className="size-[16px]" />
               <span>{listing.location}</span>
             </div>
           )}
@@ -363,7 +349,7 @@ export function ListingDetailClient({
             <div className="flex flex-wrap items-center gap-[6px]">
               {ageLabel && (
                 <span className="inline-flex items-center gap-[5px] px-[10px] py-[4px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
-                  <Baby className="size-[14px]" />
+                  <Baby className="size-[16px]" />
                   {ageLabel}
                 </span>
               )}
@@ -386,7 +372,7 @@ export function ListingDetailClient({
                     key={tag.id}
                     className="inline-flex items-center gap-[4px] px-[10px] py-[5px] rounded-full bg-white text-[#15803d] text-[13px] font-medium shadow-[0_1px_4px_rgba(21,128,61,0.08)]"
                   >
-                    <Check className="size-[13px]" strokeWidth={2.6} />
+                    <Check className="size-[14px]" strokeWidth={2.6} />
                     {tag.label}
                   </span>
                 ))}
@@ -504,7 +490,7 @@ export function ListingDetailClient({
                   </p>
                   {getPlanConfig(listing.author?.plan).isVerified && (
                     <span className="inline-flex items-center gap-[3px] px-[6px] py-[1px] md:px-[8px] md:py-[3px] rounded-full bg-[#deeaff] text-[#007de4] text-[12px] font-medium shrink-0">
-                      <ShieldCheck className="size-[10px]" />
+                      <ShieldCheck className="size-[14px]" />
                       Проверен
                     </span>
                   )}
@@ -574,6 +560,28 @@ export function ListingDetailClient({
             )}
           </div>
         )}
+        {/* Instagram Stories 9:16 Action Card */}
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.98 }}
+          onClick={() => setIsStoryOpen(true)}
+          className="w-full bg-white rounded-[24px] p-[14px] md:p-[18px] flex items-center justify-between gap-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] hover:bg-[#f7faff] transition-colors text-left"
+        >
+          <div className="flex items-center gap-[12px] min-w-0">
+            <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+              <ImageDown className="size-[18px]" strokeWidth={1.85} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[16px] font-semibold text-[#323232] truncate">
+                Карточка для Instagram Stories
+              </p>
+              <p className="text-[14px] text-[#8a94a6] truncate">
+                Готовая картинка 9:16 для публикации
+              </p>
+            </div>
+          </div>
+          <ChevronRight className="size-[18px] text-[#8a94a6] shrink-0" />
+        </motion.button>
         </div>
       </main>
 
@@ -585,7 +593,8 @@ export function ListingDetailClient({
       <FamilyShareSheet
         isOpen={isFamilyShareOpen}
         onClose={() => setIsFamilyShareOpen(false)}
-        listingIds={favoriteIds.length > 0 ? favoriteIds : [listing.id]}
+        listingIds={favoriteIds}
+        singleListing={{ id: listing.id, title: listing.title }}
       />
 
       <AuthPromptModal

@@ -221,11 +221,11 @@ export default function EditListingPage({
           type="button"
           onClick={() => router.back()}
           aria-label="Назад"
-          className="size-[42px] rounded-full bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] active:scale-95 transition-transform"
+          className="size-[45px] rounded-full bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] active:scale-95 transition-transform"
         >
-          <ArrowLeft className="size-[20px] text-[#323232]" />
+          <ArrowLeft className="size-[20px] text-[#323232]" strokeWidth={1.85} />
         </button>
-        <h1 className="text-[22px] font-semibold text-[#323232]">
+        <h1 className="text-[20px] font-semibold text-[#323232]">
           Редактировать
         </h1>
       </header>

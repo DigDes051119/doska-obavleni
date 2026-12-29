@@ -1,45 +1,82 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Share2, MessageCircle, Copy, Check } from "lucide-react";
 import { SITE_URL } from "@/lib/seo";
 
-const NOTE_PRESETS = [
+const FAVORITES_PRESETS = [
   "Посмотри, что я выбрала для малыша",
   "Какую коляску берём?",
   "Что из этого купить?",
+];
+
+const SINGLE_PRESETS = [
+  "Посмотри это объявление на Kido Desk",
+  "Как тебе такой вариант?",
+  "Берём?",
 ];
 
 interface FamilyShareSheetProps {
   isOpen: boolean;
   onClose: () => void;
   listingIds: string[];
+  singleListing?: { id: string; title: string };
 }
 
 export function FamilyShareSheet({
   isOpen,
   onClose,
   listingIds,
+  singleListing,
 }: FamilyShareSheetProps) {
-  const [note, setNote] = useState(NOTE_PRESETS[0]);
+  const [mode, setMode] = useState<"single" | "favorites">(
+    singleListing ? "single" : "favorites"
+  );
+  const [note, setNote] = useState(
+    singleListing ? SINGLE_PRESETS[0] : FAVORITES_PRESETS[0]
+  );
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const nextMode = singleListing ? "single" : "favorites";
+    setMode(nextMode);
+    setNote(nextMode === "single" ? SINGLE_PRESETS[0] : FAVORITES_PRESETS[0]);
+    setCopied(false);
+  }, [isOpen, singleListing]);
+
+  const activePresets =
+    mode === "single" ? SINGLE_PRESETS : FAVORITES_PRESETS;
+
   const shareUrl = useMemo(() => {
-    if (listingIds.length === 0) return "";
     const base =
       typeof window !== "undefined" ? window.location.origin : SITE_URL;
+    if (mode === "single" && singleListing) {
+      return `${base}/listings/${singleListing.id}`;
+    }
+    if (listingIds.length === 0) return "";
     const params = new URLSearchParams({
       ids: listingIds.slice(0, 30).join(","),
     });
     if (note.trim()) params.set("note", note.trim());
     return `${base}/favorites?${params.toString()}`;
-  }, [listingIds, note]);
+  }, [mode, singleListing, listingIds, note]);
+
+  function handleSwitchMode(next: "single" | "favorites") {
+    setMode(next);
+    setNote(next === "single" ? SINGLE_PRESETS[0] : FAVORITES_PRESETS[0]);
+    setCopied(false);
+  }
 
   function handleWhatsAppShare() {
     if (!shareUrl) return;
-    const text = `${note.trim() || "Посмотри подборку на Kido Desk"}\n${shareUrl}`;
+    const fallbackText =
+      mode === "single" && singleListing
+        ? singleListing.title
+        : "Посмотри подборку на Kido Desk";
+    const text = `${note.trim() || fallbackText}\n${shareUrl}`;
     window.open(
       `https://wa.me/?text=${encodeURIComponent(text)}`,
       "_blank",
@@ -92,15 +129,19 @@ export function FamilyShareSheet({
 
             <div className="px-[20px] pt-[12px] md:pt-[20px] pb-[12px] flex items-center justify-between border-b border-[#f0f4fa] shrink-0">
               <div className="flex items-center gap-[10px] min-w-0">
-                <div className="size-[36px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                  <Share2 className="size-[18px]" />
+                <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                  <Share2 className="size-[18px]" strokeWidth={1.9} />
                 </div>
                 <div className="min-w-0">
                   <h2 className="text-[18px] font-semibold text-[#323232] leading-tight truncate">
-                    Отправить мужу / бабушке
+                    {mode === "single"
+                      ? "Поделиться объявлением"
+                      : "Отправить мужу / бабушке"}
                   </h2>
-                  <p className="text-[13px] text-[#8a94a6] truncate">
-                    Выбранные карточки откроются по одной ссылке
+                  <p className="text-[14px] text-[#8a94a6] truncate">
+                    {mode === "single"
+                      ? "Отправьте ссылку в WhatsApp или скопируйте"
+                      : "Выбранные карточки откроются по одной ссылке"}
                   </p>
                 </div>
               </div>
@@ -110,13 +151,40 @@ export function FamilyShareSheet({
                 aria-label="Закрыть"
                 className="size-[34px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232] shrink-0"
               >
-                <X className="size-[17px]" />
+                <X className="size-[18px]" />
               </button>
             </div>
 
             <div className="overflow-y-auto no-scrollbar px-[20px] py-[16px] space-y-[12px]">
+              {singleListing && listingIds.length > 0 && (
+                <div className="h-[42px] bg-[#f0f4fa] rounded-full p-[4px] flex items-center">
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchMode("single")}
+                    className={`flex-1 h-full rounded-full text-[14px] font-medium transition-colors ${
+                      mode === "single"
+                        ? "bg-white text-[#007de4] shadow-sm"
+                        : "text-[#323232]"
+                    }`}
+                  >
+                    Это объявление
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchMode("favorites")}
+                    className={`flex-1 h-full rounded-full text-[14px] font-medium transition-colors ${
+                      mode === "favorites"
+                        ? "bg-white text-[#007de4] shadow-sm"
+                        : "text-[#323232]"
+                    }`}
+                  >
+                    Избранное ({listingIds.length})
+                  </button>
+                </div>
+              )}
+
               <div className="flex flex-wrap gap-[6px]">
-                {NOTE_PRESETS.map((preset) => (
+                {activePresets.map((preset) => (
                   <button
                     key={preset}
                     type="button"
@@ -136,7 +204,7 @@ export function FamilyShareSheet({
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Подпись к подборке..."
+                placeholder="Подпись к сообщению..."
                 maxLength={120}
                 className="w-full h-[46px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[15px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
               />
@@ -157,12 +225,12 @@ export function FamilyShareSheet({
                 >
                   {copied ? (
                     <>
-                      <Check className="size-[16px]" />
+                      <Check className="size-[18px]" />
                       Скопировано
                     </>
                   ) : (
                     <>
-                      <Copy className="size-[16px]" />
+                      <Copy className="size-[18px]" />
                       Скопировать ссылку
                     </>
                   )}

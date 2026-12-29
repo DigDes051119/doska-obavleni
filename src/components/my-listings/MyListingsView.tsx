@@ -117,7 +117,7 @@ export function MyListingsView() {
                     key={tab.id}
                     type="button"
                     onClick={() => setStatusFilter(tab.id)}
-                    className={`relative flex-1 h-full rounded-full text-[13px] md:text-[15px] font-medium whitespace-nowrap transition-colors z-10 px-[4px] ${
+                    className={`relative flex-1 h-full rounded-full text-[14px] md:text-[16px] font-medium whitespace-nowrap transition-colors z-10 px-[4px] ${
                       isActive ? "text-[#007de4]" : "text-[#323232]"
                     }`}
                   >
@@ -142,7 +142,7 @@ export function MyListingsView() {
               title="Аналитика объявлений (Pro)"
               className="size-[45px] md:size-[52px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.04)] shrink-0 hover:bg-[#f4f8ff] transition-colors"
             >
-              <BarChart3 className="size-[19px]" strokeWidth={2} />
+              <BarChart3 className="size-[20px]" strokeWidth={1.85} />
             </motion.button>
           </div>
         </div>
@@ -256,12 +256,12 @@ export function MyListingsView() {
                 </p>
                 {((item.views_count ?? 0) > 0 || (item.contact_clicks ?? 0) > 0) && (
                   <div className="flex items-center gap-[10px] text-[13px] text-[#8a94a6] mt-[4px]">
-                    <span className="inline-flex items-center gap-[3px]">
-                      <Eye className="size-[11px]" />
+                    <span className="inline-flex items-center gap-[4px]">
+                      <Eye className="size-[14px]" />
                       {item.views_count ?? 0}
                     </span>
-                    <span className="inline-flex items-center gap-[3px]">
-                      <Phone className="size-[11px]" />
+                    <span className="inline-flex items-center gap-[4px]">
+                      <Phone className="size-[14px]" />
                       {item.contact_clicks ?? 0}
                     </span>
                   </div>
@@ -275,7 +275,7 @@ export function MyListingsView() {
                 onClick={() => router.push(`/my-listings/${item.id}/edit`)}
                 className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
-                <Pencil className="size-[13px] shrink-0" />
+                <Pencil className="size-[16px] shrink-0" />
                 <span className="truncate">Изменить</span>
               </button>
               <button
@@ -284,7 +284,7 @@ export function MyListingsView() {
                 title="Скачать карточку для Instagram Stories (9:16)"
                 className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#f4f0ff] text-[#6d28d9] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
-                <Sparkles className="size-[13px] shrink-0" />
+                <Sparkles className="size-[16px] shrink-0" />
                 <span className="truncate">Stories</span>
               </button>
               {item.status !== "active" ? (
@@ -293,7 +293,7 @@ export function MyListingsView() {
                   onClick={() => updateStatus(item.id, "active")}
                   className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
                 >
-                  <CheckCircle2 className="size-[13px] shrink-0" />
+                  <CheckCircle2 className="size-[16px] shrink-0" />
                   <span className="truncate">Актив</span>
                 </button>
               ) : (
@@ -302,7 +302,7 @@ export function MyListingsView() {
                   onClick={() => updateStatus(item.id, "archived")}
                   className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
                 >
-                  <Archive className="size-[13px] shrink-0" />
+                  <Archive className="size-[16px] shrink-0" />
                   <span className="truncate">Архив</span>
                 </button>
               )}
@@ -312,7 +312,7 @@ export function MyListingsView() {
                 aria-label="Удалить объявление"
                 className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-red-50 text-red-500 text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
-                <Trash2 className="size-[13px] shrink-0" />
+                <Trash2 className="size-[16px] shrink-0" />
                 <span className="truncate">Удалить</span>
               </button>
             </div>
@@ -329,7 +329,7 @@ export function MyListingsView() {
           onClick={() => router.push("/my-listings/new")}
           className="fixed bottom-[92px] left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[36px] md:bottom-[32px] z-30 h-[46px] md:h-[52px] px-[22px] md:px-[26px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[16px] font-medium flex items-center gap-[6px] md:gap-[8px] shadow-[0_6px_20px_rgba(0,125,228,0.32)] transition-colors"
         >
-          <UiconPlus className="size-[15px]" />
+          <UiconPlus className="size-[18px]" />
           Добавить
         </motion.button>
       )}

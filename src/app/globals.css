@@ -78,6 +78,46 @@
   .text-\[26px\] {
     font-size: 24px !important;
   }
+
+  /* Restore +2px crisp readability inside capsules/pills on mobile */
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]) {
+    --kido-capsule: 1;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[11px\],
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[11\.5px\],
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[12px\],
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]) > span.text-\[11px\],
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]) > span.text-\[12px\] {
+    font-size: 12px !important;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[12\.5px\] {
+    font-size: 12.5px !important;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[13px\],
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]) > span.text-\[13px\] {
+    font-size: 13px !important;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[13\.5px\] {
+    font-size: 13.5px !important;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[14px\],
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]) > span.text-\[14px\] {
+    font-size: 14px !important;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[14\.5px\] {
+    font-size: 14.5px !important;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[15px\],
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]) > span.text-\[15px\] {
+    font-size: 15px !important;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[15\.5px\] {
+    font-size: 15.5px !important;
+  }
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]).text-\[16px\],
+  :is(button, a, span, div):is(.rounded-full, .rounded-\[24px\], .rounded-\[52px\]) > span.text-\[16px\] {
+    font-size: 16px !important;
+  }
 }
 
 /* Minimum 16px font size across desktop viewports */

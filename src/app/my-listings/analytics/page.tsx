@@ -176,10 +176,10 @@ export default function MyListingsAnalyticsPage() {
               <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
             </motion.button>
             <div className="min-w-0">
-              <h1 className="text-[21px] font-semibold text-[#323232] leading-tight truncate">
+              <h1 className="text-[20px] font-semibold text-[#323232] leading-tight truncate">
                 Аналитика
               </h1>
-              <p className="text-[13.5px] text-[#8a94a6] truncate">
+              <p className="text-[14px] text-[#8a94a6] truncate">
                 {data && !data.locked
                   ? `Тариф ${data.plan.toUpperCase()} · последние 30 дней`
                   : "Просмотры и переходы"}
@@ -195,7 +195,7 @@ export default function MyListingsAnalyticsPage() {
             aria-label="Обновить аналитику"
             className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#007de4] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0 disabled:opacity-60"
           >
-            <RefreshCw className={`size-[18px] ${isRefreshing ? "animate-spin" : ""}`} />
+            <RefreshCw className={`size-[20px] ${isRefreshing ? "animate-spin" : ""}`} />
           </motion.button>
         </div>
       </header>
@@ -291,32 +291,32 @@ export default function MyListingsAnalyticsPage() {
             {/* 4 KPI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-[10px] md:gap-[16px]">
               <div className="bg-white rounded-[22px] p-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-                <div className="size-[32px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
-                  <Eye className="size-[16px]" />
+                <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
+                  <Eye className="size-[18px]" />
                 </div>
                 <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {data.summary.totalViews}
                 </p>
-                <p className="text-[13.5px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[14px] text-[#8a94a6] mt-[4px]">
                   Просмотров всего
                 </p>
               </div>
 
               <div className="bg-white rounded-[22px] p-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-                <div className="size-[32px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
-                  <Phone className="size-[16px]" />
+                <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mb-[8px]">
+                  <Phone className="size-[18px]" />
                 </div>
                 <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {data.summary.totalClicks}
                 </p>
-                <p className="text-[13.5px] text-[#8a94a6] mt-[4px]">
+                <p className="text-[14px] text-[#8a94a6] mt-[4px]">
                   Клики в контакты
                 </p>
               </div>
 
               <div className="bg-white rounded-[22px] p-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
-                <div className="size-[32px] rounded-full bg-[#e7f8ee] text-[#16a34a] flex items-center justify-center mb-[8px]">
-                  <MousePointerClick className="size-[16px]" />
+                <div className="size-[38px] rounded-full bg-[#e7f8ee] text-[#16a34a] flex items-center justify-center mb-[8px]">
+                  <MousePointerClick className="size-[18px]" />
                 </div>
                 <p className="text-[24px] font-semibold text-[#323232] leading-none">
                   {data.summary.ctr ?? 0}%

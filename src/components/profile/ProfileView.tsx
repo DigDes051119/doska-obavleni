@@ -98,14 +98,14 @@ function LegalLinksSection() {
               className="px-[18px] py-[13px] flex items-center justify-between gap-[12px] hover:bg-[#f7faff] transition-colors"
             >
               <div className="flex items-center gap-[12px] min-w-0">
-                <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                  <Icon className="size-[16px]" />
+                <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                  <Icon className="size-[18px]" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[16px] font-medium text-[#323232] truncate">
+                  <p className="text-[16px] font-semibold text-[#323232] truncate">
                     {item.label}
                   </p>
-                  <p className="text-[13.5px] text-[#8a94a6] truncate">
+                  <p className="text-[14px] text-[#8a94a6] truncate">
                     {item.desc}
                   </p>
                 </div>
@@ -116,7 +116,7 @@ function LegalLinksSection() {
                     {item.badge}
                   </span>
                 )}
-                <ChevronRight className="size-[16px] text-[#8a94a6]" />
+                <ChevronRight className="size-[18px] text-[#8a94a6]" />
               </div>
             </Link>
           );
@@ -271,19 +271,19 @@ export function ProfileView() {
         className="w-full px-[18px] py-[13px] flex items-center justify-between gap-[12px] hover:bg-[#f7faff] transition-colors text-left"
       >
         <div className="flex items-center gap-[12px] min-w-0">
-          <div className="size-[36px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+          <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
             <Baby className="size-[18px]" />
           </div>
           <div className="min-w-0">
-            <p className="text-[16px] font-medium text-[#323232] truncate">
+            <p className="text-[16px] font-semibold text-[#323232] truncate">
               Профиль малыша
             </p>
-            <p className="text-[13.5px] text-[#8a94a6] truncate">
+            <p className="text-[14px] text-[#8a94a6] truncate">
               {childSummary}
             </p>
           </div>
         </div>
-        <ChevronRight className="size-[16px] text-[#8a94a6] shrink-0" />
+        <ChevronRight className="size-[18px] text-[#8a94a6] shrink-0" />
       </button>
 
       <Link
@@ -291,14 +291,14 @@ export function ProfileView() {
         className="px-[18px] py-[13px] flex items-center justify-between gap-[12px] hover:bg-[#f7faff] transition-colors"
       >
         <div className="flex items-center gap-[12px] min-w-0">
-          <div className="size-[36px] rounded-full bg-[#ffe8ed] text-[#e11d48] flex items-center justify-center shrink-0">
-            <Heart className="size-[17px]" />
+          <div className="size-[38px] rounded-full bg-[#ffe8ed] text-[#e11d48] flex items-center justify-center shrink-0">
+            <Heart className="size-[18px]" />
           </div>
           <div className="min-w-0">
-            <p className="text-[16px] font-medium text-[#323232] truncate">
+            <p className="text-[16px] font-semibold text-[#323232] truncate">
               Избранное
             </p>
-            <p className="text-[13.5px] text-[#8a94a6] truncate">
+            <p className="text-[14px] text-[#8a94a6] truncate">
               Отправить подборку мужу / бабушке
             </p>
           </div>
@@ -309,7 +309,7 @@ export function ProfileView() {
               {favoritesCount}
             </span>
           )}
-          <ChevronRight className="size-[16px] text-[#8a94a6]" />
+          <ChevronRight className="size-[18px] text-[#8a94a6]" />
         </div>
       </Link>
 
@@ -319,14 +319,14 @@ export function ProfileView() {
         className="w-full px-[18px] py-[13px] flex items-center justify-between gap-[12px] hover:bg-[#f7faff] transition-colors text-left"
       >
         <div className="flex items-center gap-[12px] min-w-0">
-          <div className="size-[36px] rounded-full bg-[#e8f8ee] text-[#15803d] flex items-center justify-center shrink-0">
-            <BellRing className="size-[17px]" />
+          <div className="size-[38px] rounded-full bg-[#e8f8ee] text-[#15803d] flex items-center justify-center shrink-0">
+            <BellRing className="size-[18px]" />
           </div>
           <div className="min-w-0">
-            <p className="text-[16px] font-medium text-[#323232] truncate">
+            <p className="text-[16px] font-semibold text-[#323232] truncate">
               Радар товаров
             </p>
-            <p className="text-[13.5px] text-[#8a94a6] truncate">
+            <p className="text-[14px] text-[#8a94a6] truncate">
               {radarsCount > 0
                 ? `Активных подписок: ${radarsCount}`
                 : "Уведомление, когда появится нужное"}
@@ -339,7 +339,7 @@ export function ProfileView() {
               {radarsCount}
             </span>
           )}
-          <ChevronRight className="size-[16px] text-[#8a94a6]" />
+          <ChevronRight className="size-[18px] text-[#8a94a6]" />
         </div>
       </button>
     </div>
@@ -624,17 +624,17 @@ export function ProfileView() {
             </label>
 
             <div className="mt-[12px] flex items-center gap-[6px]">
-              <h2 className="text-[22px] font-semibold text-[#323232] leading-tight">
+              <h2 className="text-[20px] font-semibold text-[#323232] leading-tight">
                 {fullName || "Пользователь"}
               </h2>
               {getPlanConfig(profile.plan).isVerified && (
                 <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
-                  <ShieldCheck className="size-[12px]" />
+                  <ShieldCheck className="size-[14px]" />
                   Проверен
                 </span>
               )}
             </div>
-            <p className="mt-[2px] text-[15px] text-[#8a94a6]">
+            <p className="mt-[2px] text-[14px] text-[#8a94a6]">
               {profile.email}
             </p>
           </div>
@@ -713,8 +713,8 @@ export function ProfileView() {
           {/* Telegram / iOS Grouped Settings Card */}
           <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
             <div className="px-[18px] py-[12px] md:px-[22px] md:py-[15px] flex items-center gap-[14px]">
-              <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                <UiconUser className="size-[16px]" />
+              <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                <UiconUser className="size-[18px]" />
               </div>
               <div className="flex-1 min-w-0">
                 <label className="block text-[13px] text-[#8a94a6]">Имя</label>
@@ -723,14 +723,14 @@ export function ProfileView() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Ваше имя"
-                  className="w-full bg-transparent text-[17px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                  className="w-full bg-transparent text-[16px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="px-[18px] py-[12px] md:px-[22px] md:py-[15px] flex items-center gap-[14px]">
-              <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                <UiconPhone className="size-[15px]" />
+              <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                <UiconPhone className="size-[18px]" />
               </div>
               <div className="flex-1 min-w-0">
                 <label className="block text-[13px] text-[#8a94a6]">
@@ -741,14 +741,14 @@ export function ProfileView() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+996 (700) 000-000"
-                  className="w-full bg-transparent text-[17px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                  className="w-full bg-transparent text-[16px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="px-[18px] py-[12px] md:px-[22px] md:py-[15px] flex items-center gap-[14px]">
-              <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                <UiconMarker className="size-[15px]" />
+              <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                <UiconMarker className="size-[18px]" />
               </div>
               <div className="flex-1 min-w-0">
                 <label className="block text-[13px] text-[#8a94a6]">
@@ -759,7 +759,7 @@ export function ProfileView() {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Бишкек"
-                  className="w-full bg-transparent text-[17px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
+                  className="w-full bg-transparent text-[16px] text-[#323232] placeholder:text-[#b0b8c8] focus:outline-none"
                 />
               </div>
             </div>
@@ -822,7 +822,7 @@ export function ProfileView() {
               onClick={handleLogout}
               className="w-full h-[48px] md:h-[52px] rounded-full bg-white text-red-500 text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
             >
-              <UiconSignOut className="size-[15px]" />
+              <UiconSignOut className="size-[18px]" />
               Выйти из аккаунта
             </motion.button>
 
@@ -832,7 +832,7 @@ export function ProfileView() {
               onClick={() => setShowDeleteModal(true)}
               className="w-full h-[48px] md:h-[52px] rounded-full bg-red-50 text-red-600 text-[16px] font-medium flex items-center justify-center gap-[8px] hover:bg-red-100 transition-colors"
             >
-              <Trash2 className="size-[16px]" />
+              <Trash2 className="size-[18px]" />
               Удалить аккаунт
             </motion.button>
           </div>

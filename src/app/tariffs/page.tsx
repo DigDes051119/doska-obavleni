@@ -42,7 +42,7 @@ export default function TariffsPage() {
           >
             <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
           </motion.button>
-          <h1 className="text-[22px] font-semibold text-[#323232]">Тарифы</h1>
+          <h1 className="text-[20px] font-semibold text-[#323232]">Тарифы</h1>
         </div>
       </header>
 
@@ -67,13 +67,13 @@ export default function TariffsPage() {
                   </span>
                   {cfg.isVerified && (
                     <span className="inline-flex items-center gap-[4px] px-[8px] py-[2px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
-                      <ShieldCheck className="size-[12px]" />
+                      <ShieldCheck className="size-[14px]" />
                       Проверен
                     </span>
                   )}
                   {isPopular && !isCurrent && (
                     <span className="inline-flex items-center gap-[3px] px-[8px] py-[2px] rounded-full bg-[#fef3c7] text-[#d97706] text-[13px] font-medium">
-                      <Sparkles className="size-[11px]" />
+                      <Sparkles className="size-[14px]" />
                       Популярный
                     </span>
                   )}
@@ -89,7 +89,7 @@ export default function TariffsPage() {
                     key={i}
                     className="flex items-start gap-[8px] text-[15px] text-[#323232] leading-[1.35]"
                   >
-                    <Check className="size-[15px] text-[#007de4] shrink-0 mt-[2px]" />
+                    <Check className="size-[16px] text-[#007de4] shrink-0 mt-[2px]" />
                     <span>{feat}</span>
                   </li>
                 ))}

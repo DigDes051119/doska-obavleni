@@ -202,7 +202,7 @@ export default function NewListingPage() {
           >
             <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
           </motion.button>
-          <h1 className="text-[21px] font-semibold text-[#323232]">
+          <h1 className="text-[20px] font-semibold text-[#323232]">
             Новое {type === "ad" ? "объявление" : "услуга"}
           </h1>
         </div>

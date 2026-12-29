@@ -93,14 +93,14 @@ export function LegalPageShell({
                   className="px-[16px] py-[13px] flex items-center justify-between gap-[10px] hover:bg-[#f7faff] transition-colors"
                 >
                   <div className="flex items-center gap-[12px] min-w-0">
-                    <div className="size-[34px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                      <Icon className="size-[16px]" />
+                    <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+                      <Icon className="size-[18px]" />
                     </div>
                     <span className="text-[16px] font-medium text-[#323232] truncate">
                       {item.label}
                     </span>
                   </div>
-                  <ChevronRight className="size-[16px] text-[#8a94a6] shrink-0" />
+                  <ChevronRight className="size-[18px] text-[#8a94a6] shrink-0" />
                 </Link>
               );
             })}
