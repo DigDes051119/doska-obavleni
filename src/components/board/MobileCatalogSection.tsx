@@ -105,7 +105,7 @@ export function MobileCatalogSection({
               <img
                 src={tile.image}
                 alt=""
-                className="absolute right-[2px] bottom-[2px] size-[66px] object-contain pointer-events-none select-none mix-blend-multiply"
+                className="absolute right-[0px] bottom-[-2px] size-[80px] object-contain pointer-events-none select-none mix-blend-multiply"
               />
             </button>
           ))}
