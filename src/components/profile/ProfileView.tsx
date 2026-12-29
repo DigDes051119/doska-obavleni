@@ -18,7 +18,21 @@ import {
   Bell,
   Trash2,
   Ban,
+  Baby,
+  Heart,
+  BellRing,
 } from "lucide-react";
+import { ChildProfileModal } from "@/components/board/ChildProfileModal";
+import { ProductRadarModal } from "@/components/board/ProductRadarModal";
+import { useFavorites, getOrCreateVisitorId } from "@/lib/favorites";
+import {
+  CHILD_PROFILE_EVENT,
+  getAgeGroupLabel,
+  getGenderLabel,
+  getLocalChildProfile,
+  saveLocalChildProfile,
+  type ChildProfile,
+} from "@/lib/listing-features";
 import {
   getPushUiState,
   subscribeToPush,
@@ -213,6 +227,122 @@ export function ProfileView() {
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [profileError, setProfileError] = useState<string | null>(null);
 
+  const { count: favoritesCount } = useFavorites();
+  const [childProfile, setChildProfile] = useState<ChildProfile | null>(null);
+  const [isChildModalOpen, setIsChildModalOpen] = useState(false);
+  const [isRadarModalOpen, setIsRadarModalOpen] = useState(false);
+  const [radarsCount, setRadarsCount] = useState(0);
+
+  useEffect(() => {
+    setChildProfile(getLocalChildProfile());
+    function onChildChanged(e: Event) {
+      setChildProfile((e as CustomEvent<ChildProfile | null>).detail ?? null);
+    }
+    window.addEventListener(CHILD_PROFILE_EVENT, onChildChanged);
+
+    const visitorId = getOrCreateVisitorId();
+    fetch(`/api/radars?visitor_id=${encodeURIComponent(visitorId)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (Array.isArray(json?.radars)) setRadarsCount(json.radars.length);
+      })
+      .catch(() => {});
+
+    return () => window.removeEventListener(CHILD_PROFILE_EVENT, onChildChanged);
+  }, []);
+
+  const childSummary = childProfile
+    ? [
+        childProfile.name || null,
+        getAgeGroupLabel(childProfile.ageGroup, true),
+        getGenderLabel(childProfile.gender),
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : "Настроить подбор по возрасту";
+
+  const quickFeatureCards = (
+    <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.03)] divide-y divide-[#f0f4fa]">
+      <button
+        type="button"
+        onClick={() => setIsChildModalOpen(true)}
+        className="w-full px-[18px] py-[13px] flex items-center justify-between gap-[12px] hover:bg-[#f7faff] transition-colors text-left"
+      >
+        <div className="flex items-center gap-[12px] min-w-0">
+          <div className="size-[36px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+            <Baby className="size-[18px]" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[16px] font-medium text-[#323232] truncate">
+              Профиль малыша
+            </p>
+            <p className="text-[13.5px] text-[#8a94a6] truncate">
+              {childSummary}
+            </p>
+          </div>
+        </div>
+        <ChevronRight className="size-[16px] text-[#8a94a6] shrink-0" />
+      </button>
+
+      <Link
+        href="/favorites"
+        className="px-[18px] py-[13px] flex items-center justify-between gap-[12px] hover:bg-[#f7faff] transition-colors"
+      >
+        <div className="flex items-center gap-[12px] min-w-0">
+          <div className="size-[36px] rounded-full bg-[#ffe8ed] text-[#e11d48] flex items-center justify-center shrink-0">
+            <Heart className="size-[17px]" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[16px] font-medium text-[#323232] truncate">
+              Избранное
+            </p>
+            <p className="text-[13.5px] text-[#8a94a6] truncate">
+              Отправить подборку мужу / бабушке
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-[6px] shrink-0">
+          {favoritesCount > 0 && (
+            <span className="px-[8px] py-[2px] rounded-full bg-[#ffe8ed] text-[#e11d48] text-[12px] font-semibold">
+              {favoritesCount}
+            </span>
+          )}
+          <ChevronRight className="size-[16px] text-[#8a94a6]" />
+        </div>
+      </Link>
+
+      <button
+        type="button"
+        onClick={() => setIsRadarModalOpen(true)}
+        className="w-full px-[18px] py-[13px] flex items-center justify-between gap-[12px] hover:bg-[#f7faff] transition-colors text-left"
+      >
+        <div className="flex items-center gap-[12px] min-w-0">
+          <div className="size-[36px] rounded-full bg-[#e8f8ee] text-[#15803d] flex items-center justify-center shrink-0">
+            <BellRing className="size-[17px]" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[16px] font-medium text-[#323232] truncate">
+              Радар товаров
+            </p>
+            <p className="text-[13.5px] text-[#8a94a6] truncate">
+              {radarsCount > 0
+                ? `Активных подписок: ${radarsCount}`
+                : "Уведомление, когда появится нужное"}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-[6px] shrink-0">
+          {radarsCount > 0 && (
+            <span className="px-[8px] py-[2px] rounded-full bg-[#e8f8ee] text-[#15803d] text-[12px] font-semibold">
+              {radarsCount}
+            </span>
+          )}
+          <ChevronRight className="size-[16px] text-[#8a94a6]" />
+        </div>
+      </button>
+    </div>
+  );
+
   async function handleInstallApp() {
     setInstallHint((prev) => !prev);
   }
@@ -231,6 +361,10 @@ export function ProfileView() {
             setCity(json.profile.city ?? "");
             setInstagramUrl(json.profile.instagram_url ?? "");
             setAvatarUrl(json.profile.avatar_url ?? null);
+            if (json.profile.child_profile) {
+              saveLocalChildProfile(json.profile.child_profile);
+              setChildProfile(json.profile.child_profile);
+            }
             return;
           }
         }
@@ -560,7 +694,7 @@ export function ProfileView() {
             )}
           </div>
 
-          <div className="hidden md:block">
+          <div className="hidden md:block space-y-[16px]">
             <PushSettingsCard
               segment={
                 profile.plan === "pro" || profile.plan === "max"
@@ -568,6 +702,7 @@ export function ProfileView() {
                   : "parent"
               }
             />
+            {quickFeatureCards}
           </div>
           </div>
 
@@ -664,7 +799,8 @@ export function ProfileView() {
               )}
             </motion.button>
 
-            <div className="md:hidden">
+            <div className="md:hidden space-y-[14px]">
+              {quickFeatureCards}
               <PushSettingsCard
                 segment={
                   profile.plan === "pro" || profile.plan === "max"
@@ -748,10 +884,25 @@ export function ProfileView() {
 
       {!isLoading && !profile && (
         <div className="mt-[18px] space-y-[18px] max-w-[440px] mx-auto">
+          {quickFeatureCards}
           <PushSettingsCard segment="parent" />
           <LegalLinksSection />
         </div>
       )}
+
+      <ChildProfileModal
+        isOpen={isChildModalOpen}
+        initialProfile={childProfile}
+        onClose={() => setIsChildModalOpen(false)}
+        onSaved={(next) => setChildProfile(next)}
+      />
+
+      <ProductRadarModal
+        isOpen={isRadarModalOpen}
+        onClose={() => setIsRadarModalOpen(false)}
+        defaultAgeGroup={childProfile?.ageGroup ?? null}
+        onRadarsChanged={setRadarsCount}
+      />
     </div>
   );
 }

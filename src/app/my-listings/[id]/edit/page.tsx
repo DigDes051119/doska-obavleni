@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import { convertToWebp } from "@/lib/image/toWebp";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
+import { ListingAttributesPicker } from "@/components/my-listings/ListingAttributesPicker";
+import type { AgeGroupId, ChildGender } from "@/lib/listing-features";
 import type {
   Category,
   ListingType,
@@ -52,6 +54,9 @@ export default function EditListingPage({
   const [contactType, setContactType] = useState<"phone" | "whatsapp">("whatsapp");
   const [description, setDescription] = useState("");
   const [homeVisit, setHomeVisit] = useState(false);
+  const [ageGroup, setAgeGroup] = useState<AgeGroupId | null>(null);
+  const [gender, setGender] = useState<ChildGender>("any");
+  const [trustTags, setTrustTags] = useState<string[]>([]);
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -82,6 +87,15 @@ export default function EditListingPage({
         setContactType(listing.contact_type === "phone" ? "phone" : "whatsapp");
         setDescription(listing.description ?? "");
         setHomeVisit(Boolean(listing.home_visit));
+        setAgeGroup((listing.age_group as AgeGroupId) ?? null);
+        setGender(
+          listing.gender === "boy" || listing.gender === "girl"
+            ? listing.gender
+            : "any"
+        );
+        setTrustTags(
+          Array.isArray(listing.trust_tags) ? listing.trust_tags : []
+        );
         setImages(Array.isArray(listing.images) ? listing.images : []);
         if (listing.category_id) {
           setCategoryId(Number(listing.category_id));
@@ -168,6 +182,9 @@ export default function EditListingPage({
           contact_phone: contactPhone.trim() || null,
           contact_type: contactType,
           home_visit: type === "service" ? homeVisit : false,
+          age_group: ageGroup,
+          gender,
+          trust_tags: type === "ad" ? trustTags : [],
           images: images.filter((u) => u.startsWith("http")),
         }),
       });
@@ -362,6 +379,16 @@ export default function EditListingPage({
               className="w-full rounded-[16px] bg-[#f4f7fc] p-[14px] text-[16px] text-[#323232] outline-none resize-none"
             />
           </div>
+
+          <ListingAttributesPicker
+            type={type}
+            ageGroup={ageGroup}
+            onAgeGroupChange={setAgeGroup}
+            gender={gender}
+            onGenderChange={setGender}
+            trustTags={trustTags}
+            onTrustTagsChange={setTrustTags}
+          />
 
           {type === "service" && (
             <label className="flex items-center justify-between px-[14px] py-[12px] rounded-[16px] bg-[#f4f7fc] cursor-pointer">

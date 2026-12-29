@@ -56,6 +56,36 @@ const avatarUrlSchema = z
     }
   }, "Недопустимый источник аватара");
 
+export const ageGroupSchema = z.enum([
+  "0-3m",
+  "3-6m",
+  "6-12m",
+  "1-2y",
+  "2-4y",
+  "4-7y",
+  "7-14y",
+  "all",
+]);
+
+export const genderSchema = z.enum(["any", "boy", "girl"]);
+
+export const trustTagSchema = z.enum([
+  "new_with_tag",
+  "like_new",
+  "no_stains",
+  "hypo_washed",
+  "pet_smoke_free",
+  "bundle_deal",
+  "barter_ok",
+]);
+
+export const childProfileSchema = z.object({
+  name: z.string().trim().max(40).nullable().optional(),
+  ageGroup: z.enum(["0-3m", "3-6m", "6-12m", "1-2y", "2-4y", "4-7y", "7-14y"]),
+  gender: genderSchema.default("any"),
+  heightCm: z.number().min(40).max(180).nullable().optional(),
+});
+
 export const createListingSchema = z.object({
   type: listingTypeSchema,
   category_id: z.number().int().positive("Выберите категорию"),
@@ -84,6 +114,9 @@ export const createListingSchema = z.object({
     .default([]),
   status: listingStatusSchema.default("active"),
   home_visit: z.boolean().optional().default(false),
+  age_group: ageGroupSchema.nullable().optional(),
+  gender: genderSchema.optional().default("any"),
+  trust_tags: z.array(trustTagSchema).max(7).optional().default([]),
 });
 
 export const updateListingSchema = createListingSchema.partial();
@@ -94,6 +127,9 @@ export const listingsQuerySchema = z.object({
   category_id: z.coerce.number().int().positive().optional(),
   minPrice: z.coerce.number().nonnegative().optional(),
   maxPrice: z.coerce.number().nonnegative().optional(),
+  age_group: ageGroupSchema.optional(),
+  gender: genderSchema.optional(),
+  ids: z.string().trim().max(1500).optional(),
   sort: z.enum(["newest", "price_asc", "price_desc"]).default("newest"),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(20),
@@ -106,4 +142,5 @@ export const updateProfileSchema = z.object({
   instagram_url: z.string().trim().max(160).nullable().optional(),
   address_2gis: z.string().trim().max(250).nullable().optional(),
   avatar_url: avatarUrlSchema.nullable().optional(),
+  child_profile: childProfileSchema.nullable().optional(),
 });

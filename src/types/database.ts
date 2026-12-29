@@ -1,3 +1,5 @@
+import type { ChildProfile } from "@/lib/listing-features";
+
 export type ListingType = "ad" | "service";
 export type ListingStatus = "active" | "archived" | "draft";
 export type UserPlan = "free" | "pro" | "max";
@@ -11,6 +13,7 @@ export interface Profile {
   city: string | null;
   instagram_url?: string | null;
   address_2gis?: string | null;
+  child_profile?: ChildProfile | null;
   plan?: UserPlan;
   is_banned?: boolean;
   ban_reason?: string | null;
@@ -43,6 +46,9 @@ export interface Listing {
   images: string[];
   status: ListingStatus;
   home_visit?: boolean;
+  age_group?: string | null;
+  gender?: "any" | "boy" | "girl";
+  trust_tags?: string[];
   views_count?: number;
   contact_clicks?: number;
   created_at: string;

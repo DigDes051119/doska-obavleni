@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import { convertToWebp } from "@/lib/image/toWebp";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
+import { ListingAttributesPicker } from "@/components/my-listings/ListingAttributesPicker";
+import type { AgeGroupId, ChildGender } from "@/lib/listing-features";
 import type {
   Category,
   ListingStatus,
@@ -47,6 +49,9 @@ export default function NewListingPage() {
   const [contactType, setContactType] = useState<"phone" | "whatsapp">("whatsapp");
   const [description, setDescription] = useState("");
   const [homeVisit, setHomeVisit] = useState(false);
+  const [ageGroup, setAgeGroup] = useState<AgeGroupId | null>(null);
+  const [gender, setGender] = useState<ChildGender>("any");
+  const [trustTags, setTrustTags] = useState<string[]>([]);
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -137,6 +142,9 @@ export default function NewListingPage() {
         images: images.filter((u) => u.startsWith("http")),
         status,
         home_visit: type === "service" ? homeVisit : false,
+        age_group: ageGroup,
+        gender,
+        trust_tags: type === "ad" ? trustTags : [],
       };
 
       const res = await fetch("/api/listings", {
@@ -391,6 +399,16 @@ export default function NewListingPage() {
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Подробное описание..."
             className="w-full p-[16px] rounded-[16px] bg-[#f4f7fc] text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30 resize-none"
+          />
+
+          <ListingAttributesPicker
+            type={type}
+            ageGroup={ageGroup}
+            onAgeGroupChange={setAgeGroup}
+            gender={gender}
+            onGenderChange={setGender}
+            trustTags={trustTags}
+            onTrustTagsChange={setTrustTags}
           />
 
           {error && (

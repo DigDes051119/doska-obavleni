@@ -3,10 +3,11 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Archive, Trash2, CheckCircle2, Pencil, Eye, Phone, BarChart3 } from "lucide-react";
+import { Archive, Trash2, CheckCircle2, Pencil, Eye, Phone, BarChart3, Sparkles } from "lucide-react";
 import { UiconEnvelope, UiconPlus } from "@/components/ui/Uicons";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
+import { StoryCardModal } from "@/components/board/StoryCardModal";
 import { createClient } from "@/lib/supabase/client";
 import type { ListingStatus, ListingWithDetails } from "@/types/database";
 
@@ -26,6 +27,7 @@ export function MyListingsView() {
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [limitMessage, setLimitMessage] = useState<string | null>(null);
+  const [storyListing, setStoryListing] = useState<ListingWithDetails | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -267,39 +269,48 @@ export function MyListingsView() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-[6px] md:gap-[8px] pt-[8px] md:pt-[12px] border-t border-[#f0f4fa]">
+            <div className="grid grid-cols-4 gap-[6px] md:gap-[8px] pt-[8px] md:pt-[12px] border-t border-[#f0f4fa]">
               <button
                 type="button"
                 onClick={() => router.push(`/my-listings/${item.id}/edit`)}
-                className="h-[34px] px-[8px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[14px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+                className="h-[34px] px-[6px] rounded-[12px] bg-[#deeaff] text-[#007de4] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
                 <Pencil className="size-[13px] shrink-0" />
                 <span className="truncate">Изменить</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setStoryListing(item)}
+                title="Скачать карточку для Instagram Stories (9:16)"
+                className="h-[34px] px-[6px] rounded-[12px] bg-[#f4f0ff] text-[#6d28d9] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
+              >
+                <Sparkles className="size-[13px] shrink-0" />
+                <span className="truncate">Stories</span>
               </button>
               {item.status !== "active" ? (
                 <button
                   type="button"
                   onClick={() => updateStatus(item.id, "active")}
-                  className="h-[34px] px-[8px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[14px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+                  className="h-[34px] px-[6px] rounded-[12px] bg-[#e8f8ee] text-[#15803d] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
                 >
                   <CheckCircle2 className="size-[13px] shrink-0" />
-                  <span className="truncate">Активировать</span>
+                  <span className="truncate">Актив</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => updateStatus(item.id, "archived")}
-                  className="h-[34px] px-[8px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[14px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+                  className="h-[34px] px-[6px] rounded-[12px] bg-[#f0f4fa] text-[#5e6a7d] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
                 >
                   <Archive className="size-[13px] shrink-0" />
-                  <span className="truncate">В архив</span>
+                  <span className="truncate">Архив</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => deleteListing(item.id)}
                 aria-label="Удалить объявление"
-                className="h-[34px] px-[8px] rounded-[12px] bg-red-50 text-red-500 text-[14px] font-medium flex items-center justify-center gap-[5px] active:scale-95 transition-transform"
+                className="h-[34px] px-[6px] rounded-[12px] bg-red-50 text-red-500 text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
                 <Trash2 className="size-[13px] shrink-0" />
                 <span className="truncate">Удалить</span>
@@ -322,6 +333,11 @@ export function MyListingsView() {
           Добавить
         </motion.button>
       )}
+
+      <StoryCardModal
+        listing={storyListing}
+        onClose={() => setStoryListing(null)}
+      />
 
       <LimitReachedModal
         isOpen={Boolean(limitMessage)}

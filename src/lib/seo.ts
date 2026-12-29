@@ -13,7 +13,7 @@ const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp2aXVzemd1aHRoZWx4d3ZremtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NTIxOTEsImV4cCI6MjExMjMyODE5MX0.ww6eGSgYxuYhxh0Z385lfC-3eI6STMcVSXaWMumvJmY";
 
 export const PUBLIC_LISTING_SELECT = `
-  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, views_count, contact_clicks, created_at, updated_at,
+  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, age_group, gender, trust_tags, views_count, contact_clicks, created_at, updated_at,
   category:categories(id, slug, name, icon),
   author:profiles(id, full_name, avatar_url, city, instagram_url, address_2gis, plan)
 `;
@@ -224,6 +224,11 @@ export function normalizePublicListing(row: Record<string, any>): ListingWithDet
     images: Array.isArray(row.images) ? row.images : [],
     status: row.status ?? "active",
     home_visit: Boolean(row.home_visit),
+    age_group: typeof row.age_group === "string" ? row.age_group : null,
+    gender: row.gender === "boy" || row.gender === "girl" ? row.gender : "any",
+    trust_tags: Array.isArray(row.trust_tags)
+      ? row.trust_tags.filter((t): t is string => typeof t === "string")
+      : [],
     views_count: Number(row.views_count ?? 0),
     contact_clicks: Number(row.contact_clicks ?? 0),
     created_at: String(row.created_at ?? ""),

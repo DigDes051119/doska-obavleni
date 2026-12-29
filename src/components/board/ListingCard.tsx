@@ -2,7 +2,14 @@
 
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Heart } from "lucide-react";
 import { APPLE_SPRING, APPLE_SNAPPY } from "@/lib/motion";
+import { useFavorites } from "@/lib/favorites";
+import {
+  HIGH_SIGNAL_TRUST_TAGS,
+  getAgeGroupLabel,
+  getTrustTagLabel,
+} from "@/lib/listing-features";
 import type { ListingWithDetails } from "@/types/database";
 
 interface ListingCardProps {
@@ -21,6 +28,17 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
   const [swipeDir, setSwipeDir] = useState(1);
   const pointerStartX = useRef<number | null>(null);
   const didSwipe = useRef(false);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const fav = isFavorite(listing.id);
+
+  const highSignalTag = (listing.trust_tags ?? []).find((t) =>
+    HIGH_SIGNAL_TRUST_TAGS.includes(t as (typeof HIGH_SIGNAL_TRUST_TAGS)[number])
+  );
+  const microLabel = highSignalTag
+    ? getTrustTagLabel(highSignalTag, true)
+    : listing.age_group && listing.age_group !== "all"
+      ? getAgeGroupLabel(listing.age_group, true)
+      : null;
 
   const images =
     listing.images && listing.images.length > 0
@@ -138,11 +156,44 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
       <div className="px-[8px] pt-[10px] pb-[12px] md:px-[12px] md:pt-[14px] md:pb-[16px] flex flex-col gap-[10px] md:gap-[12px] flex-1">
         {listing.type === "ad" ? (
           <div className="flex flex-col items-start gap-[6px] md:gap-[8px]">
-            {listing.category && (
-              <span className="border border-[#007de4] rounded-[24px] px-[6px] py-[2px] md:px-[10px] md:py-[4px] text-[13px] leading-[1.1] text-[#007de4] truncate max-w-full">
-                {listing.category.name}
-              </span>
-            )}
+            <div className="w-full flex items-center justify-between gap-[6px]">
+              <div className="flex items-center gap-[4px] min-w-0 flex-wrap">
+                {listing.category && (
+                  <span className="border border-[#007de4] rounded-[24px] px-[6px] py-[2px] md:px-[10px] md:py-[4px] text-[13px] leading-[1.1] text-[#007de4] truncate max-w-full">
+                    {listing.category.name}
+                  </span>
+                )}
+                {microLabel && (
+                  <span
+                    className={`rounded-[24px] px-[6px] py-[2px] md:px-[8px] md:py-[3px] text-[11px] font-medium leading-[1.1] whitespace-nowrap ${
+                      highSignalTag
+                        ? "bg-[#e8f8ee] text-[#15803d]"
+                        : "bg-[#f0f4fa] text-[#5e6a7d]"
+                    }`}
+                  >
+                    {microLabel}
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                aria-label={fav ? "Убрать из избранного" : "В избранное"}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleFavorite(listing.id);
+                }}
+                className={`size-[30px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                  fav
+                    ? "bg-[#ffe8ed] text-[#e11d48]"
+                    : "bg-[#f4f7fc] text-[#8a94a6] hover:text-[#e11d48]"
+                }`}
+              >
+                <Heart
+                  className={`size-[15px] ${fav ? "fill-current" : ""}`}
+                  strokeWidth={2}
+                />
+              </button>
+            </div>
             <div className="flex items-baseline gap-[3px] min-w-0 w-full">
               <span className="text-[20px] font-medium leading-none text-[#323232] tracking-[-0.02em] truncate">
                 {formatPrice(listing.price)}
@@ -162,10 +213,28 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
             </div>
           </div>
         ) : (
-          <div className="flex items-center justify-between gap-[4px]">
+          <div className="flex items-center justify-between gap-[6px]">
             <h3 className="text-[17px] font-medium leading-[1.15] text-[#323232] truncate">
               {listing.title}
             </h3>
+            <button
+              type="button"
+              aria-label={fav ? "Убрать из избранного" : "В избранное"}
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleFavorite(listing.id);
+              }}
+              className={`size-[30px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                fav
+                  ? "bg-[#ffe8ed] text-[#e11d48]"
+                  : "bg-[#f4f7fc] text-[#8a94a6] hover:text-[#e11d48]"
+              }`}
+            >
+              <Heart
+                className={`size-[15px] ${fav ? "fill-current" : ""}`}
+                strokeWidth={2}
+              />
+            </button>
           </div>
         )}
 

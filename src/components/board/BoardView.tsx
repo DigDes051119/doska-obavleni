@@ -4,12 +4,23 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, Baby, BellRing, SlidersHorizontal } from "lucide-react";
 import { TopHeader } from "./TopHeader";
 import { ListingCard } from "./ListingCard";
+import { ChildProfileModal } from "./ChildProfileModal";
+import { ProductRadarModal } from "./ProductRadarModal";
 import { BoardSkeleton } from "@/components/ui/Skeletons";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { SEO_CATEGORIES } from "@/lib/seo";
+import { useFavorites } from "@/lib/favorites";
+import {
+  CHILD_PROFILE_EVENT,
+  getAgeGroupLabel,
+  getLocalChildProfile,
+  matchesChildProfile,
+  saveLocalChildProfile,
+  type ChildProfile,
+} from "@/lib/listing-features";
 import type { Category, ListingType, ListingWithDetails } from "@/types/database";
 
 interface BoardViewProps {
@@ -31,6 +42,38 @@ export function BoardView({
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const [sortOrder, setSortOrder] = useState<"newest" | "price_asc" | "price_desc">("newest");
+
+  const { count: favoritesCount } = useFavorites();
+  const [childProfile, setChildProfile] = useState<ChildProfile | null>(null);
+  const [isChildFilterActive, setIsChildFilterActive] = useState(false);
+  const [isChildModalOpen, setIsChildModalOpen] = useState(false);
+  const [isRadarModalOpen, setIsRadarModalOpen] = useState(false);
+
+  useEffect(() => {
+    const local = getLocalChildProfile();
+    if (local) setChildProfile(local);
+
+    function onChildChanged(e: Event) {
+      const detail = (e as CustomEvent<ChildProfile | null>).detail;
+      setChildProfile(detail ?? null);
+      if (!detail) setIsChildFilterActive(false);
+    }
+    window.addEventListener(CHILD_PROFILE_EVENT, onChildChanged);
+
+    // Sync from server profile if signed in and no local profile yet
+    fetch("/api/profile")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        const serverChild = json?.profile?.child_profile as ChildProfile | null | undefined;
+        if (serverChild && !getLocalChildProfile()) {
+          saveLocalChildProfile(serverChild);
+          setChildProfile(serverChild);
+        }
+      })
+      .catch(() => {});
+
+    return () => window.removeEventListener(CHILD_PROFILE_EVENT, onChildChanged);
+  }, []);
 
   const hasInitialListings = Boolean(initialListings && initialListings.length > 0);
   const hasInitialCategories = Boolean(
@@ -114,6 +157,9 @@ export function BoardView({
     return listings.filter((item) => {
       if (item.type !== activeType) return false;
       if (selectedCategoryId && item.category_id !== selectedCategoryId) return false;
+      if (isChildFilterActive && childProfile && !matchesChildProfile(item, childProfile)) {
+        return false;
+      }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         return (
@@ -123,7 +169,7 @@ export function BoardView({
       }
       return true;
     });
-  }, [listings, activeType, selectedCategoryId, searchQuery]);
+  }, [listings, activeType, selectedCategoryId, searchQuery, isChildFilterActive, childProfile]);
 
   return (
     <div className="h-dvh overflow-hidden">
@@ -138,7 +184,8 @@ export function BoardView({
         isSearchOpen={isSearchOpen}
         onToggleSearch={() => setIsSearchOpen((prev) => !prev)}
         onOpenFilter={() => setIsFilterOpen(true)}
-        hasActiveFilters={selectedCategoryId !== null || sortOrder !== "newest"}
+        hasActiveFilters={selectedCategoryId !== null || sortOrder !== "newest" || isChildFilterActive}
+        favoritesCount={favoritesCount}
       />
 
       {/* Fixed Horizontal Category Pills under TopHeader (for both Ads and Services) */}
@@ -147,6 +194,55 @@ export function BoardView({
         className="fixed top-[72px] left-1/2 -translate-x-1/2 w-full max-w-[430px] md:top-[154px] md:left-0 md:right-0 md:translate-x-0 md:w-auto md:max-w-none z-20 bg-[#e9f0fb] pt-[6px] md:pt-[8px] pb-[10px] md:pb-[12px]"
       >
         <div className="max-w-[1920px] mx-auto px-[19px] md:px-[36px] flex items-center gap-[6px] md:gap-[10px] overflow-x-auto no-scrollbar">
+          {/* Child Profile Smart Filter Pill */}
+          <div className="flex items-center gap-[4px] shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                if (!childProfile) {
+                  setIsChildModalOpen(true);
+                } else {
+                  setIsChildFilterActive((prev) => !prev);
+                }
+              }}
+              className={`px-[12px] py-[6px] md:px-[16px] md:py-[9px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] transition-colors ${
+                isChildFilterActive && childProfile
+                  ? "bg-[#007de4] text-white shadow-[0_2px_10px_rgba(0,125,228,0.28)]"
+                  : "bg-[#deeaff] text-[#007de4] hover:bg-[#cfe2ff]"
+              }`}
+            >
+              <Baby className="size-[15px] shrink-0" />
+              <span>
+                {childProfile
+                  ? `${childProfile.name ? `${childProfile.name} · ` : ""}${getAgeGroupLabel(childProfile.ageGroup, true) ?? "Малыш"}`
+                  : "Для моего малыша"}
+              </span>
+            </button>
+            {childProfile && (
+              <button
+                type="button"
+                onClick={() => setIsChildModalOpen(true)}
+                aria-label="Изменить профиль малыша"
+                title="Изменить профиль малыша"
+                className="size-[32px] md:size-[36px] rounded-full bg-white text-[#007de4] flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
+              >
+                <SlidersHorizontal className="size-[14px]" />
+              </button>
+            )}
+          </div>
+
+          {/* Search Radar Quick Pill (appears when user is searching) */}
+          {searchQuery.trim().length >= 2 && (
+            <button
+              type="button"
+              onClick={() => setIsRadarModalOpen(true)}
+              className="px-[12px] py-[6px] md:px-[16px] md:py-[9px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] bg-[#e8f8ee] text-[#15803d] hover:bg-[#daf3e4] transition-colors"
+            >
+              <BellRing className="size-[14px] shrink-0" />
+              Радар
+            </button>
+          )}
+
           {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
             const isSelected = selectedCategoryId === cat.id;
             return (
@@ -206,10 +302,18 @@ export function BoardView({
                     </p>
                     <p className="text-[14px] text-[#8a94a6]">
                       {activeType === "ad"
-                        ? "Здесь появятся объявления от родителей"
+                        ? "Включите радар — и мы сообщим, как только появится нужное"
                         : "Здесь появятся проверенные услуги"}
                     </p>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsRadarModalOpen(true)}
+                    className="h-[44px] px-[20px] rounded-full bg-[#007de4] text-white text-[14.5px] font-medium inline-flex items-center justify-center gap-[7px] shadow-[0_4px_14px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
+                  >
+                    <BellRing className="size-[16px]" />
+                    Включить радар на этот запрос
+                  </button>
                 </div>
               )}
             </>
@@ -319,10 +423,35 @@ export function BoardView({
                   </div>
                 )}
 
+                <div className="grid grid-cols-2 gap-[8px] pt-[4px]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsFilterOpen(false);
+                      setIsChildModalOpen(true);
+                    }}
+                    className="h-[44px] rounded-full bg-[#deeaff] text-[#007de4] text-[14px] font-medium flex items-center justify-center gap-[6px]"
+                  >
+                    <Baby className="size-[16px]" />
+                    Профиль малыша
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsFilterOpen(false);
+                      setIsRadarModalOpen(true);
+                    }}
+                    className="h-[44px] rounded-full bg-[#e8f8ee] text-[#15803d] text-[14px] font-medium flex items-center justify-center gap-[6px]"
+                  >
+                    <BellRing className="size-[15px]" />
+                    Радар товара
+                  </button>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setIsFilterOpen(false)}
-                  className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[16px] font-medium mt-[8px]"
+                  className="w-full h-[46px] rounded-full bg-[#007de4] text-white text-[16px] font-medium mt-[4px]"
                 >
                   Применить
                 </button>
@@ -333,6 +462,25 @@ export function BoardView({
           </AnimatePresence>,
           document.body
         )}
+
+      <ChildProfileModal
+        isOpen={isChildModalOpen}
+        initialProfile={childProfile}
+        onClose={() => setIsChildModalOpen(false)}
+        onSaved={(profile) => {
+          setChildProfile(profile);
+          setIsChildFilterActive(Boolean(profile));
+        }}
+      />
+
+      <ProductRadarModal
+        isOpen={isRadarModalOpen}
+        onClose={() => setIsRadarModalOpen(false)}
+        defaultQuery={searchQuery.trim()}
+        defaultType={activeType}
+        defaultCategoryId={selectedCategoryId}
+        defaultAgeGroup={childProfile?.ageGroup ?? null}
+      />
 
       {!hideBottomNav && <BottomNav activeTab="board" />}
     </div>

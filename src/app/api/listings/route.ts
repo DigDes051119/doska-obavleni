@@ -1,14 +1,100 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { createListingSchema, listingsQuerySchema } from "@/lib/validations/listing";
+import { createListingSchema, listingsQuerySchema, uuidSchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 import { getPlanConfig } from "@/lib/plans";
+import { ADMIN_DB_SECRET } from "@/lib/admin";
+import { SITE_URL } from "@/lib/seo";
+import { isWebPushConfigured, sendWebPushNotification } from "@/lib/funnel/webpush";
+import {
+  isResendConfigured,
+  isTelegramConfigured,
+  sendResendEmail,
+  sendTelegramMessage,
+} from "@/lib/funnel/senders";
 
 const PUBLIC_LISTING_SELECT = `
-  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, views_count, contact_clicks, created_at, updated_at,
+  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, age_group, gender, trust_tags, views_count, contact_clicks, created_at, updated_at,
   category:categories(id, slug, name, icon),
   author:profiles(id, full_name, avatar_url, city, instagram_url, address_2gis, plan)
 `;
+
+interface RadarMatchRow {
+  radar_id: string;
+  query: string;
+  notify_push: boolean;
+  notify_email: string | null;
+  push_target: { endpoint: string; p256dh: string; auth: string } | null;
+  telegram_chat_id: number | null;
+}
+
+async function dispatchRadarNotifications(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  listing: { id: string; title: string; price: number | null; currency: string; location: string | null }
+) {
+  try {
+    const { data, error } = await supabase.rpc("radar_find_matches_for_listing", {
+      p_secret: ADMIN_DB_SECRET,
+      p_listing_id: listing.id,
+    });
+    if (error || !Array.isArray(data) || data.length === 0) return;
+
+    const matches = data as RadarMatchRow[];
+    const priceLabel =
+      listing.price !== null && listing.price !== undefined
+        ? ` · ${new Intl.NumberFormat("ru-RU").format(listing.price)} ${listing.currency === "USD" ? "$" : "сом"}`
+        : "";
+    const detailUrl = `${SITE_URL}/listings/${listing.id}`;
+
+    await Promise.allSettled(
+      matches.map(async (match) => {
+        const tasks: Promise<unknown>[] = [];
+        const bodyText = `${listing.title}${priceLabel}${listing.location ? ` (${listing.location})` : ""}`;
+
+        if (match.notify_push && match.push_target && isWebPushConfigured()) {
+          tasks.push(
+            sendWebPushNotification(match.push_target, {
+              title: `Радар Kido Desk: «${match.query}»`,
+              body: bodyText,
+              url: detailUrl,
+              tag: `kido-radar-${match.radar_id}-${listing.id}`,
+            }).then(async (res) => {
+              if (res.expired && match.push_target) {
+                await supabase.rpc("admin_deactivate_push", {
+                  p_secret: ADMIN_DB_SECRET,
+                  p_endpoint: match.push_target.endpoint,
+                });
+              }
+            })
+          );
+        }
+
+        if (match.telegram_chat_id && isTelegramConfigured()) {
+          tasks.push(
+            sendTelegramMessage({
+              chatId: match.telegram_chat_id,
+              text: `<b>Радар Kido Desk: нашлось по запросу «${match.query}»</b>\n${bodyText}\n<a href="${detailUrl}">Открыть объявление →</a>`,
+            })
+          );
+        }
+
+        if (match.notify_email && isResendConfigured()) {
+          tasks.push(
+            sendResendEmail({
+              to: match.notify_email,
+              subject: `Радар Kido Desk: нашлось по запросу «${match.query}»`,
+              html: `<div style="font-family:sans-serif;padding:24px;background:#e9f0fb"><div style="max-width:480px;margin:0 auto;background:#fff;border-radius:24px;padding:24px"><div style="color:#007de4;font-weight:700;font-size:12px;margin-bottom:8px">KIDO DESK · РАДАР ТОВАРА</div><h2 style="margin:0 0 8px;color:#323232">Нашлось по запросу «${match.query}»</h2><p style="color:#4a5568;margin:0 0 18px">${bodyText}</p><a href="${detailUrl}" style="display:inline-block;background:#007de4;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Открыть объявление</a></div></div>`,
+            })
+          );
+        }
+
+        await Promise.allSettled(tasks);
+      })
+    );
+  } catch (err) {
+    console.error("[dispatchRadarNotifications] error:", err);
+  }
+}
 
 export async function GET(request: NextRequest) {
   const rawParams = Object.fromEntries(request.nextUrl.searchParams.entries());
@@ -18,7 +104,7 @@ export async function GET(request: NextRequest) {
     return badRequest("Некорректные параметры запроса", parsed.error.flatten());
   }
 
-  const { type, q, category_id, minPrice, maxPrice, sort, page, limit } = parsed.data;
+  const { type, q, category_id, minPrice, maxPrice, age_group, gender, ids, sort, page, limit } = parsed.data;
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 
@@ -29,8 +115,29 @@ export async function GET(request: NextRequest) {
     .select(PUBLIC_LISTING_SELECT, { count: "exact" })
     .eq("status", "active");
 
+  if (ids) {
+    const validIds = ids
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s) => uuidSchema.safeParse(s).success)
+      .slice(0, 30);
+    if (validIds.length === 0) {
+      return ok({
+        listings: [],
+        pagination: { page: 1, limit, total: 0, totalPages: 0 },
+      });
+    }
+    query = query.in("id", validIds);
+  }
+
   if (type) query = query.eq("type", type);
   if (category_id) query = query.eq("category_id", category_id);
+  if (age_group) {
+    query = query.or(`age_group.eq.${age_group},age_group.eq.all`);
+  }
+  if (gender && gender !== "any") {
+    query = query.or(`gender.eq.${gender},gender.eq.any`);
+  }
   if (minPrice !== undefined) query = query.gte("price", minPrice);
   if (maxPrice !== undefined) query = query.lte("price", maxPrice);
   if (q) {
@@ -214,6 +321,16 @@ export async function POST(request: NextRequest) {
   if (error) {
     console.error("[POST /api/listings] insert error:", error);
     return serverError("Не удалось создать объявление");
+  }
+
+  if (data.status === "active") {
+    await dispatchRadarNotifications(supabase, {
+      id: data.id,
+      title: data.title,
+      price: data.price,
+      currency: data.currency,
+      location: data.location,
+    });
   }
 
   return ok({ listing: data }, 201);

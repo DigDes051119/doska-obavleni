@@ -16,8 +16,19 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Heart,
+  Sparkles,
+  Check,
+  Baby,
 } from "lucide-react";
 import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
+import { StoryCardModal } from "@/components/board/StoryCardModal";
+import { useFavorites } from "@/lib/favorites";
+import {
+  getAgeGroupLabel,
+  getGenderLabel,
+  getTrustTagLabel,
+} from "@/lib/listing-features";
 import { getPlanConfig } from "@/lib/plans";
 import type { ListingWithDetails } from "@/types/database";
 
@@ -46,6 +57,15 @@ export function ListingDetailClient({
   const [activeImage, setActiveImage] = useState(0);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [isStoryOpen, setIsStoryOpen] = useState(false);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const fav = isFavorite(listing.id);
+
+  const ageLabel = getAgeGroupLabel(listing.age_group, true);
+  const genderLabel = getGenderLabel(listing.gender);
+  const trustTags = (listing.trust_tags ?? [])
+    .map((id) => ({ id, label: getTrustTagLabel(id) }))
+    .filter((t): t is { id: string; label: string } => Boolean(t.label));
 
   const images =
     listing.images && listing.images.length > 0
@@ -126,6 +146,38 @@ export function ListingDetailClient({
           >
             <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
           </motion.button>
+
+          <div className="flex items-center gap-[8px]">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              onClick={() => setIsStoryOpen(true)}
+              aria-label="Карточка для Stories"
+              title="Создать карточку для Instagram Stories (9:16)"
+              className="h-[45px] px-[14px] rounded-full bg-white flex items-center gap-[6px] text-[#007de4] text-[14px] font-medium shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors"
+            >
+              <Sparkles className="size-[17px]" strokeWidth={2} />
+              <span className="hidden sm:inline">Stories</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.92 }}
+              onClick={() => toggleFavorite(listing.id)}
+              aria-label={fav ? "Убрать из избранного" : "Добавить в избранное"}
+              title={fav ? "В избранном" : "Сохранить в избранное"}
+              className={`size-[45px] rounded-full flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] transition-colors ${
+                fav
+                  ? "bg-[#ffe8ed] text-[#e11d48]"
+                  : "bg-white text-[#323232] hover:bg-[#f4f8ff]"
+              }`}
+            >
+              <Heart
+                className={`size-[20px] ${fav ? "fill-current" : ""}`}
+                strokeWidth={1.85}
+              />
+            </motion.button>
+          </div>
         </div>
       </header>
 
@@ -245,6 +297,41 @@ export function ListingDetailClient({
           {listing.type === "service" && listing.home_visit && (
             <div className="inline-flex items-center gap-[5px] px-[10px] py-[4px] rounded-full bg-[#e8f8ee] text-[#15803d] text-[13px] font-medium">
               Возможен выезд на дом
+            </div>
+          )}
+
+          {(ageLabel || genderLabel) && (
+            <div className="flex flex-wrap items-center gap-[6px]">
+              {ageLabel && (
+                <span className="inline-flex items-center gap-[5px] px-[10px] py-[4px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
+                  <Baby className="size-[14px]" />
+                  {ageLabel}
+                </span>
+              )}
+              {genderLabel && (
+                <span className="inline-flex items-center px-[10px] py-[4px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-medium">
+                  {genderLabel}
+                </span>
+              )}
+            </div>
+          )}
+
+          {trustTags.length > 0 && (
+            <div className="bg-[#f4fbf6] border border-[#d6f0de] rounded-[18px] p-[12px] space-y-[8px]">
+              <p className="text-[12.5px] font-semibold text-[#15803d] uppercase tracking-wider">
+                Чек-лист состояния и доверия
+              </p>
+              <div className="flex flex-wrap gap-[6px]">
+                {trustTags.map((tag) => (
+                  <span
+                    key={tag.id}
+                    className="inline-flex items-center gap-[4px] px-[10px] py-[5px] rounded-full bg-white text-[#15803d] text-[13px] font-medium shadow-[0_1px_4px_rgba(21,128,61,0.08)]"
+                  >
+                    <Check className="size-[13px]" strokeWidth={2.6} />
+                    {tag.label}
+                  </span>
+                ))}
+              </div>
             </div>
           )}
 
@@ -430,6 +517,11 @@ export function ListingDetailClient({
         )}
         </div>
       </main>
+
+      <StoryCardModal
+        listing={isStoryOpen ? listing : null}
+        onClose={() => setIsStoryOpen(false)}
+      />
 
       <AuthPromptModal
         isOpen={isAuthModalOpen}

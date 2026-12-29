@@ -4,7 +4,7 @@ import { updateProfileSchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 
 const PROFILE_COLS =
-  "id, full_name, avatar_url, phone, city, instagram_url, address_2gis, plan, is_banned, ban_reason, banned_at, created_at, updated_at";
+  "id, full_name, avatar_url, phone, city, instagram_url, address_2gis, child_profile, plan, is_banned, ban_reason, banned_at, created_at, updated_at";
 
 export async function GET() {
   const supabase = await createClient();

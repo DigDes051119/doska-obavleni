@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import { convertToWebp } from "@/lib/image/toWebp";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
+import { ListingAttributesPicker } from "@/components/my-listings/ListingAttributesPicker";
+import type { AgeGroupId, ChildGender } from "@/lib/listing-features";
 import type { Category, ListingStatus, ListingType, ListingWithDetails } from "@/types/database";
 
 interface AddListingModalProps {
@@ -47,6 +49,9 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
   const [contactPhone, setContactPhone] = useState("");
   const [contactType, setContactType] = useState<"phone" | "whatsapp">("whatsapp");
   const [description, setDescription] = useState("");
+  const [ageGroup, setAgeGroup] = useState<AgeGroupId | null>(null);
+  const [gender, setGender] = useState<ChildGender>("any");
+  const [trustTags, setTrustTags] = useState<string[]>([]);
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -136,6 +141,9 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
         contact_type: contactType,
         images: images.filter((u) => u.startsWith("http")),
         status,
+        age_group: ageGroup,
+        gender,
+        trust_tags: type === "ad" ? trustTags : [],
       };
 
       const res = await fetch("/api/listings", {
@@ -182,6 +190,9 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
     setContactPhone("");
     setContactType("whatsapp");
     setDescription("");
+    setAgeGroup(null);
+    setGender("any");
+    setTrustTags([]);
     setImages([]);
     setError(null);
     onClose();
@@ -428,6 +439,16 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                   className="w-full p-[16px] rounded-[16px] bg-[#f4f7fc] text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30 resize-none"
                 />
               </div>
+
+              <ListingAttributesPicker
+                type={type}
+                ageGroup={ageGroup}
+                onAgeGroupChange={setAgeGroup}
+                gender={gender}
+                onGenderChange={setGender}
+                trustTags={trustTags}
+                onTrustTagsChange={setTrustTags}
+              />
 
               {error && (
                 <p className="text-[14px] text-red-500 px-[4px]">{error}</p>
