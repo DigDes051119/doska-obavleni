@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Sparkles, Loader2, Check } from "lucide-react";
+import { UiconCheck, UiconSparkles, UiconSpinner } from "@/components/ui/Uicons";
 import { prepareAiImageBase64 } from "@/lib/image/toAiJpeg";
 import type { AiListingSuggestion } from "@/lib/ai/listing-autofill";
 import type { ListingType } from "@/types/database";
@@ -112,17 +112,17 @@ export function AiAutofillButton({
     >
       {isLoading ? (
         <>
-          <Loader2 className="size-[16px] animate-spin shrink-0" />
+          <UiconSpinner className="size-[16px] animate-spin shrink-0" />
           <span>Анализируем фото...</span>
         </>
       ) : justApplied ? (
         <>
-          <Check className="size-[16px] shrink-0" strokeWidth={2.5} />
+          <UiconCheck className="size-[16px] shrink-0" />
           <span>Поля заполнены — проверьте детали</span>
         </>
       ) : (
         <>
-          <Sparkles className="size-[16px] shrink-0" />
+          <UiconSparkles className="size-[16px] shrink-0" />
           <span>Заполнить с ИИ по фото</span>
           {quotaText && (
             <span className="px-[7px] py-[1px] rounded-full bg-white/80 text-[12px] font-semibold text-[#007de4]">

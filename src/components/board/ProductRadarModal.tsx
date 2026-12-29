@@ -4,13 +4,13 @@ import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  X,
-  BellRing,
-  Trash2,
-  Loader2,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
+  UiconBellRing,
+  UiconCheckCircle,
+  UiconCross,
+  UiconSparkles,
+  UiconSpinner,
+  UiconTrash,
+} from "@/components/ui/Uicons";
 import { SEO_CATEGORIES } from "@/lib/seo";
 import { AGE_GROUPS, getAgeGroupLabel } from "@/lib/listing-features";
 import { getOrCreateVisitorId } from "@/lib/favorites";
@@ -234,7 +234,7 @@ export function ProductRadarModal({
             <div className="px-[20px] pt-[12px] md:pt-[20px] pb-[12px] flex items-center justify-between border-b border-[#f0f4fa] shrink-0">
               <div className="flex items-center gap-[10px]">
                 <div className="size-[36px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                  <BellRing className="size-[18px]" />
+                  <UiconBellRing className="size-[18px]" />
                 </div>
                 <div>
                   <h2 className="text-[19px] font-semibold text-[#323232] leading-tight">
@@ -251,7 +251,7 @@ export function ProductRadarModal({
                 aria-label="Закрыть"
                 className="size-[34px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232]"
               >
-                <X className="size-[17px]" />
+                <UiconCross className="size-[18px]" />
               </button>
             </div>
 
@@ -381,7 +381,7 @@ export function ProductRadarModal({
 
                 {successMsg && (
                   <div className="rounded-[16px] bg-[#e8f8ee] text-[#15803d] px-[14px] py-[10px] text-[13.5px] font-medium flex items-center gap-[8px]">
-                    <CheckCircle2 className="size-[17px] shrink-0" />
+                    <UiconCheckCircle className="size-[17px] shrink-0" />
                     <span>{successMsg}</span>
                   </div>
                 )}
@@ -393,9 +393,9 @@ export function ProductRadarModal({
                   className="w-full h-[48px] rounded-full bg-[#007de4] text-white text-[16px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(0,125,228,0.28)] disabled:opacity-60"
                 >
                   {isSubmitting ? (
-                    <Loader2 className="size-[18px] animate-spin" />
+                    <UiconSpinner className="size-[18px] animate-spin" />
                   ) : (
-                    <Sparkles className="size-[17px]" />
+                    <UiconSparkles className="size-[17px]" />
                   )}
                   Запустить радар
                 </motion.button>
@@ -409,7 +409,7 @@ export function ProductRadarModal({
 
                 {isLoading ? (
                   <div className="py-[16px] flex justify-center">
-                    <Loader2 className="size-[20px] text-[#007de4] animate-spin" />
+                    <UiconSpinner className="size-[20px] text-[#007de4] animate-spin" />
                   </div>
                 ) : radars.length === 0 ? (
                   <p className="text-[14px] text-[#8a94a6] py-[6px]">
@@ -466,7 +466,7 @@ export function ProductRadarModal({
                             aria-label="Удалить радар"
                             className="size-[34px] rounded-full bg-white text-[#8a94a6] hover:text-red-500 flex items-center justify-center shrink-0 transition-colors"
                           >
-                            <Trash2 className="size-[15px]" />
+                            <UiconTrash className="size-[16px]" />
                           </button>
                         </div>
                       );

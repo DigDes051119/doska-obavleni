@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Archive, Trash2, CheckCircle2, Pencil, Eye, Phone, BarChart3, Sparkles } from "lucide-react";
-import { UiconEnvelope, UiconPlus } from "@/components/ui/Uicons";
+import { Archive, Trash2, CheckCircle2, Pencil, Eye, Phone, BarChart3 } from "lucide-react";
+import { UiconEnvelope, UiconPlus, UiconSparkles } from "@/components/ui/Uicons";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import { StoryCardModal } from "@/components/board/StoryCardModal";
@@ -284,7 +284,7 @@ export function MyListingsView() {
                 title="Скачать карточку для Instagram Stories (9:16)"
                 className="h-[34px] md:h-[42px] px-[6px] md:px-[10px] rounded-[12px] bg-[#f4f0ff] text-[#6d28d9] text-[13px] font-medium flex items-center justify-center gap-[4px] active:scale-95 transition-transform"
               >
-                <Sparkles className="size-[16px] shrink-0" />
+                <UiconSparkles className="size-[16px] shrink-0" />
                 <span className="truncate">Stories</span>
               </button>
               {item.status !== "active" ? (

@@ -18,9 +18,6 @@ import {
   Bell,
   Trash2,
   Ban,
-  Baby,
-  Heart,
-  BellRing,
 } from "lucide-react";
 import { ChildProfileModal } from "@/components/board/ChildProfileModal";
 import { ProductRadarModal } from "@/components/board/ProductRadarModal";
@@ -42,7 +39,10 @@ import {
   type PushUiState,
 } from "@/lib/push-client";
 import {
+  UiconBaby,
+  UiconBellRing,
   UiconEnvelope,
+  UiconHeart,
   UiconMarker,
   UiconPhone,
   UiconSignOut,
@@ -272,7 +272,7 @@ export function ProfileView() {
       >
         <div className="flex items-center gap-[12px] min-w-0">
           <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-            <Baby className="size-[18px]" />
+            <UiconBaby className="size-[18px]" />
           </div>
           <div className="min-w-0">
             <p className="text-[16px] font-semibold text-[#323232] truncate">
@@ -292,7 +292,7 @@ export function ProfileView() {
       >
         <div className="flex items-center gap-[12px] min-w-0">
           <div className="size-[38px] rounded-full bg-[#ffe8ed] text-[#e11d48] flex items-center justify-center shrink-0">
-            <Heart className="size-[18px]" />
+            <UiconHeart className="size-[18px]" />
           </div>
           <div className="min-w-0">
             <p className="text-[16px] font-semibold text-[#323232] truncate">
@@ -320,7 +320,7 @@ export function ProfileView() {
       >
         <div className="flex items-center gap-[12px] min-w-0">
           <div className="size-[38px] rounded-full bg-[#e8f8ee] text-[#15803d] flex items-center justify-center shrink-0">
-            <BellRing className="size-[18px]" />
+            <UiconBellRing className="size-[18px]" />
           </div>
           <div className="min-w-0">
             <p className="text-[16px] font-semibold text-[#323232] truncate">

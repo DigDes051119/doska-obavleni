@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Baby, Trash2 } from "lucide-react";
+import { UiconBaby, UiconCross, UiconTrash } from "@/components/ui/Uicons";
 import {
   CHILD_AGE_OPTIONS,
   CHILD_GENDERS,
@@ -121,7 +121,7 @@ export function ChildProfileModal({
             <div className="px-[20px] pt-[12px] md:pt-[20px] pb-[12px] flex items-center justify-between border-b border-[#f0f4fa] shrink-0">
               <div className="flex items-center gap-[10px]">
                 <div className="size-[36px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                  <Baby className="size-[19px]" />
+                  <UiconBaby className="size-[18px]" />
                 </div>
                 <div>
                   <h2 className="text-[19px] font-semibold text-[#323232] leading-tight">
@@ -138,7 +138,7 @@ export function ChildProfileModal({
                 aria-label="Закрыть"
                 className="size-[34px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232]"
               >
-                <X className="size-[17px]" />
+                <UiconCross className="size-[18px]" />
               </button>
             </div>
 
@@ -241,7 +241,7 @@ export function ChildProfileModal({
                     aria-label="Сбросить профиль"
                     className="size-[48px] rounded-full bg-red-50 text-red-500 flex items-center justify-center shrink-0 hover:bg-red-100 transition-colors"
                   >
-                    <Trash2 className="size-[18px]" />
+                    <UiconTrash className="size-[18px]" />
                   </button>
                 )}
                 <motion.button

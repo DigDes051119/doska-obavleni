@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { UiconAngleDown } from "@/components/ui/Uicons";
 import { SEO_CATEGORIES, SEO_LANDINGS, type SeoFaqItem } from "@/lib/seo";
 
 interface SeoFooterBlockProps {
@@ -24,7 +24,7 @@ export function SeoFooterBlock({
       <details className="group bg-white/65 hover:bg-white/90 open:bg-white rounded-[22px] transition-colors shadow-[0_2px_10px_rgba(0,30,80,0.025)]">
         <summary className="list-none cursor-pointer px-[16px] py-[11px] flex items-center justify-between gap-[10px] text-[13.5px] font-medium text-[#7b8698] select-none">
           <span className="truncate">{heading}</span>
-          <ChevronDown className="size-[16px] text-[#8a94a6] shrink-0 transition-transform group-open:rotate-180" />
+          <UiconAngleDown className="size-[16px] text-[#8a94a6] shrink-0 transition-transform group-open:rotate-180" />
         </summary>
 
         <div className="px-[18px] pb-[18px] pt-[12px] border-t border-[#f0f4fa] space-y-[14px]">
@@ -85,7 +85,7 @@ export function SeoFooterBlock({
                   <details key={faq.q} className="group/faq py-[8px]">
                     <summary className="list-none flex items-center justify-between gap-[10px] cursor-pointer text-[13.5px] font-medium text-[#323232]">
                       <span>{faq.q}</span>
-                      <ChevronDown className="size-[15px] text-[#8a94a6] shrink-0 transition-transform group-open/faq:rotate-180" />
+                      <UiconAngleDown className="size-[15px] text-[#8a94a6] shrink-0 transition-transform group-open/faq:rotate-180" />
                     </summary>
                     <p className="mt-[5px] text-[13px] leading-[1.5] text-[#5e6a7d]">
                       {faq.a}

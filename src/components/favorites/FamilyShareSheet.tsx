@@ -3,7 +3,13 @@
 import { useState, useMemo, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Share2, MessageCircle, Copy, Check } from "lucide-react";
+import {
+  UiconCheck,
+  UiconComment,
+  UiconCopy,
+  UiconCross,
+  UiconShare,
+} from "@/components/ui/Uicons";
 import { SITE_URL } from "@/lib/seo";
 
 const FAVORITES_PRESETS = [
@@ -130,7 +136,7 @@ export function FamilyShareSheet({
             <div className="px-[20px] pt-[12px] md:pt-[20px] pb-[12px] flex items-center justify-between border-b border-[#f0f4fa] shrink-0">
               <div className="flex items-center gap-[10px] min-w-0">
                 <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                  <Share2 className="size-[18px]" strokeWidth={1.9} />
+                  <UiconShare className="size-[18px]" />
                 </div>
                 <div className="min-w-0">
                   <h2 className="text-[18px] font-semibold text-[#323232] leading-tight truncate">
@@ -151,7 +157,7 @@ export function FamilyShareSheet({
                 aria-label="Закрыть"
                 className="size-[34px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232] shrink-0"
               >
-                <X className="size-[18px]" />
+                <UiconCross className="size-[18px]" />
               </button>
             </div>
 
@@ -215,7 +221,7 @@ export function FamilyShareSheet({
                   onClick={handleWhatsAppShare}
                   className="w-full h-[48px] px-[18px] rounded-full bg-[#16a34a] text-white text-[15.5px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(22,163,74,0.22)] active:scale-95 transition-transform"
                 >
-                  <MessageCircle className="size-[18px]" />
+                  <UiconComment className="size-[18px]" />
                   Отправить в WhatsApp
                 </button>
                 <button
@@ -225,12 +231,12 @@ export function FamilyShareSheet({
                 >
                   {copied ? (
                     <>
-                      <Check className="size-[18px]" />
+                      <UiconCheck className="size-[18px]" />
                       Скопировано
                     </>
                   ) : (
                     <>
-                      <Copy className="size-[18px]" />
+                      <UiconCopy className="size-[18px]" />
                       Скопировать ссылку
                     </>
                   )}

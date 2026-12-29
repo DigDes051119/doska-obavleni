@@ -4,7 +4,12 @@ import { useState, useEffect, useMemo, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Baby, BellRing, SlidersHorizontal } from "lucide-react";
+import {
+  UiconBaby,
+  UiconBellRing,
+  UiconCross,
+  UiconSliders,
+} from "@/components/ui/Uicons";
 import { TopHeader } from "./TopHeader";
 import { ListingCard } from "./ListingCard";
 import { ChildProfileModal } from "./ChildProfileModal";
@@ -226,8 +231,8 @@ export function BoardView({
                   : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
               }`}
             >
-              <Baby
-                className={`size-[15px] shrink-0 ${
+              <UiconBaby
+                className={`size-[16px] shrink-0 ${
                   isChildFilterActive && childProfile
                     ? "text-white"
                     : "text-[#007de4]"
@@ -247,7 +252,7 @@ export function BoardView({
                 title="Изменить профиль малыша"
                 className="size-[32px] md:size-[36px] rounded-full bg-white text-[#007de4] flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
               >
-                <SlidersHorizontal className="size-[14px]" />
+                <UiconSliders className="size-[15px]" />
               </button>
             )}
           </div>
@@ -259,7 +264,7 @@ export function BoardView({
               onClick={() => setIsRadarModalOpen(true)}
               className="px-[12px] py-[6px] md:px-[16px] md:py-[9px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] bg-[#e8f8ee] text-[#15803d] hover:bg-[#daf3e4] transition-colors"
             >
-              <BellRing className="size-[14px] shrink-0" />
+              <UiconBellRing className="size-[15px] shrink-0" />
               Радар
             </button>
           )}
@@ -332,7 +337,7 @@ export function BoardView({
                     onClick={() => setIsRadarModalOpen(true)}
                     className="h-[44px] px-[20px] rounded-full bg-[#007de4] text-white text-[14.5px] font-medium inline-flex items-center justify-center gap-[7px] shadow-[0_4px_14px_rgba(0,125,228,0.24)] active:scale-95 transition-transform"
                   >
-                    <BellRing className="size-[16px]" />
+                    <UiconBellRing className="size-[16px]" />
                     Включить радар на этот запрос
                   </button>
                 </div>
@@ -379,7 +384,7 @@ export function BoardView({
                   onClick={() => setIsFilterOpen(false)}
                   className="size-[32px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232]"
                 >
-                  <X className="size-[16px]" />
+                  <UiconCross className="size-[18px]" />
                 </button>
               </div>
 
@@ -454,7 +459,7 @@ export function BoardView({
                     }}
                     className="h-[44px] rounded-full bg-[#deeaff] text-[#007de4] text-[14px] font-medium flex items-center justify-center gap-[6px]"
                   >
-                    <Baby className="size-[16px]" />
+                    <UiconBaby className="size-[16px]" />
                     Профиль малыша
                   </button>
                   <button
@@ -465,7 +470,7 @@ export function BoardView({
                     }}
                     className="h-[44px] rounded-full bg-[#e8f8ee] text-[#15803d] text-[14px] font-medium flex items-center justify-center gap-[6px]"
                   >
-                    <BellRing className="size-[15px]" />
+                    <UiconBellRing className="size-[16px]" />
                     Радар товара
                   </button>
                 </div>

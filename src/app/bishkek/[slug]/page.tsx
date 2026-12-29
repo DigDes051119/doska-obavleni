@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { UiconArrowLeft } from "@/components/ui/Uicons";
 import {
   SEO_CATEGORIES,
   SEO_LANDINGS,
@@ -128,7 +128,7 @@ export default async function BishkekLandingPage({ params }: Props) {
             aria-label="На главную"
             className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
           >
-            <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+            <UiconArrowLeft className="size-[20px]" />
           </Link>
           <h1 className="text-[20px] leading-[1.2] font-semibold text-[#323232]">
             {landing.h1}

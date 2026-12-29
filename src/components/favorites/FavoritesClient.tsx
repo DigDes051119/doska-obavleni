@@ -4,7 +4,12 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowLeft, Heart, Share2, Trash2 } from "lucide-react";
+import {
+  UiconArrowLeft,
+  UiconHeart,
+  UiconShare,
+  UiconTrash,
+} from "@/components/ui/Uicons";
 import { ListingCard } from "@/components/board/ListingCard";
 import { FamilyShareSheet } from "@/components/favorites/FamilyShareSheet";
 import { useFavorites } from "@/lib/favorites";
@@ -98,7 +103,7 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
                 aria-label="Назад"
                 className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
               >
-                <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+                <UiconArrowLeft className="size-[20px]" />
               </motion.button>
             )}
             <div className="min-w-0">
@@ -126,7 +131,7 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
                 title="Отправить мужу / бабушке"
                 className="size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors shrink-0"
               >
-                <Share2 className="size-[20px]" strokeWidth={1.85} />
+                <UiconShare className="size-[20px]" />
               </motion.button>
 
               <button
@@ -135,7 +140,7 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
                 aria-label="Очистить избранное"
                 className="size-[45px] sm:w-auto sm:px-[16px] rounded-full bg-white text-[#8a94a6] hover:text-red-500 text-[14px] font-medium flex items-center justify-center gap-[6px] shadow-[0_2px_10px_rgba(0,30,80,0.06)] transition-colors shrink-0"
               >
-                <Trash2 className="size-[20px]" strokeWidth={1.85} />
+                <UiconTrash className="size-[20px]" />
                 <span className="hidden sm:inline">Очистить</span>
               </button>
             </div>
@@ -149,7 +154,7 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
           <div className="bg-white rounded-[28px] p-[18px] md:p-[22px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] flex flex-col sm:flex-row sm:items-center justify-between gap-[12px]">
             <div className="flex items-start gap-[12px]">
               <div className="size-[42px] rounded-full bg-[#ffe8ed] text-[#e11d48] flex items-center justify-center shrink-0">
-                <Heart className="size-[20px] fill-current" />
+                <UiconHeart className="size-[20px]" filled />
               </div>
               <div>
                 <p className="text-[16px] font-semibold text-[#323232]">
@@ -182,7 +187,7 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
         ) : listings.length === 0 ? (
           <div className="bg-white rounded-[28px] p-[32px] text-center space-y-[14px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] max-w-[440px] mx-auto mt-[20px]">
             <div className="size-[64px] rounded-full bg-[#ffe8ed] text-[#e11d48] flex items-center justify-center mx-auto">
-              <Heart className="size-[28px]" />
+              <UiconHeart className="size-[28px]" />
             </div>
             <div className="space-y-[4px]">
               <p className="text-[19px] font-semibold text-[#323232]">

@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart } from "lucide-react";
+import { UiconHeart } from "@/components/ui/Uicons";
 import { APPLE_SPRING, APPLE_SNAPPY } from "@/lib/motion";
 import { useFavorites } from "@/lib/favorites";
 import {
@@ -188,10 +188,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
                     : "bg-[#f4f7fc] text-[#8a94a6] hover:text-[#e11d48]"
                 }`}
               >
-                <Heart
-                  className={`size-[16px] ${fav ? "fill-current" : ""}`}
-                  strokeWidth={2}
-                />
+                <UiconHeart className="size-[16px]" filled={fav} />
               </button>
             </div>
             <div className="flex items-baseline gap-[3px] min-w-0 w-full">
@@ -230,10 +227,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
                   : "bg-[#f4f7fc] text-[#8a94a6] hover:text-[#e11d48]"
               }`}
             >
-              <Heart
-                className={`size-[16px] ${fav ? "fill-current" : ""}`}
-                strokeWidth={2}
-              />
+              <UiconHeart className="size-[16px]" filled={fav} />
             </button>
           </div>
         )}

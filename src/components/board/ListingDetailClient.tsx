@@ -12,16 +12,18 @@ import {
   User as UserIcon,
   ShieldCheck,
   Lock,
-  Maximize2,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Heart,
-  Check,
-  Baby,
-  Share2,
-  ImageDown,
 } from "lucide-react";
+import {
+  UiconAngleLeft,
+  UiconAngleRight,
+  UiconBaby,
+  UiconCheck,
+  UiconCross,
+  UiconExpand,
+  UiconHeart,
+  UiconPicture,
+  UiconShare,
+} from "@/components/ui/Uicons";
 import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { StoryCardModal } from "@/components/board/StoryCardModal";
 import { FamilyShareSheet } from "@/components/favorites/FamilyShareSheet";
@@ -202,7 +204,7 @@ export function ListingDetailClient({
               title="Поделиться объявлением или избранным"
               className="size-[45px] rounded-full bg-white text-[#323232] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors"
             >
-              <Share2 className="size-[20px]" strokeWidth={1.85} />
+              <UiconShare className="size-[20px]" />
             </motion.button>
 
             <motion.button
@@ -217,10 +219,7 @@ export function ListingDetailClient({
                   : "bg-white text-[#323232] hover:bg-[#f4f8ff]"
               }`}
             >
-              <Heart
-                className={`size-[20px] ${fav ? "fill-current" : ""}`}
-                strokeWidth={1.85}
-              />
+              <UiconHeart className="size-[20px]" filled={fav} />
             </motion.button>
           </div>
         </div>
@@ -243,7 +242,7 @@ export function ListingDetailClient({
                 aria-label="Открыть фото в полном размере"
                 className="absolute top-[12px] right-[12px] z-10 size-[38px] rounded-full bg-black/45 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/60 active:scale-95 transition"
               >
-                <Maximize2 className="size-[18px]" />
+                <UiconExpand className="size-[18px]" />
               </button>
               {images.length > 1 && (
                 <div className="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex gap-[4px] md:hidden">
@@ -349,7 +348,7 @@ export function ListingDetailClient({
             <div className="flex flex-wrap items-center gap-[6px]">
               {ageLabel && (
                 <span className="inline-flex items-center gap-[5px] px-[10px] py-[4px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-medium">
-                  <Baby className="size-[16px]" />
+                  <UiconBaby className="size-[16px]" />
                   {ageLabel}
                 </span>
               )}
@@ -372,7 +371,7 @@ export function ListingDetailClient({
                     key={tag.id}
                     className="inline-flex items-center gap-[4px] px-[10px] py-[5px] rounded-full bg-white text-[#15803d] text-[13px] font-medium shadow-[0_1px_4px_rgba(21,128,61,0.08)]"
                   >
-                    <Check className="size-[14px]" strokeWidth={2.6} />
+                    <UiconCheck className="size-[14px]" />
                     {tag.label}
                   </span>
                 ))}
@@ -569,7 +568,7 @@ export function ListingDetailClient({
         >
           <div className="flex items-center gap-[12px] min-w-0">
             <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-              <ImageDown className="size-[18px]" strokeWidth={1.85} />
+              <UiconPicture className="size-[18px]" />
             </div>
             <div className="min-w-0">
               <p className="text-[16px] font-semibold text-[#323232] truncate">
@@ -580,7 +579,7 @@ export function ListingDetailClient({
               </p>
             </div>
           </div>
-          <ChevronRight className="size-[18px] text-[#8a94a6] shrink-0" />
+          <UiconAngleRight className="size-[18px] text-[#8a94a6] shrink-0" />
         </motion.button>
         </div>
       </main>
@@ -631,7 +630,7 @@ export function ListingDetailClient({
                   aria-label="Закрыть просмотр"
                   className="absolute top-[16px] right-[16px] z-10 size-[42px] rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/25 active:scale-95 transition"
                 >
-                  <X className="size-[22px]" />
+                  <UiconCross className="size-[22px]" />
                 </button>
 
                 {images.length > 1 && (
@@ -646,7 +645,7 @@ export function ListingDetailClient({
                     aria-label="Предыдущее фото"
                     className="absolute left-[14px] top-1/2 -translate-y-1/2 z-10 size-[44px] rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/25 active:scale-95 transition"
                   >
-                    <ChevronLeft className="size-[24px]" />
+                    <UiconAngleLeft className="size-[24px]" />
                   </button>
                 )}
 
@@ -672,7 +671,7 @@ export function ListingDetailClient({
                     aria-label="Следующее фото"
                     className="absolute right-[14px] top-1/2 -translate-y-1/2 z-10 size-[44px] rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/25 active:scale-95 transition"
                   >
-                    <ChevronRight className="size-[24px]" />
+                    <UiconAngleRight className="size-[24px]" />
                   </button>
                 )}
               </motion.div>

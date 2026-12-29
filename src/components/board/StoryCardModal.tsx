@@ -4,14 +4,14 @@ import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  X,
-  Download,
-  Share2,
-  Copy,
-  Check,
-  Loader2,
-  Sparkles,
-} from "lucide-react";
+  UiconCheck,
+  UiconCopy,
+  UiconCross,
+  UiconDownload,
+  UiconShare,
+  UiconSparkles,
+  UiconSpinner,
+} from "@/components/ui/Uicons";
 import { getAgeGroupLabel, getTrustTagLabel } from "@/lib/listing-features";
 import { SITE_URL } from "@/lib/seo";
 import type { ListingWithDetails } from "@/types/database";
@@ -407,7 +407,7 @@ export function StoryCardModal({ listing, onClose }: StoryCardModalProps) {
         <div className="px-[20px] pt-[18px] pb-[12px] flex items-center justify-between border-b border-[#f0f4fa] shrink-0">
           <div className="flex items-center gap-[10px]">
             <div className="size-[36px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-              <Sparkles className="size-[18px]" />
+              <UiconSparkles className="size-[18px]" />
             </div>
             <div>
               <h2 className="text-[18px] font-semibold text-[#323232] leading-tight">
@@ -424,7 +424,7 @@ export function StoryCardModal({ listing, onClose }: StoryCardModalProps) {
             aria-label="Закрыть"
             className="size-[34px] rounded-full bg-[#f0f4fa] flex items-center justify-center text-[#323232]"
           >
-            <X className="size-[17px]" />
+            <UiconCross className="size-[18px]" />
           </button>
         </div>
 
@@ -458,7 +458,7 @@ export function StoryCardModal({ listing, onClose }: StoryCardModalProps) {
           {/* 9:16 Preview */}
           <div className="relative mx-auto w-[210px] aspect-[9/16] rounded-[20px] overflow-hidden bg-[#f0f4fa] shadow-[0_8px_28px_rgba(0,30,80,0.12)] flex items-center justify-center">
             {isGenerating || !dataUrl ? (
-              <Loader2 className="size-[28px] text-[#007de4] animate-spin" />
+              <UiconSpinner className="size-[28px] text-[#007de4] animate-spin" />
             ) : (
               <img
                 src={dataUrl}
@@ -477,7 +477,7 @@ export function StoryCardModal({ listing, onClose }: StoryCardModalProps) {
                 onClick={handleDownload}
                 className="h-[46px] rounded-full bg-[#007de4] text-white text-[15px] font-medium flex items-center justify-center gap-[6px] disabled:opacity-50"
               >
-                <Download className="size-[16px]" />
+                <UiconDownload className="size-[16px]" />
                 Скачать
               </button>
               <button
@@ -486,7 +486,7 @@ export function StoryCardModal({ listing, onClose }: StoryCardModalProps) {
                 onClick={handleShare}
                 className="h-[46px] rounded-full bg-[#deeaff] text-[#007de4] text-[15px] font-medium flex items-center justify-center gap-[6px] disabled:opacity-50"
               >
-                <Share2 className="size-[16px]" />
+                <UiconShare className="size-[16px]" />
                 Поделиться
               </button>
             </div>
@@ -498,12 +498,12 @@ export function StoryCardModal({ listing, onClose }: StoryCardModalProps) {
             >
               {copiedLink ? (
                 <>
-                  <Check className="size-[15px] text-[#16a34a]" />
+                  <UiconCheck className="size-[15px] text-[#16a34a]" />
                   Ссылка скопирована для стикера
                 </>
               ) : (
                 <>
-                  <Copy className="size-[15px] text-[#8a94a6]" />
+                  <UiconCopy className="size-[15px] text-[#8a94a6]" />
                   Скопировать ссылку на объявление
                 </>
               )}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Heart } from "lucide-react";
+import { UiconHeart, UiconPlus } from "@/components/ui/Uicons";
 import { APPLE_SNAPPY } from "@/lib/motion";
 import { useFavorites } from "@/lib/favorites";
 
@@ -63,15 +63,15 @@ export function BottomNav({
                 )}
                 <span className="relative flex items-center justify-center shrink-0">
                   {isFav ? (
-                    <Heart
+                    <UiconHeart
                       className={`size-[20px] shrink-0 ${
                         isActive
-                          ? "text-white fill-white"
+                          ? "text-white"
                           : favoritesCount > 0
-                            ? "text-[#e11d48] fill-[#e11d48]"
+                            ? "text-[#e11d48]"
                             : "text-[#323232] opacity-80"
                       }`}
-                      strokeWidth={1.9}
+                      filled={isActive || favoritesCount > 0}
                     />
                   ) : (
                     <motion.img
@@ -161,15 +161,15 @@ export function BottomNav({
                     />
                   )}
                   {isFav ? (
-                    <Heart
+                    <UiconHeart
                       className={`size-[18px] shrink-0 ${
                         isActive
-                          ? "text-white fill-white"
+                          ? "text-white"
                           : favoritesCount > 0
-                            ? "text-[#e11d48] fill-[#e11d48]"
+                            ? "text-[#e11d48]"
                             : "text-[#323232] opacity-75"
                       }`}
-                      strokeWidth={1.9}
+                      filled={isActive || favoritesCount > 0}
                     />
                   ) : (
                     <img
@@ -204,7 +204,7 @@ export function BottomNav({
             href="/my-listings/new"
             className="h-[48px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[16px] font-medium flex items-center gap-[8px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
           >
-            <Plus className="size-[17px]" strokeWidth={2.2} />
+            <UiconPlus className="size-[17px]" />
             Подать объявление
           </Link>
         </div>

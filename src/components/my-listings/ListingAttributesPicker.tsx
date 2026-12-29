@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { UiconCheck } from "@/components/ui/Uicons";
 import {
   AGE_GROUPS,
   CHILD_GENDERS,
@@ -108,7 +108,7 @@ export function ListingAttributesPicker({
                       : "bg-[#f4f7fc] border-transparent text-[#323232] hover:bg-[#eaf0f9]"
                   }`}
                 >
-                  {isSelected && <Check className="size-[13px]" strokeWidth={2.5} />}
+                  {isSelected && <UiconCheck className="size-[13px]" />}
                   <span>{tag.label}</span>
                 </button>
               );
