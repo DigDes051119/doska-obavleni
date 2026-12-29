@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { UiconHeart, UiconPlus } from "@/components/ui/Uicons";
+import { UiconHeadset, UiconHeart, UiconInstagram, UiconPlus } from "@/components/ui/Uicons";
 import { APPLE_SNAPPY } from "@/lib/motion";
 import { useFavorites } from "@/lib/favorites";
 
@@ -147,7 +147,7 @@ export function BottomNav({
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange?.(tab.id)}
-                  className={`relative h-[46px] px-[20px] rounded-full flex items-center gap-[8px] text-[16px] font-medium whitespace-nowrap transition-colors z-10 ${
+                  className={`relative h-[46px] px-[14px] xl:px-[20px] rounded-full flex items-center gap-[8px] text-[16px] font-medium whitespace-nowrap transition-colors z-10 ${
                     isActive
                       ? "text-white"
                       : "text-[#323232] hover:bg-[#f4f8ff]"
@@ -199,14 +199,36 @@ export function BottomNav({
             })}
           </nav>
 
-          {/* Right Primary CTA */}
-          <Link
-            href="/my-listings/new"
-            className="h-[48px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[16px] font-medium flex items-center gap-[8px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
-          >
-            <UiconPlus className="size-[17px]" />
-            Подать объявление
-          </Link>
+          {/* Right Controls: Instagram, Support & Primary CTA */}
+          <div className="flex items-center gap-[10px] shrink-0">
+            <a
+              href="https://www.instagram.com/kido_desk_kg?knvt=MWxpZ2RiZmhybXM1cA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Kido Desk"
+              title="Наш Instagram"
+              className="size-[48px] rounded-full bg-white text-[#323232] hover:bg-[#f4f8ff] hover:text-[#007de4] shadow-[0_6px_22px_rgba(0,30,80,0.06)] flex items-center justify-center transition-colors shrink-0"
+            >
+              <UiconInstagram className="size-[20px]" />
+            </a>
+            <a
+              href="https://wa.me/996778051119"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Поддержка в WhatsApp"
+              title="Поддержка в WhatsApp"
+              className="size-[48px] rounded-full bg-white text-[#323232] hover:bg-[#f4f8ff] hover:text-[#007de4] shadow-[0_6px_22px_rgba(0,30,80,0.06)] flex items-center justify-center transition-colors shrink-0"
+            >
+              <UiconHeadset className="size-[20px]" />
+            </a>
+            <Link
+              href="/my-listings/new"
+              className="h-[48px] px-[16px] xl:px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[16px] font-medium flex items-center gap-[8px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
+            >
+              <UiconPlus className="size-[17px]" />
+              Подать объявление
+            </Link>
+          </div>
         </div>
       </header>
     </>

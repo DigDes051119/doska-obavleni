@@ -234,3 +234,21 @@ export function UiconSpinner({ className = "size-[16px]" }: IconProps) {
     </svg>
   );
 }
+
+export function UiconHeadset({ className = "size-[16px]" }: IconProps) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M21,12.424V11A9,9,0,0,0,3,11v1.424A5,5,0,0,0,5,22a2,2,0,0,0,2-2V14a2,2,0,0,0-2-2V11a7,7,0,0,1,14,0v1a2,2,0,0,0-2,2v6H14a1,1,0,0,0,0,2h5a5,5,0,0,0,2-9.576ZM5,20H5a3,3,0,0,1,0-6Zm14,0V14a3,3,0,0,1,0,6Z" />
+    </svg>
+  );
+}
+
+export function UiconInstagram({ className = "size-[16px]" }: IconProps) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M16.5,1h-9C3.916,1,1,3.916,1,7.5v9C1,20.084,3.916,23,7.5,23h9c3.584,0,6.5-2.916,6.5-6.5v-9C23,3.916,20.084,1,16.5,1Zm4.5,15.5c0,2.481-2.019,4.5-4.5,4.5h-9c-2.481,0-4.5-2.019-4.5-4.5v-9C3,5.019,5.019,3,7.5,3h9c2.481,0,4.5,2.019,4.5,4.5v9Z" />
+      <path d="M12,6.5c-3.032,0-5.5,2.468-5.5,5.5s2.468,5.5,5.5,5.5,5.5-2.468,5.5-5.5-2.468-5.5-5.5-5.5Zm0,9c-1.93,0-3.5-1.57-3.5-3.5s1.57-3.5,3.5-3.5,3.5,1.57,3.5,3.5-1.57,3.5-3.5,3.5Z" />
+      <circle cx="17.75" cy="6.25" r="1.25" />
+    </svg>
+  );
+}
