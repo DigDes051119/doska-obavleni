@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef, useCallback, type ReactNode } from "react";
-import Link from "next/link";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -23,7 +22,6 @@ import { ChildProfileModal } from "./ChildProfileModal";
 import { ProductRadarModal } from "./ProductRadarModal";
 import { BoardSkeleton } from "@/components/ui/Skeletons";
 import { BottomNav } from "@/components/navigation/BottomNav";
-import { SEO_CATEGORIES } from "@/lib/seo";
 import { BISHKEK_CLINICS } from "@/lib/bishkek-clinics";
 import {
   rankListingsForUser,
@@ -60,11 +58,9 @@ export function BoardView({
   const [activeCatalog, setActiveCatalog] = useState<CatalogKey | null>(null);
   const [clinicSubTab, setClinicSubTab] = useState<ClinicSubTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const [sortOrder, setSortOrder] = useState<"newest" | "price_asc" | "price_desc">("newest");
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [childProfile, setChildProfile] = useState<ChildProfile | null>(null);
@@ -74,24 +70,18 @@ export function BoardView({
   const [personalizationVersion, setPersonalizationVersion] = useState(0);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobileViewport(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const qParam = params.get("q");
       if (qParam && qParam.trim()) {
         setSearchQuery(qParam.trim());
-        setIsSearchOpen(true);
       }
       const typeParam = params.get("type");
-      if (typeParam === "service" || typeParam === "ad") {
-        setActiveType(typeParam);
+      if (typeParam === "service") {
+        setActiveType("service");
+        setActiveCatalog("services");
+      } else if (typeParam === "ad") {
+        setActiveType("ad");
       }
       if (params.get("filter") === "1") {
         setIsFilterOpen(true);
@@ -152,7 +142,7 @@ export function BoardView({
   );
   const [isLoading, setIsLoading] = useState(!hasInitialListings);
 
-  // Load all active listings (both ads and services) so mobile mixed feed & all 4 catalogs are populated
+  // Load all active listings (both ads and services) so mixed feed & all 4 catalogs are populated
   useEffect(() => {
     if (
       usedInitialDataRef.current &&
@@ -190,7 +180,7 @@ export function BoardView({
     };
   }, [searchQuery, selectedCategoryId, sortOrder]);
 
-  // Also keep a full unfiltered snapshot for accurate 2×2 catalog counters when user clears/searches
+  // Keep a full unfiltered snapshot for accurate catalog counters when user clears/searches
   const [allListingsSnapshot, setAllListingsSnapshot] = useState<ListingWithDetails[]>(
     initialListings ?? []
   );
@@ -256,25 +246,7 @@ export function BoardView({
     return map;
   }, [allListingsSnapshot, listings, activeCatalog, isStoreListing]);
 
-  const desktopVisibleListings = useMemo(() => {
-    return listings.filter((item) => {
-      if (item.type !== activeType) return false;
-      if (selectedCategoryId && item.category_id !== selectedCategoryId) return false;
-      if (isChildFilterActive && childProfile && !matchesChildProfile(item, childProfile)) {
-        return false;
-      }
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        return (
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q)
-        );
-      }
-      return true;
-    });
-  }, [listings, activeType, selectedCategoryId, searchQuery, isChildFilterActive, childProfile]);
-
-  const mobileFeedResult = useMemo(() => {
+  const feedResult = useMemo(() => {
     // Inside "clinics" with only "hospitals" selected, cards list is replaced by clinic directory
     if (activeCatalog === "clinics" && clinicSubTab === "hospitals") {
       return { listings: [] as ListingWithDetails[], isPersonalized: false };
@@ -306,7 +278,6 @@ export function BoardView({
     });
 
     if (sortOrder === "newest" && activeCatalog === null && !searchQuery.trim()) {
-      // Touch personalizationVersion so ranking refreshes after recording signals
       void personalizationVersion;
       return rankListingsForUser(filtered, currentUserId, childProfile);
     }
@@ -326,14 +297,7 @@ export function BoardView({
     isStoreListing,
   ]);
 
-  const displayedListings = isMobileViewport
-    ? mobileFeedResult.listings
-    : desktopVisibleListings;
-
   const filterSheetCategories = useMemo(() => {
-    if (!isMobileViewport) {
-      return categories.filter((c) => c.type === activeType);
-    }
     if (activeCatalog === "used" || activeCatalog === "stores") {
       return categories.filter((c) => c.type === "ad");
     }
@@ -344,7 +308,7 @@ export function BoardView({
       return [];
     }
     return categories;
-  }, [isMobileViewport, categories, activeCatalog, activeType]);
+  }, [categories, activeCatalog]);
 
   const handleSelectListing = useCallback(
     (item: ListingWithDetails) => {
@@ -384,7 +348,7 @@ export function BoardView({
   }, []);
 
   const hideEmptyStateOnClinicsHospitals =
-    isMobileViewport && activeCatalog === "clinics" && clinicSubTab === "hospitals";
+    activeCatalog === "clinics" && clinicSubTab === "hospitals";
 
   return (
     <div className="h-dvh overflow-hidden">
@@ -402,8 +366,6 @@ export function BoardView({
             setPersonalizationVersion((v) => v + 1);
           }
         }}
-        isSearchOpen={isSearchOpen}
-        onToggleSearch={() => setIsSearchOpen((prev) => !prev)}
         onOpenFilter={() => setIsFilterOpen(true)}
         onOpenNotifications={() => setIsRadarModalOpen(true)}
         activeCatalogTitle={activeCatalog ? CATALOG_TITLES[activeCatalog] : null}
@@ -413,14 +375,11 @@ export function BoardView({
         }
       />
 
-      {/* Desktop Fixed Horizontal Category Pills under TopHeader (unchanged) */}
-      <nav
-        aria-label="Разделы Kido Desk в Бишкеке"
-        className="hidden md:block fixed top-[154px] left-0 right-0 z-20 bg-[#e9f0fb] pt-[8px] pb-[12px]"
-      >
-        <div className="max-w-[1920px] mx-auto px-[36px] flex items-center gap-[10px] overflow-x-auto no-scrollbar">
-          {/* Child Profile Smart Filter Pill */}
-          <div className="flex items-center gap-[4px] shrink-0">
+      {/* Main Scrollable Content (Unified for Mobile & Desktop) */}
+      <main className="mt-[76px] md:mt-[76px] px-[19px] md:px-0 h-[calc(100dvh-76px)] md:h-[calc(100dvh-156px)] overflow-y-auto overflow-x-hidden no-scrollbar pb-[104px] md:pb-[40px]">
+        <div className="w-full max-w-[1920px] mx-auto md:px-[36px] overflow-x-hidden">
+          {/* Smart Filter Chips Row */}
+          <div className="flex items-center gap-[6px] md:gap-[10px] overflow-x-auto no-scrollbar pb-[10px] md:pb-[16px]">
             <button
               type="button"
               onClick={() => {
@@ -430,100 +389,14 @@ export function BoardView({
                   setIsChildFilterActive((prev) => !prev);
                 }
               }}
-              className={`px-[16px] py-[9px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] transition-colors ${
+              className={`px-[12px] py-[6px] md:px-[16px] md:py-[9px] rounded-full text-[14px] md:text-[16px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] md:gap-[7px] transition-colors ${
                 isChildFilterActive && childProfile
                   ? "bg-[#007de4] text-white shadow-[0_2px_10px_rgba(0,125,228,0.28)]"
                   : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
               }`}
             >
               <UiconBaby
-                className={`size-[16px] shrink-0 ${
-                  isChildFilterActive && childProfile
-                    ? "text-white"
-                    : "text-[#007de4]"
-                }`}
-              />
-              <span>
-                {childProfile
-                  ? `${childProfile.name ? `${childProfile.name} · ` : ""}${getAgeGroupLabel(childProfile.ageGroup, true) ?? "Малыш"}`
-                  : "Для моего малыша"}
-              </span>
-            </button>
-            {childProfile && (
-              <button
-                type="button"
-                onClick={() => setIsChildModalOpen(true)}
-                aria-label="Изменить профиль малыша"
-                title="Изменить профиль малыша"
-                className="size-[36px] rounded-full bg-white text-[#007de4] flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
-              >
-                <UiconSliders className="size-[15px]" />
-              </button>
-            )}
-          </div>
-
-          {/* Search Radar Quick Pill */}
-          {searchQuery.trim().length >= 2 && (
-            <button
-              type="button"
-              onClick={() => setIsRadarModalOpen(true)}
-              className="px-[16px] py-[9px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] bg-[#e8f8ee] text-[#15803d] hover:bg-[#daf3e4] transition-colors"
-            >
-              <UiconBellRing className="size-[15px] shrink-0" />
-              Радар
-            </button>
-          )}
-
-          {SEO_CATEGORIES.filter((cat) => cat.type === activeType).map((cat) => {
-            const isSelected = selectedCategoryId === cat.id;
-            return (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (isSelected) {
-                    handleSelectCategory(null);
-                  } else {
-                    setActiveType(cat.type);
-                    handleSelectCategory(cat.id);
-                  }
-                }}
-                className={`px-[16px] py-[9px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors ${
-                  isSelected
-                    ? "bg-[#007de4] text-white"
-                    : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
-                }`}
-              >
-                {cat.name}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* Main Scrollable Content */}
-      <main className="mt-[76px] md:mt-[132px] px-[19px] md:px-0 h-[calc(100dvh-76px)] md:h-[calc(100dvh-212px)] overflow-y-auto overflow-x-hidden no-scrollbar pb-[104px] md:pb-[40px]">
-        <div className="w-full max-w-[1920px] mx-auto md:px-[36px] overflow-x-hidden">
-          {/* Mobile Smart Filter Chips Row */}
-          <div className="md:hidden flex items-center gap-[6px] overflow-x-auto no-scrollbar pb-[10px]">
-            <button
-              type="button"
-              onClick={() => {
-                if (!childProfile) {
-                  setIsChildModalOpen(true);
-                } else {
-                  setIsChildFilterActive((prev) => !prev);
-                }
-              }}
-              className={`px-[12px] py-[6px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] transition-colors ${
-                isChildFilterActive && childProfile
-                  ? "bg-[#007de4] text-white shadow-[0_2px_10px_rgba(0,125,228,0.28)]"
-                  : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
-              }`}
-            >
-              <UiconBaby
-                className={`size-[15px] shrink-0 ${
+                className={`size-[15px] md:size-[17px] shrink-0 ${
                   isChildFilterActive && childProfile ? "text-white" : "text-[#007de4]"
                 }`}
               />
@@ -538,24 +411,25 @@ export function BoardView({
                 type="button"
                 onClick={() => setIsChildModalOpen(true)}
                 aria-label="Изменить профиль малыша"
-                className="size-[32px] rounded-full bg-white text-[#007de4] flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+                title="Изменить профиль малыша"
+                className="size-[32px] md:size-[40px] rounded-full bg-white text-[#007de4] flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
               >
-                <UiconSliders className="size-[14px]" />
+                <UiconSliders className="size-[14px] md:size-[16px]" />
               </button>
             )}
             {searchQuery.trim().length >= 2 && (
               <button
                 type="button"
                 onClick={() => setIsRadarModalOpen(true)}
-                className="px-[12px] py-[6px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] bg-[#e8f8ee] text-[#15803d]"
+                className="px-[12px] py-[6px] md:px-[16px] md:py-[9px] rounded-full text-[14px] md:text-[16px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] md:gap-[7px] bg-[#e8f8ee] text-[#15803d] hover:bg-[#daf3e4] transition-colors"
               >
-                <UiconBellRing className="size-[14px] shrink-0" />
+                <UiconBellRing className="size-[14px] md:size-[16px] shrink-0" />
                 Подписаться на поиск
               </button>
             )}
           </div>
 
-          {/* Mobile Lalafo-style 2×2 Catalogs & Subcategories */}
+          {/* 4 Catalog Tiles & Subcategories (2×2 Mobile, 4×1 Desktop) */}
           <MobileCatalogSection
             activeCatalog={activeCatalog}
             onSelectCatalog={handleSelectCatalog}
@@ -569,19 +443,19 @@ export function BoardView({
             clinics={BISHKEK_CLINICS}
           />
 
-          {/* Mobile Feed Heading */}
+          {/* Feed Heading */}
           {!hideEmptyStateOnClinicsHospitals && (
-            <div className="md:hidden flex items-center justify-between gap-[8px] px-[2px] mb-[10px]">
-              <h2 className="text-[16px] font-semibold text-[#323232] inline-flex items-center gap-[6px]">
+            <div className="flex items-center justify-between gap-[8px] px-[2px] mb-[10px] md:mb-[16px]">
+              <h2 className="text-[16px] md:text-[22px] font-semibold text-[#323232] inline-flex items-center gap-[6px] md:gap-[8px]">
                 {searchQuery.trim() ? (
-                  <>Найдено: {mobileFeedResult.listings.length}</>
+                  <>Найдено: {feedResult.listings.length}</>
                 ) : activeCatalog === "clinics" ? (
                   <>Педиатры и врачи</>
                 ) : activeCatalog !== null ? (
                   <>Объявления в разделе</>
-                ) : mobileFeedResult.isPersonalized ? (
+                ) : feedResult.isPersonalized ? (
                   <>
-                    <UiconSparkles className="size-[16px] text-[#007de4]" />
+                    <UiconSparkles className="size-[16px] md:size-[20px] text-[#007de4]" />
                     Подобрано для вас
                   </>
                 ) : (
@@ -589,8 +463,8 @@ export function BoardView({
                 )}
               </h2>
               {activeCatalog === null && !searchQuery.trim() && (
-                <span className="text-[14px] font-medium text-[#8a94a6]">
-                  {mobileFeedResult.listings.length}
+                <span className="text-[14px] md:text-[16px] font-medium text-[#8a94a6]">
+                  {feedResult.listings.length}
                 </span>
               )}
             </div>
@@ -600,9 +474,9 @@ export function BoardView({
             <BoardSkeleton />
           ) : (
             <>
-              {displayedListings.length > 0 && (
+              {feedResult.listings.length > 0 && (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[20px]">
-                  {displayedListings.map((item, idx) => (
+                  {feedResult.listings.map((item, idx) => (
                     <ListingCard
                       key={item.id}
                       listing={item}
@@ -613,7 +487,7 @@ export function BoardView({
                 </div>
               )}
 
-              {displayedListings.length === 0 && !hideEmptyStateOnClinicsHospitals && (
+              {feedResult.listings.length === 0 && !hideEmptyStateOnClinicsHospitals && (
                 <div className="bg-white rounded-[28px] p-[28px] text-center space-y-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] max-w-[420px] mx-auto mt-[16px]">
                   <img
                     src="/illustrations/empty-board.jpg"

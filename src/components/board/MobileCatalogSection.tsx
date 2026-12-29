@@ -82,30 +82,30 @@ export function MobileCatalogSection({
 }: MobileCatalogSectionProps) {
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
-  // Home state: show compact 2×2 catalog grid when not searching
+  // Home state: 2×2 grid on mobile, 4-column row on desktop when not searching
   if (activeCatalog === null) {
     if (trimmedQuery.length > 0) return null;
 
     return (
-      <section aria-label="Каталоги Kido Desk" className="md:hidden mb-[16px]">
-        <div className="grid grid-cols-2 gap-[9px]">
+      <section aria-label="Каталоги Kido Desk" className="mb-[16px] md:mb-[24px]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-[9px] md:gap-[16px]">
           {TILES.map((tile) => (
             <button
               key={tile.key}
               type="button"
               onClick={() => onSelectCatalog(tile.key)}
-              className="h-[104px] rounded-[22px] bg-white p-[12px] relative overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.04)] active:scale-[0.97] transition-transform text-left flex flex-col justify-between"
+              className="h-[104px] md:h-[136px] rounded-[22px] md:rounded-[26px] bg-white p-[12px] md:p-[20px] relative overflow-hidden shadow-[0_2px_12px_rgba(0,30,80,0.04)] md:hover:-translate-y-[2px] md:hover:shadow-[0_10px_28px_rgba(0,30,80,0.08)] active:scale-[0.97] transition-all text-left flex flex-col justify-between"
             >
-              <span className="max-w-[66%] text-[14.5px] font-semibold text-[#323232] leading-[1.18] relative z-10">
+              <span className="max-w-[66%] md:max-w-[62%] text-[14.5px] md:text-[18px] font-semibold text-[#323232] leading-[1.18] md:leading-[1.22] relative z-10">
                 {tile.title}
               </span>
-              <span className="text-[14px] font-medium text-[#8a94a6] relative z-10">
+              <span className="text-[14px] md:text-[16px] font-medium text-[#8a94a6] relative z-10">
                 {tile.formatCount(counts[tile.key])}
               </span>
               <img
                 src={tile.image}
                 alt=""
-                className="absolute right-[0px] bottom-[-2px] size-[80px] object-contain pointer-events-none select-none mix-blend-multiply"
+                className="absolute right-[0px] bottom-[-2px] md:right-[8px] md:bottom-[0px] size-[80px] md:size-[108px] lg:size-[116px] object-contain pointer-events-none select-none mix-blend-multiply"
               />
             </button>
           ))}
@@ -114,7 +114,7 @@ export function MobileCatalogSection({
     );
   }
 
-  // Active catalog state: show heading + horizontal subcategories (+ optional clinics/store promo)
+  // Active catalog state: heading + subcategories (+ optional clinics grid / store promo)
   const adCategories = SEO_CATEGORIES.filter((c) => c.type === "ad");
   const serviceCategories = SEO_CATEGORIES.filter((c) => c.type === "service" && c.id !== 9);
 
@@ -133,18 +133,21 @@ export function MobileCatalogSection({
     filteredClinics.length > 0;
 
   return (
-    <section aria-label={CATALOG_TITLES[activeCatalog]} className="md:hidden mb-[14px] space-y-[10px]">
+    <section
+      aria-label={CATALOG_TITLES[activeCatalog]}
+      className="mb-[14px] md:mb-[24px] space-y-[10px] md:space-y-[16px]"
+    >
       <div className="flex items-baseline justify-between gap-[8px] px-[2px]">
-        <h2 className="text-[18px] font-semibold text-[#323232] leading-tight">
+        <h2 className="text-[18px] md:text-[24px] font-semibold text-[#323232] leading-tight">
           {CATALOG_TITLES[activeCatalog]}
         </h2>
-        <span className="text-[14px] font-medium text-[#8a94a6] shrink-0">
+        <span className="text-[14px] md:text-[16px] font-medium text-[#8a94a6] shrink-0">
           {counts[activeCatalog]}
         </span>
       </div>
 
-      {/* Horizontal Subcategories Strip */}
-      <div className="w-full max-w-full flex items-center gap-[6px] overflow-x-auto no-scrollbar pb-[2px]">
+      {/* Horizontal Subcategories Strip (wraps cleanly on desktop) */}
+      <div className="w-full max-w-full flex items-center gap-[6px] md:gap-[10px] overflow-x-auto md:flex-wrap no-scrollbar pb-[2px]">
         {activeCatalog === "clinics" ? (
           <>
             {(
@@ -160,10 +163,10 @@ export function MobileCatalogSection({
                   key={tab.id}
                   type="button"
                   onClick={() => onSelectClinicSubTab(tab.id)}
-                  className={`px-[13px] py-[7px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  className={`px-[13px] py-[7px] md:px-[18px] md:py-[10px] rounded-full text-[14px] md:text-[16px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                     isActive
                       ? "bg-[#007de4] text-white shadow-[0_2px_10px_rgba(0,125,228,0.24)]"
-                      : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+                      : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
                   }`}
                 >
                   {tab.label}
@@ -176,10 +179,10 @@ export function MobileCatalogSection({
             <button
               type="button"
               onClick={() => onSelectCategory(null)}
-              className={`px-[13px] py-[7px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+              className={`px-[13px] py-[7px] md:px-[18px] md:py-[10px] rounded-full text-[14px] md:text-[16px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                 selectedCategoryId === null
                   ? "bg-[#007de4] text-white shadow-[0_2px_10px_rgba(0,125,228,0.24)]"
-                  : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+                  : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
               }`}
             >
               Все
@@ -192,16 +195,16 @@ export function MobileCatalogSection({
                   key={cat.id}
                   type="button"
                   onClick={() => onSelectCategory(isSelected ? null : cat.id)}
-                  className={`px-[13px] py-[7px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] transition-colors ${
+                  className={`px-[13px] py-[7px] md:px-[18px] md:py-[10px] rounded-full text-[14px] md:text-[16px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] md:gap-[7px] transition-colors ${
                     isSelected
                       ? "bg-[#007de4] text-white shadow-[0_2px_10px_rgba(0,125,228,0.24)]"
-                      : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)]"
+                      : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
                   }`}
                 >
                   <span>{cat.name}</span>
                   {catCount > 0 && (
                     <span
-                      className={`text-[12px] ${
+                      className={`text-[12px] md:text-[16px] ${
                         isSelected ? "text-white/85" : "text-[#8a94a6]"
                       }`}
                     >
@@ -221,17 +224,17 @@ export function MobileCatalogSection({
           href="https://wa.me/996778051119?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%81%D1%82%D0%B8%D1%82%D1%8C%20%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%20%D0%BD%D0%B0%20Kido%20Desk"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between gap-[10px] rounded-[20px] bg-gradient-to-r from-[#007de4] to-[#2e9bff] px-[14px] py-[12px] text-white shadow-[0_4px_14px_rgba(0,125,228,0.22)] active:scale-[0.99] transition-transform"
+          className="flex items-center justify-between gap-[10px] md:gap-[16px] rounded-[20px] md:rounded-[24px] bg-gradient-to-r from-[#007de4] to-[#2e9bff] px-[14px] py-[12px] md:px-[24px] md:py-[18px] text-white shadow-[0_4px_14px_rgba(0,125,228,0.22)] active:scale-[0.99] transition-transform"
         >
           <div className="min-w-0">
-            <p className="text-[14px] font-semibold leading-[1.25]">
+            <p className="text-[14px] md:text-[18px] font-semibold leading-[1.25]">
               Вы детский магазин?
             </p>
-            <p className="text-[12.5px] text-white/90 leading-[1.3] mt-[2px]">
+            <p className="text-[12.5px] md:text-[16px] text-white/90 leading-[1.3] mt-[2px]">
               Разместите витрину на Max — 2 месяца бесплатно
             </p>
           </div>
-          <span className="px-[12px] py-[7px] rounded-full bg-white text-[#007de4] text-[13px] font-semibold whitespace-nowrap shrink-0">
+          <span className="px-[12px] py-[7px] md:px-[20px] md:py-[10px] rounded-full bg-white text-[#007de4] text-[13px] md:text-[16px] font-semibold whitespace-nowrap shrink-0 hover:bg-[#f4f8ff] transition-colors">
             Подключить
           </span>
         </a>
@@ -239,65 +242,67 @@ export function MobileCatalogSection({
 
       {/* Bishkek Pediatric Hospitals & Clinics Directory */}
       {showClinicsList && (
-        <div className="space-y-[8px] pt-[2px]">
+        <div className="space-y-[8px] md:space-y-[12px] pt-[2px]">
           <div className="flex items-center justify-between px-[2px]">
-            <p className="text-[14px] font-semibold text-[#323232]">
+            <p className="text-[14px] md:text-[20px] font-semibold text-[#323232]">
               Больницы и клиники Бишкека
             </p>
-            <span className="text-[12.5px] text-[#8a94a6]">
+            <span className="text-[12.5px] md:text-[16px] text-[#8a94a6]">
               {filteredClinics.length}
             </span>
           </div>
-          <div className="space-y-[8px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[8px] md:gap-[16px]">
             {filteredClinics.map((clinic) => (
               <div
                 key={clinic.id}
-                className="bg-white rounded-[20px] p-[13px] shadow-[0_2px_10px_rgba(0,30,80,0.03)] space-y-[8px]"
+                className="bg-white rounded-[20px] md:rounded-[24px] p-[13px] md:p-[18px] shadow-[0_2px_10px_rgba(0,30,80,0.03)] flex flex-col justify-between gap-[8px] md:gap-[12px]"
               >
-                <div className="space-y-[4px]">
-                  <div className="flex items-start justify-between gap-[8px]">
-                    <p className="text-[14.5px] font-semibold text-[#323232] leading-[1.25]">
-                      {clinic.name}
+                <div className="space-y-[8px] md:space-y-[10px]">
+                  <div className="space-y-[4px]">
+                    <div className="flex items-start justify-between gap-[8px]">
+                      <p className="text-[14.5px] md:text-[18px] font-semibold text-[#323232] leading-[1.25]">
+                        {clinic.name}
+                      </p>
+                      <span
+                        className={`px-[8px] py-[2px] md:px-[10px] md:py-[3px] rounded-full text-[11.5px] md:text-[16px] font-medium shrink-0 ${
+                          clinic.kind === "hospital"
+                            ? "bg-[#ffe8ed] text-[#e11d48]"
+                            : "bg-[#deeaff] text-[#007de4]"
+                        }`}
+                      >
+                        {clinic.kind === "hospital" ? "Больница" : "Клиника"}
+                      </span>
+                    </div>
+                    <p className="text-[12.5px] md:text-[16px] text-[#8a94a6] leading-[1.3]">
+                      {clinic.address} · {clinic.hours}
                     </p>
-                    <span
-                      className={`px-[8px] py-[2px] rounded-full text-[11.5px] font-medium shrink-0 ${
-                        clinic.kind === "hospital"
-                          ? "bg-[#ffe8ed] text-[#e11d48]"
-                          : "bg-[#deeaff] text-[#007de4]"
-                      }`}
-                    >
-                      {clinic.kind === "hospital" ? "Больница" : "Клиника"}
-                    </span>
                   </div>
-                  <p className="text-[12.5px] text-[#8a94a6] leading-[1.3]">
-                    {clinic.address} · {clinic.hours}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-[5px]">
-                  {clinic.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-[8px] py-[3px] rounded-full bg-[#f4f7fc] text-[12px] font-medium text-[#526074]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  <div className="flex flex-wrap gap-[5px] md:gap-[6px]">
+                    {clinic.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-[8px] py-[3px] md:px-[10px] md:py-[4px] rounded-full bg-[#f4f7fc] text-[12px] md:text-[16px] font-medium text-[#526074]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
                 <div className="flex items-center gap-[8px] pt-[2px]">
                   <a
                     href={`tel:${clinic.phone.replace(/\s+/g, "")}`}
-                    className="flex-1 h-[36px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] font-semibold inline-flex items-center justify-center gap-[6px] active:scale-[0.98] transition-transform"
+                    className="flex-1 h-[36px] md:h-[42px] rounded-full bg-[#deeaff] text-[#007de4] text-[13px] md:text-[16px] font-semibold inline-flex items-center justify-center gap-[6px] hover:bg-[#cfe2ff] active:scale-[0.98] transition-all"
                   >
-                    <UiconPhone className="size-[14px]" />
+                    <UiconPhone className="size-[14px] md:size-[16px]" />
                     Позвонить
                   </a>
                   <a
                     href={`https://2gis.kg/bishkek/search/${encodeURIComponent(clinic.mapQuery)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 h-[36px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] font-semibold inline-flex items-center justify-center gap-[6px] active:scale-[0.98] transition-transform"
+                    className="flex-1 h-[36px] md:h-[42px] rounded-full bg-[#f0f4fa] text-[#323232] text-[13px] md:text-[16px] font-semibold inline-flex items-center justify-center gap-[6px] hover:bg-[#e5ecf6] active:scale-[0.98] transition-all"
                   >
-                    <UiconMarker className="size-[14px]" />
+                    <UiconMarker className="size-[14px] md:size-[16px]" />
                     2GIS
                   </a>
                 </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search, X } from "lucide-react";
 import {
   UiconArrowLeft,
   UiconBell,
@@ -12,8 +11,8 @@ import {
 import type { ListingType } from "@/types/database";
 
 interface TopHeaderProps {
-  activeType: ListingType;
-  onTypeChange: (type: ListingType) => void;
+  activeType?: ListingType;
+  onTypeChange?: (type: ListingType) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onSearchSubmit?: () => void;
@@ -28,8 +27,6 @@ interface TopHeaderProps {
 }
 
 export function TopHeader({
-  activeType,
-  onTypeChange,
   searchQuery,
   onSearchChange,
   onSearchSubmit,
@@ -124,49 +121,23 @@ export function TopHeader({
         </motion.button>
       </div>
 
-      {/* Desktop Header (Unchanged) */}
-      <div className="hidden md:flex max-w-[1920px] mx-auto px-[36px] items-center justify-between gap-[16px]">
-        {/* Tablet Search Toggle Button */}
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.92 }}
-          onClick={onOpenFilter}
-          aria-label="Поиск"
-          className="lg:hidden size-[52px] shrink-0 rounded-[32px] bg-white flex items-center justify-center p-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]"
-        >
-          <img src="/figma/dd6a4.svg" alt="Поиск" className="size-[24px]" />
-        </motion.button>
-
-        {/* Segmented Control: Объявления / Услуги */}
-        <div className="flex-1 lg:flex-none lg:w-[300px] h-[52px] bg-white rounded-full p-[5px] flex items-center relative shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
-          {(["ad", "service"] as const).map((tab) => {
-            const isActive = activeType === tab;
-            const label = tab === "ad" ? "Объявления" : "Услуги";
-            return (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => onTypeChange(tab)}
-                className={`relative flex-1 h-full rounded-full text-[16px] font-medium transition-colors z-10 ${
-                  isActive ? "text-[#007de4]" : "text-[#323232]"
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="board-type-pill"
-                    transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                    className="absolute inset-0 bg-[#deeaff] rounded-full -z-10"
-                  />
-                )}
-                {label}
-              </button>
-            );
-          })}
-        </div>
+      {/* Desktop Header (Unified Lalafo-style: Optional Back | Search Bar | Filters | Bell) */}
+      <div className="hidden md:flex max-w-[1920px] mx-auto px-[36px] items-center gap-[12px]">
+        {isInsideCatalog && (
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.95 }}
+            onClick={onBackFromCatalog}
+            className="h-[52px] px-[20px] rounded-full bg-white text-[#323232] hover:bg-[#f4f8ff] shadow-[0_2px_10px_rgba(0,30,80,0.04)] flex items-center gap-[8px] text-[16px] font-medium whitespace-nowrap shrink-0 transition-colors"
+          >
+            <UiconArrowLeft className="size-[18px] text-[#323232]" />
+            <span>Все каталоги</span>
+          </motion.button>
+        )}
 
         {/* Desktop Inline Search Bar */}
-        <div className="hidden lg:flex flex-1 h-[52px] bg-white rounded-full px-[20px] items-center gap-[10px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
-          <Search className="size-[17px] text-[#8a94a6] shrink-0" />
+        <div className="flex-1 min-w-0 h-[52px] bg-white rounded-full px-[20px] flex items-center gap-[10px] shadow-[0_2px_10px_rgba(0,30,80,0.04)]">
+          <UiconSearch className="size-[18px] text-[#8a94a6] shrink-0" />
           <input
             type="text"
             value={searchQuery}
@@ -177,20 +148,20 @@ export function TopHeader({
               }
             }}
             placeholder={
-              activeType === "ad"
-                ? "Поиск объявлений..."
-                : "Поиск услуг..."
+              activeCatalogTitle
+                ? `Поиск в «${activeCatalogTitle}»...`
+                : "Поиск вещей, магазинов, клиник и услуг..."
             }
-            className="w-full bg-transparent text-[15.5px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
+            className="w-full min-w-0 bg-transparent text-[16px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Очистить поиск"
-              className="text-[#8a94a6] hover:text-[#323232]"
+              className="text-[#8a94a6] hover:text-[#323232] shrink-0 p-[2px]"
             >
-              <X className="size-[15px]" />
+              <UiconCross className="size-[16px]" />
             </button>
           )}
         </div>
@@ -198,19 +169,31 @@ export function TopHeader({
         {/* Filter Button */}
         <motion.button
           type="button"
-          whileTap={{ scale: 0.92 }}
+          whileTap={{ scale: 0.95 }}
           onClick={onOpenFilter}
-          aria-label="Фильтр"
-          className="relative size-[52px] lg:w-auto lg:h-[52px] lg:px-[20px] shrink-0 rounded-[32px] bg-white flex items-center justify-center lg:gap-[10px] p-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)] hover:bg-[#f4f8ff] transition-colors"
+          aria-label="Фильтры"
+          className="relative h-[52px] px-[20px] shrink-0 rounded-full bg-white flex items-center justify-center gap-[8px] shadow-[0_2px_10px_rgba(0,30,80,0.04)] hover:bg-[#f4f8ff] transition-colors"
         >
-          <img src="/figma/7b371.svg" alt="Фильтр" className="size-[22px]" />
-          <span className="hidden lg:inline text-[15.5px] font-medium text-[#323232]">
-            Фильтры
-          </span>
+          <UiconSliders className="size-[19px] text-[#323232]" />
+          <span className="text-[16px] font-medium text-[#323232]">Фильтры</span>
           {hasActiveFilters && (
-            <span className="absolute top-[10px] right-[10px] lg:static size-[7px] rounded-full bg-[#007de4]" />
+            <span className="size-[8px] rounded-full bg-[#007de4]" />
           )}
         </motion.button>
+
+        {/* Notifications / Radar Button */}
+        {onOpenNotifications && (
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.95 }}
+            onClick={onOpenNotifications}
+            aria-label="Уведомления и радар"
+            title="Уведомления и радар"
+            className="size-[52px] shrink-0 rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.04)] hover:bg-[#f4f8ff] transition-colors"
+          >
+            <UiconBell className="size-[20px] text-[#323232]" />
+          </motion.button>
+        )}
       </div>
     </header>
   );
