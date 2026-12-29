@@ -218,10 +218,16 @@ export function BoardView({
               className={`px-[12px] py-[6px] md:px-[16px] md:py-[9px] rounded-full text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-[5px] transition-colors ${
                 isChildFilterActive && childProfile
                   ? "bg-[#007de4] text-white shadow-[0_2px_10px_rgba(0,125,228,0.28)]"
-                  : "bg-[#deeaff] text-[#007de4] hover:bg-[#cfe2ff]"
+                  : "bg-white text-[#323232] shadow-[0_2px_8px_rgba(0,30,80,0.03)] hover:bg-[#f4f8ff]"
               }`}
             >
-              <Baby className="size-[15px] shrink-0" />
+              <Baby
+                className={`size-[15px] shrink-0 ${
+                  isChildFilterActive && childProfile
+                    ? "text-white"
+                    : "text-[#007de4]"
+                }`}
+              />
               <span>
                 {childProfile
                   ? `${childProfile.name ? `${childProfile.name} · ` : ""}${getAgeGroupLabel(childProfile.ageGroup, true) ?? "Малыш"}`
