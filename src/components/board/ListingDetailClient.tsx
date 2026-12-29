@@ -20,9 +20,11 @@ import {
   Sparkles,
   Check,
   Baby,
+  Share2,
 } from "lucide-react";
 import { AuthPromptModal } from "@/components/auth/AuthPromptModal";
 import { StoryCardModal } from "@/components/board/StoryCardModal";
+import { FamilyShareSheet } from "@/components/favorites/FamilyShareSheet";
 import { TopHeader } from "@/components/board/TopHeader";
 import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
 import { useFavorites } from "@/lib/favorites";
@@ -60,8 +62,9 @@ export function ListingDetailClient({
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isStoryOpen, setIsStoryOpen] = useState(false);
+  const [isFamilyShareOpen, setIsFamilyShareOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const { isFavorite, toggleFavorite } = useFavorites();
+  const { isFavorite, toggleFavorite, favoriteIds } = useFavorites();
   const fav = isFavorite(listing.id);
 
   function handleDesktopTabChange(tab: NavTab) {
@@ -191,6 +194,19 @@ export function ListingDetailClient({
           </motion.button>
 
           <div className="flex items-center gap-[8px]">
+            {fav && (
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={() => setIsFamilyShareOpen(true)}
+                aria-label="Отправить подборку"
+                title="Отправить мужу / бабушке"
+                className="size-[45px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors"
+              >
+                <Share2 className="size-[19px]" strokeWidth={1.9} />
+              </motion.button>
+            )}
+
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
@@ -564,6 +580,12 @@ export function ListingDetailClient({
       <StoryCardModal
         listing={isStoryOpen ? listing : null}
         onClose={() => setIsStoryOpen(false)}
+      />
+
+      <FamilyShareSheet
+        isOpen={isFamilyShareOpen}
+        onClose={() => setIsFamilyShareOpen(false)}
+        listingIds={favoriteIds.length > 0 ? favoriteIds : [listing.id]}
       />
 
       <AuthPromptModal

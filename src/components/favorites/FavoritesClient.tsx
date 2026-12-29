@@ -4,25 +4,11 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  Heart,
-  Share2,
-  Copy,
-  Check,
-  Trash2,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowLeft, Heart, Share2, Trash2 } from "lucide-react";
 import { ListingCard } from "@/components/board/ListingCard";
+import { FamilyShareSheet } from "@/components/favorites/FamilyShareSheet";
 import { useFavorites } from "@/lib/favorites";
-import { SITE_URL } from "@/lib/seo";
 import type { ListingWithDetails } from "@/types/database";
-
-const NOTE_PRESETS = [
-  "Посмотри, что я выбрала для малыша",
-  "Какую коляску берём?",
-  "Что из этого купить?",
-];
 
 interface FavoritesClientProps {
   embedded?: boolean;
@@ -34,6 +20,7 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
 
   const [sharedIdsParam, setSharedIdsParam] = useState("");
   const [sharedNote, setSharedNote] = useState("");
+  const [isShareOpen, setIsShareOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -57,8 +44,6 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
 
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [note, setNote] = useState(NOTE_PRESETS[0]);
-  const [copied, setCopied] = useState(false);
 
   const idsKey = targetIds.join(",");
 
@@ -91,38 +76,6 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idsKey, hydrated, isSharedMode]);
-
-  const shareUrl = useMemo(() => {
-    if (favoriteIds.length === 0) return "";
-    const base =
-      typeof window !== "undefined" ? window.location.origin : SITE_URL;
-    const params = new URLSearchParams({
-      ids: favoriteIds.slice(0, 30).join(","),
-    });
-    if (note.trim()) params.set("note", note.trim());
-    return `${base}/favorites?${params.toString()}`;
-  }, [favoriteIds, note]);
-
-  function handleWhatsAppShare() {
-    if (!shareUrl) return;
-    const text = `${note.trim() || "Посмотри подборку на Kido Desk"}\n${shareUrl}`;
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  }
-
-  async function handleCopyLink() {
-    if (!shareUrl) return;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Ignore
-    }
-  }
 
   return (
     <div className={`min-h-dvh ${embedded ? "pb-[110px] md:pb-[48px]" : "pb-[48px]"}`}>
@@ -164,14 +117,28 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
           </div>
 
           {!isSharedMode && favoriteIds.length > 0 && (
-            <button
-              type="button"
-              onClick={clearFavorites}
-              className="h-[40px] px-[14px] rounded-full bg-white text-[#8a94a6] hover:text-red-500 text-[14px] font-medium flex items-center gap-[6px] shadow-[0_2px_10px_rgba(0,30,80,0.04)] transition-colors shrink-0"
-            >
-              <Trash2 className="size-[15px]" />
-              <span className="hidden sm:inline">Очистить</span>
-            </button>
+            <div className="flex items-center gap-[8px] shrink-0">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={() => setIsShareOpen(true)}
+                aria-label="Отправить подборку"
+                title="Отправить мужу / бабушке"
+                className="size-[40px] rounded-full bg-white text-[#007de4] flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] transition-colors shrink-0"
+              >
+                <Share2 className="size-[18px]" strokeWidth={1.9} />
+              </motion.button>
+
+              <button
+                type="button"
+                onClick={clearFavorites}
+                aria-label="Очистить избранное"
+                className="h-[40px] px-[12px] rounded-full bg-white text-[#8a94a6] hover:text-red-500 text-[14px] font-medium flex items-center gap-[6px] shadow-[0_2px_10px_rgba(0,30,80,0.04)] transition-colors shrink-0"
+              >
+                <Trash2 className="size-[15px]" />
+                <span className="hidden sm:inline">Очистить</span>
+              </button>
+            </div>
           )}
         </div>
       </header>
@@ -199,79 +166,6 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
             >
               Вся доска →
             </Link>
-          </div>
-        )}
-
-        {/* Family Share Box (Own Favorites Mode) */}
-        {!isSharedMode && listings.length > 0 && (
-          <div className="bg-white rounded-[28px] p-[18px] md:p-[22px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] space-y-[12px]">
-            <div className="flex items-center gap-[10px]">
-              <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
-                <Share2 className="size-[18px]" />
-              </div>
-              <div>
-                <h2 className="text-[17px] font-semibold text-[#323232] leading-tight">
-                  Отправить мужу / бабушке
-                </h2>
-                <p className="text-[13.5px] text-[#8a94a6]">
-                  Все выбранные карточки откроются по одной ссылке
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-[6px]">
-              {NOTE_PRESETS.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => setNote(preset)}
-                  className={`px-[12px] py-[6px] rounded-full text-[13px] font-medium transition-colors ${
-                    note === preset
-                      ? "bg-[#deeaff] text-[#007de4]"
-                      : "bg-[#f4f7fc] text-[#5e6a7d]"
-                  }`}
-                >
-                  {preset}
-                </button>
-              ))}
-            </div>
-
-            <input
-              type="text"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              placeholder="Подпись к подборке..."
-              maxLength={120}
-              className="w-full h-[44px] px-[16px] rounded-[16px] bg-[#f4f7fc] text-[15px] text-[#323232] placeholder:text-[#8a94a6] focus:outline-none focus:ring-2 focus:ring-[#007de4]/30"
-            />
-
-            <div className="flex flex-wrap gap-[8px]">
-              <button
-                type="button"
-                onClick={handleWhatsAppShare}
-                className="flex-1 min-w-[200px] h-[46px] px-[18px] rounded-full bg-[#16a34a] text-white text-[15px] font-medium flex items-center justify-center gap-[8px] shadow-[0_4px_14px_rgba(22,163,74,0.22)] active:scale-95 transition-transform"
-              >
-                <MessageCircle className="size-[17px]" />
-                Отправить в WhatsApp
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="h-[46px] px-[20px] rounded-full bg-[#deeaff] text-[#007de4] text-[15px] font-medium flex items-center justify-center gap-[6px] active:scale-95 transition-transform"
-              >
-                {copied ? (
-                  <>
-                    <Check className="size-[16px]" />
-                    Скопировано
-                  </>
-                ) : (
-                  <>
-                    <Copy className="size-[16px]" />
-                    Скопировать ссылку
-                  </>
-                )}
-              </button>
-            </div>
           </div>
         )}
 
@@ -320,6 +214,12 @@ export function FavoritesClient({ embedded = false }: FavoritesClientProps = {})
           </div>
         )}
       </main>
+
+      <FamilyShareSheet
+        isOpen={isShareOpen}
+        onClose={() => setIsShareOpen(false)}
+        listingIds={favoriteIds}
+      />
     </div>
   );
 }
