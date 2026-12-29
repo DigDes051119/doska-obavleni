@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus } from "lucide-react";
+import { Plus, Heart } from "lucide-react";
 import { APPLE_SNAPPY } from "@/lib/motion";
+import { useFavorites } from "@/lib/favorites";
 
-export type NavTab = "board" | "map" | "my-listings" | "profile";
+export type NavTab = "board" | "favorites" | "map" | "my-listings" | "profile";
 
 interface BottomNavProps {
   activeTab: NavTab;
@@ -13,8 +14,9 @@ interface BottomNavProps {
   desktopOnly?: boolean;
 }
 
-const NAV_TABS: { id: NavTab; label: string; iconSrc: string }[] = [
+const NAV_TABS: { id: NavTab; label: string; iconSrc?: string }[] = [
   { id: "board", label: "Доска", iconSrc: "/figma/71c68.svg" },
+  { id: "favorites", label: "Избранное" },
   { id: "my-listings", label: "Мои объявления", iconSrc: "/figma/86cf0.svg" },
   { id: "map", label: "Карта", iconSrc: "/figma/map-pin.svg" },
   { id: "profile", label: "Профиль", iconSrc: "/figma/26487.svg" },
@@ -25,61 +27,85 @@ export function BottomNav({
   onTabChange,
   desktopOnly = false,
 }: BottomNavProps) {
+  const { count: favoritesCount } = useFavorites();
+
   return (
     <>
       {/* Mobile Bottom Capsule Bar */}
       {!desktopOnly && (
         <nav
           aria-label="Основная навигация"
-          className="md:hidden fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[332px] bg-white rounded-[32px] p-[5px] flex items-center gap-[4px] z-40 shadow-[0px_180px_25px_rgba(0,0,0,0),0px_115px_23px_rgba(0,0,0,0.01),0px_65px_19.5px_rgba(0,0,0,0.04),0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
+          className="md:hidden fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[384px] bg-white rounded-[32px] p-[5px] flex items-center gap-[2px] z-40 shadow-[0px_180px_25px_rgba(0,0,0,0),0px_115px_23px_rgba(0,0,0,0.01),0px_65px_19.5px_rgba(0,0,0,0.04),0px_29px_14.5px_rgba(0,0,0,0.06),0px_7px_8px_rgba(0,0,0,0.07)]"
         >
-        {NAV_TABS.map((tab) => {
-          const isActive = activeTab === tab.id;
+          {NAV_TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const isFav = tab.id === "favorites";
 
-          return (
-            <motion.button
-              key={tab.id}
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              onClick={() => onTabChange?.(tab.id)}
-              className={`relative rounded-[52px] py-[13px] flex items-center justify-center gap-[6px] transition-colors ${
-                isActive
-                  ? "px-[12px] shrink-0 text-white"
-                  : "flex-1 px-[4px] text-[#323232]"
-              }`}
-            >
-              {isActive && (
-                <motion.div
-                  layoutId="bottom-nav-pill"
-                  transition={APPLE_SNAPPY}
-                  className="absolute inset-0 bg-[#007de4] rounded-[52px] -z-10"
-                />
-              )}
-              <motion.img
-                src={tab.iconSrc}
-                alt={tab.label}
-                animate={isActive ? { scale: [1, 1.14, 1] } : { scale: 1 }}
-                transition={{ duration: 0.25 }}
-                className={`size-[20px] shrink-0 ${
-                  isActive ? "brightness-0 invert" : "brightness-0 opacity-80"
+            return (
+              <motion.button
+                key={tab.id}
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                onClick={() => onTabChange?.(tab.id)}
+                aria-label={tab.label}
+                className={`relative rounded-[52px] py-[13px] flex items-center justify-center gap-[5px] transition-colors ${
+                  isActive
+                    ? "px-[11px] shrink-0 text-white"
+                    : "flex-1 px-[4px] text-[#323232]"
                 }`}
-              />
-              <AnimatePresence mode="popLayout">
+              >
                 {isActive && (
-                  <motion.span
-                    initial={{ opacity: 0, width: 0 }}
-                    animate={{ opacity: 1, width: "auto" }}
-                    exit={{ opacity: 0, width: 0 }}
-                    transition={{ duration: 0.18 }}
-                    className="text-[16px] font-normal leading-none whitespace-nowrap overflow-hidden"
-                  >
-                    {tab.label}
-                  </motion.span>
+                  <motion.div
+                    layoutId="bottom-nav-pill"
+                    transition={APPLE_SNAPPY}
+                    className="absolute inset-0 bg-[#007de4] rounded-[52px] -z-10"
+                  />
                 )}
-              </AnimatePresence>
-            </motion.button>
-          );
-        })}
+                <span className="relative flex items-center justify-center shrink-0">
+                  {isFav ? (
+                    <Heart
+                      className={`size-[20px] shrink-0 ${
+                        isActive
+                          ? "text-white fill-white"
+                          : favoritesCount > 0
+                            ? "text-[#e11d48] fill-[#e11d48]"
+                            : "text-[#323232] opacity-80"
+                      }`}
+                      strokeWidth={1.9}
+                    />
+                  ) : (
+                    <motion.img
+                      src={tab.iconSrc}
+                      alt={tab.label}
+                      animate={isActive ? { scale: [1, 1.14, 1] } : { scale: 1 }}
+                      transition={{ duration: 0.25 }}
+                      className={`size-[20px] shrink-0 ${
+                        isActive ? "brightness-0 invert" : "brightness-0 opacity-80"
+                      }`}
+                    />
+                  )}
+                  {isFav && favoritesCount > 0 && !isActive && (
+                    <span className="absolute -top-[5px] -right-[7px] min-w-[15px] h-[15px] px-[3px] rounded-full bg-[#007de4] text-white text-[11px] font-semibold flex items-center justify-center leading-none">
+                      {favoritesCount > 99 ? "99+" : favoritesCount}
+                    </span>
+                  )}
+                </span>
+                <AnimatePresence mode="popLayout">
+                  {isActive && (
+                    <motion.span
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: "auto" }}
+                      exit={{ opacity: 0, width: 0 }}
+                      transition={{ duration: 0.18 }}
+                      className="text-[15px] font-medium leading-none whitespace-nowrap overflow-hidden"
+                    >
+                      {tab.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            );
+          })}
         </nav>
       )}
 
@@ -115,12 +141,13 @@ export function BottomNav({
           >
             {NAV_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
+              const isFav = tab.id === "favorites";
               return (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => onTabChange?.(tab.id)}
-                  className={`relative h-[46px] px-[22px] rounded-full flex items-center gap-[9px] text-[15.5px] font-medium whitespace-nowrap transition-colors z-10 ${
+                  className={`relative h-[46px] px-[20px] rounded-full flex items-center gap-[8px] text-[16px] font-medium whitespace-nowrap transition-colors z-10 ${
                     isActive
                       ? "text-white"
                       : "text-[#323232] hover:bg-[#f4f8ff]"
@@ -133,16 +160,40 @@ export function BottomNav({
                       className="absolute inset-0 bg-[#007de4] rounded-full -z-10"
                     />
                   )}
-                  <img
-                    src={tab.iconSrc}
-                    alt=""
-                    className={`size-[18px] shrink-0 ${
-                      isActive
-                        ? "brightness-0 invert"
-                        : "brightness-0 opacity-75"
-                    }`}
-                  />
+                  {isFav ? (
+                    <Heart
+                      className={`size-[18px] shrink-0 ${
+                        isActive
+                          ? "text-white fill-white"
+                          : favoritesCount > 0
+                            ? "text-[#e11d48] fill-[#e11d48]"
+                            : "text-[#323232] opacity-75"
+                      }`}
+                      strokeWidth={1.9}
+                    />
+                  ) : (
+                    <img
+                      src={tab.iconSrc}
+                      alt=""
+                      className={`size-[18px] shrink-0 ${
+                        isActive
+                          ? "brightness-0 invert"
+                          : "brightness-0 opacity-75"
+                      }`}
+                    />
+                  )}
                   <span>{tab.label}</span>
+                  {isFav && favoritesCount > 0 && (
+                    <span
+                      className={`min-w-[22px] h-[22px] px-[6px] rounded-full text-[13px] font-semibold flex items-center justify-center ${
+                        isActive
+                          ? "bg-white/25 text-white"
+                          : "bg-[#ffe8ed] text-[#e11d48]"
+                      }`}
+                    >
+                      {favoritesCount > 99 ? "99+" : favoritesCount}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -151,7 +202,7 @@ export function BottomNav({
           {/* Right Primary CTA */}
           <Link
             href="/my-listings/new"
-            className="h-[48px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[15.5px] font-medium flex items-center gap-[8px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
+            className="h-[48px] px-[22px] rounded-full bg-[#007de4] hover:bg-[#006ecc] text-white text-[16px] font-medium flex items-center gap-[8px] whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(0,125,228,0.26)] transition-colors"
           >
             <Plus className="size-[17px]" strokeWidth={2.2} />
             Подать объявление

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { APPLE_EASE } from "@/lib/motion";
 import { createClient } from "@/lib/supabase/client";
 import { BoardView } from "@/components/board/BoardView";
+import { FavoritesClient } from "@/components/favorites/FavoritesClient";
 import { MapView } from "@/components/map/MapView";
 import { MyListingsView } from "@/components/my-listings/MyListingsView";
 import { ProfileView } from "@/components/profile/ProfileView";
@@ -39,6 +40,7 @@ export function AppShell({
       const tabParam = new URLSearchParams(window.location.search).get("tab");
       if (
         tabParam === "board" ||
+        tabParam === "favorites" ||
         tabParam === "map" ||
         tabParam === "my-listings" ||
         tabParam === "profile"
@@ -83,6 +85,18 @@ export function AppShell({
               }}
               hideBottomNav
             />
+          </motion.div>
+        )}
+
+        {activeTab === "favorites" && (
+          <motion.div
+            key="favorites"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={APPLE_EASE}
+          >
+            <FavoritesClient embedded />
           </motion.div>
         )}
 

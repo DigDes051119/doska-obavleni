@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -24,13 +24,24 @@ const NOTE_PRESETS = [
   "Что из этого купить?",
 ];
 
-export function FavoritesClient() {
+interface FavoritesClientProps {
+  embedded?: boolean;
+}
+
+export function FavoritesClient({ embedded = false }: FavoritesClientProps = {}) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { favoriteIds, hydrated, clearFavorites } = useFavorites();
 
-  const sharedIdsParam = searchParams.get("ids") ?? "";
-  const sharedNote = searchParams.get("note") ?? "";
+  const [sharedIdsParam, setSharedIdsParam] = useState("");
+  const [sharedNote, setSharedNote] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    setSharedIdsParam(params.get("ids") ?? "");
+    setSharedNote(params.get("note") ?? "");
+  }, []);
+
   const isSharedMode = sharedIdsParam.trim().length > 0;
 
   const targetIds = useMemo(() => {
@@ -114,23 +125,29 @@ export function FavoritesClient() {
   }
 
   return (
-    <div className="min-h-dvh pb-[48px]">
-      <header className="sticky top-0 z-30 px-[19px] md:px-[36px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md">
+    <div className={`min-h-dvh ${embedded ? "pb-[110px] md:pb-[48px]" : "pb-[48px]"}`}>
+      <header
+        className={`sticky top-0 ${
+          embedded ? "md:top-[80px] " : ""
+        }z-30 px-[19px] md:px-[36px] pt-[19px] pb-[12px] bg-[#e9f0fb]/85 backdrop-blur-md`}
+      >
         <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-[12px]">
           <div className="flex items-center gap-[12px] min-w-0">
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.92 }}
-              onClick={() =>
-                typeof window !== "undefined" && window.history.length > 1
-                  ? router.back()
-                  : router.push("/")
-              }
-              aria-label="Назад"
-              className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
-            >
-              <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
-            </motion.button>
+            {!embedded && (
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={() =>
+                  typeof window !== "undefined" && window.history.length > 1
+                    ? router.back()
+                    : router.push("/")
+                }
+                aria-label="Назад"
+                className="size-[45px] rounded-full bg-white flex items-center justify-center text-[#323232] shadow-[0_2px_10px_rgba(0,30,80,0.06)] shrink-0"
+              >
+                <ArrowLeft className="size-[20px]" strokeWidth={1.85} />
+              </motion.button>
+            )}
             <div className="min-w-0">
               <h1 className="text-[21px] font-semibold text-[#323232] truncate leading-tight">
                 {isSharedMode ? "Подборка от близких" : "Избранное"}

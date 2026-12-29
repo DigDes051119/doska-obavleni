@@ -26,6 +26,14 @@ const SECTION_STEPS: Record<NavTab, OnboardingStep[]> = {
       image: "/illustrations/empty-board.jpg",
     },
   ],
+  favorites: [
+    {
+      title: "Избранное и семья",
+      description:
+        "Сохраняйте понравившиеся объявления сердечком и отправляйте подборку мужу или бабушке одной ссылкой в WhatsApp.",
+      image: "/illustrations/empty-board.jpg",
+    },
+  ],
   "my-listings": [
     {
       title: "Размещайте за минуту",

@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, Heart } from "lucide-react";
+import { Search, X } from "lucide-react";
 import type { ListingType } from "@/types/database";
 
 interface TopHeaderProps {
@@ -15,7 +14,6 @@ interface TopHeaderProps {
   onToggleSearch: () => void;
   onOpenFilter: () => void;
   hasActiveFilters?: boolean;
-  favoritesCount?: number;
   desktopOnly?: boolean;
 }
 
@@ -29,7 +27,6 @@ export function TopHeader({
   onToggleSearch,
   onOpenFilter,
   hasActiveFilters = false,
-  favoritesCount = 0,
   desktopOnly = false,
 }: TopHeaderProps) {
   return (
@@ -111,26 +108,6 @@ export function TopHeader({
             </button>
           )}
         </div>
-
-        {/* Favorites Button */}
-        <Link
-          href="/favorites"
-          aria-label="Избранное"
-          title="Избранное"
-          className="relative size-[45px] md:size-[52px] shrink-0 rounded-[32px] bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(0,30,80,0.04)] hover:bg-[#f4f8ff] transition-colors text-[#323232]"
-        >
-          <Heart
-            className={`size-[20px] ${
-              favoritesCount > 0 ? "text-[#e11d48] fill-[#e11d48]" : "text-[#323232]"
-            }`}
-            strokeWidth={1.85}
-          />
-          {favoritesCount > 0 && (
-            <span className="absolute -top-[2px] -right-[2px] min-w-[18px] h-[18px] px-[4px] md:min-w-[24px] md:h-[24px] md:px-[6px] rounded-full bg-[#007de4] text-white text-[11px] font-semibold flex items-center justify-center ring-2 ring-[#e9f0fb]">
-              {favoritesCount > 99 ? "99+" : favoritesCount}
-            </span>
-          )}
-        </Link>
 
         {/* Filter Button */}
         <motion.button

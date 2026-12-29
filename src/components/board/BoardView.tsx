@@ -12,7 +12,6 @@ import { ProductRadarModal } from "./ProductRadarModal";
 import { BoardSkeleton } from "@/components/ui/Skeletons";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { SEO_CATEGORIES } from "@/lib/seo";
-import { useFavorites } from "@/lib/favorites";
 import {
   CHILD_PROFILE_EVENT,
   getAgeGroupLabel,
@@ -45,7 +44,6 @@ export function BoardView({
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const [sortOrder, setSortOrder] = useState<"newest" | "price_asc" | "price_desc">("newest");
 
-  const { count: favoritesCount } = useFavorites();
   const [childProfile, setChildProfile] = useState<ChildProfile | null>(null);
   const [isChildFilterActive, setIsChildFilterActive] = useState(false);
   const [isChildModalOpen, setIsChildModalOpen] = useState(false);
@@ -203,7 +201,6 @@ export function BoardView({
         onToggleSearch={() => setIsSearchOpen((prev) => !prev)}
         onOpenFilter={() => setIsFilterOpen(true)}
         hasActiveFilters={selectedCategoryId !== null || sortOrder !== "newest" || isChildFilterActive}
-        favoritesCount={favoritesCount}
       />
 
       {/* Fixed Horizontal Category Pills under TopHeader (for both Ads and Services) */}

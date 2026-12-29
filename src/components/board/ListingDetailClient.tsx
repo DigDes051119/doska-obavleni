@@ -61,12 +61,14 @@ export function ListingDetailClient({
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isStoryOpen, setIsStoryOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const { isFavorite, toggleFavorite, count: favoritesCount } = useFavorites();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const fav = isFavorite(listing.id);
 
   function handleDesktopTabChange(tab: NavTab) {
     if (tab === "board") {
       router.push("/");
+    } else if (tab === "favorites") {
+      router.push("/?tab=favorites");
     } else if (tab === "my-listings") {
       router.push("/my-listings");
     } else if (tab === "map") {
@@ -173,7 +175,6 @@ export function ListingDetailClient({
         isSearchOpen={false}
         onToggleSearch={() => {}}
         onOpenFilter={() => router.push(`/?type=${listing.type}&filter=1`)}
-        favoritesCount={favoritesCount}
       />
 
       {/* Top Bar */}
