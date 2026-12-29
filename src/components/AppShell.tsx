@@ -3,7 +3,7 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { APPLE_EASE } from "@/lib/motion";
+import { IOS_TAB_TRANSITION } from "@/lib/motion";
 import { createClient } from "@/lib/supabase/client";
 import { BoardView } from "@/components/board/BoardView";
 import { FavoritesClient } from "@/components/favorites/FavoritesClient";
@@ -71,10 +71,10 @@ export function AppShell({
         {activeTab === "board" && (
           <motion.div
             key="board"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={APPLE_EASE}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={IOS_TAB_TRANSITION}
           >
             <BoardView
               initialListings={initialListings}
@@ -91,10 +91,10 @@ export function AppShell({
         {activeTab === "favorites" && (
           <motion.div
             key="favorites"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={APPLE_EASE}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={IOS_TAB_TRANSITION}
           >
             <FavoritesClient embedded />
           </motion.div>
@@ -103,10 +103,10 @@ export function AppShell({
         {activeTab === "map" && (
           <motion.div
             key="map"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={APPLE_EASE}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={IOS_TAB_TRANSITION}
           >
             <MapView />
           </motion.div>
@@ -115,10 +115,10 @@ export function AppShell({
         {activeTab === "my-listings" && (
           <motion.div
             key="my-listings"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={APPLE_EASE}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={IOS_TAB_TRANSITION}
           >
             <MyListingsView />
           </motion.div>
@@ -127,10 +127,10 @@ export function AppShell({
         {activeTab === "profile" && (
           <motion.div
             key="profile"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={APPLE_EASE}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={IOS_TAB_TRANSITION}
           >
             <ProfileView />
           </motion.div>

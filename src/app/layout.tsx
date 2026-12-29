@@ -5,6 +5,7 @@ import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { CookieBanner } from "@/components/legal/CookieBanner";
 import { PushRegistrar } from "@/components/funnel/PushRegistrar";
 import { FunnelPopup } from "@/components/funnel/FunnelPopup";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -145,7 +146,7 @@ export default function RootLayout({
         />
         {/* Adaptive shell: mobile-first up to 430px, capped at 1920px on wide screens */}
         <div className="relative w-full max-w-[430px] md:max-w-[1920px] min-h-dvh bg-[#e9f0fb] overflow-x-clip">
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </div>
         <VisitTracker />
         <CookieBanner />

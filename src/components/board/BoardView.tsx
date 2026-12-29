@@ -23,6 +23,7 @@ import { ProductRadarModal } from "./ProductRadarModal";
 import { BoardSkeleton } from "@/components/ui/Skeletons";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { BISHKEK_CLINICS } from "@/lib/bishkek-clinics";
+import { IOS_BEZIER } from "@/lib/motion";
 import {
   rankListingsForUser,
   recordCategoryVisit,
@@ -56,6 +57,7 @@ export function BoardView({
 }: BoardViewProps = {}) {
   const [activeType, setActiveType] = useState<ListingType>("ad");
   const [activeCatalog, setActiveCatalog] = useState<CatalogKey | null>(null);
+  const [catalogDirection, setCatalogDirection] = useState<number>(1);
   const [clinicSubTab, setClinicSubTab] = useState<ClinicSubTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -331,6 +333,7 @@ export function BoardView({
   );
 
   const handleSelectCatalog = useCallback((catalog: CatalogKey) => {
+    setCatalogDirection(1);
     setActiveCatalog(catalog);
     setSelectedCategoryId(null);
     setClinicSubTab("all");
@@ -342,6 +345,7 @@ export function BoardView({
   }, []);
 
   const handleBackFromCatalog = useCallback(() => {
+    setCatalogDirection(-1);
     setActiveCatalog(null);
     setSelectedCategoryId(null);
     setClinicSubTab("all");
@@ -492,6 +496,7 @@ export function BoardView({
             categoryCounts={categoryCounts}
             searchQuery={searchQuery}
             clinics={BISHKEK_CLINICS}
+            direction={catalogDirection}
           />
 
           {/* Feed Heading */}
@@ -526,7 +531,13 @@ export function BoardView({
           ) : (
             <>
               {feedResult.listings.length > 0 && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[20px]">
+                <motion.div
+                  key={`${activeCatalog ?? "home"}-${selectedCategoryId ?? "all"}-${clinicSubTab}`}
+                  initial={{ opacity: 0.4, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: IOS_BEZIER }}
+                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[20px]"
+                >
                   {feedResult.listings.map((item, idx) => (
                     <ListingCard
                       key={item.id}
@@ -535,7 +546,7 @@ export function BoardView({
                       onSelect={handleSelectListing}
                     />
                   ))}
-                </div>
+                </motion.div>
               )}
 
               {feedResult.listings.length === 0 && !hideEmptyStateOnClinicsHospitals && (
