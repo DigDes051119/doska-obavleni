@@ -144,7 +144,7 @@ export function MobileCatalogSection({
       </div>
 
       {/* Horizontal Subcategories Strip */}
-      <div className="flex items-center gap-[6px] overflow-x-auto no-scrollbar pb-[2px] -mx-[19px] px-[19px]">
+      <div className="w-full max-w-full flex items-center gap-[6px] overflow-x-auto no-scrollbar pb-[2px]">
         {activeCatalog === "clinics" ? (
           <>
             {(

@@ -503,8 +503,8 @@ export function BoardView({
       </nav>
 
       {/* Main Scrollable Content */}
-      <main className="mt-[76px] md:mt-[132px] mx-[19px] md:mx-0 h-[calc(100dvh-76px)] md:h-[calc(100dvh-212px)] overflow-y-auto no-scrollbar rounded-t-[28px] pb-[104px] md:pb-[40px]">
-        <div className="max-w-[1920px] mx-auto md:px-[36px]">
+      <main className="mt-[76px] md:mt-[132px] px-[19px] md:px-0 h-[calc(100dvh-76px)] md:h-[calc(100dvh-212px)] overflow-y-auto overflow-x-hidden no-scrollbar pb-[104px] md:pb-[40px]">
+        <div className="w-full max-w-[1920px] mx-auto md:px-[36px] overflow-x-hidden">
           {/* Mobile Smart Filter Chips Row */}
           <div className="md:hidden flex items-center gap-[6px] overflow-x-auto no-scrollbar pb-[10px]">
             <button
