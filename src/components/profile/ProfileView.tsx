@@ -44,10 +44,13 @@ import {
   UiconEnvelope,
   UiconHeart,
   UiconMarker,
+  UiconMoon,
   UiconPhone,
   UiconSignOut,
+  UiconSun,
   UiconUser,
 } from "@/components/ui/Uicons";
+import { useTheme } from "@/lib/theme";
 import { createClient } from "@/lib/supabase/client";
 import { convertToWebp } from "@/lib/image/toWebp";
 import { ProfileSkeleton } from "@/components/ui/Skeletons";
@@ -81,6 +84,61 @@ const PROFILE_LEGAL_ITEMS = [
     badge: "OK",
   },
 ];
+
+function ThemeSettingsCard() {
+  const { theme, isDark, setTheme, mounted } = useTheme();
+  const activeTheme = mounted ? theme : "light";
+
+  return (
+    <div className="bg-white rounded-[28px] px-[18px] py-[14px] md:px-[22px] md:py-[16px] flex items-center justify-between gap-[12px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
+      <div className="flex items-center gap-[12px] min-w-0">
+        <div className="size-[38px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center shrink-0">
+          {mounted && isDark ? (
+            <UiconSun className="size-[18px]" />
+          ) : (
+            <UiconMoon className="size-[18px]" />
+          )}
+        </div>
+        <div className="min-w-0">
+          <p className="text-[16px] font-semibold text-[#323232] truncate">
+            Тема оформления
+          </p>
+          <p className="text-[14px] text-[#8a94a6] truncate">
+            {mounted && isDark ? "Тёмная тема" : "Светлая тема"}
+          </p>
+        </div>
+      </div>
+      <div className="h-[38px] bg-[#f0f4fa] rounded-full p-[3px] flex items-center shrink-0">
+        <button
+          type="button"
+          onClick={() => setTheme("light")}
+          className={`h-full px-[11px] rounded-full text-[13px] font-medium flex items-center gap-[4px] transition-colors ${
+            activeTheme === "light"
+              ? "bg-white text-[#007de4] shadow-sm"
+              : "text-[#8a94a6]"
+          }`}
+          aria-label="Светлая тема"
+        >
+          <UiconSun className="size-[14px]" />
+          <span className="hidden sm:inline">Светлая</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setTheme("dark")}
+          className={`h-full px-[11px] rounded-full text-[13px] font-medium flex items-center gap-[4px] transition-colors ${
+            activeTheme === "dark"
+              ? "bg-[#007de4] text-white shadow-sm"
+              : "text-[#8a94a6]"
+          }`}
+          aria-label="Тёмная тема"
+        >
+          <UiconMoon className="size-[14px]" />
+          <span className="hidden sm:inline">Тёмная</span>
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function LegalLinksSection() {
   return (
@@ -704,6 +762,7 @@ export function ProfileView() {
           </div>
 
           <div className="hidden md:block space-y-[16px]">
+            <ThemeSettingsCard />
             <PushSettingsCard
               segment={
                 profile.plan === "pro" || profile.plan === "max"
@@ -809,6 +868,7 @@ export function ProfileView() {
             </motion.button>
 
             <div className="md:hidden space-y-[14px]">
+              <ThemeSettingsCard />
               {quickFeatureCards}
               <PushSettingsCard
                 segment={
@@ -895,6 +955,7 @@ export function ProfileView() {
 
       {!isLoading && !profile && (
         <div className="mt-[18px] space-y-[18px] max-w-[440px] mx-auto">
+          <ThemeSettingsCard />
           {quickFeatureCards}
           <PushSettingsCard segment="parent" />
           <LegalLinksSection />

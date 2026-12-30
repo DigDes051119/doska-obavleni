@@ -2,9 +2,17 @@
 
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { UiconHeadset, UiconHeart, UiconInstagram, UiconPlus } from "@/components/ui/Uicons";
+import {
+  UiconHeadset,
+  UiconHeart,
+  UiconInstagram,
+  UiconMoon,
+  UiconPlus,
+  UiconSun,
+} from "@/components/ui/Uicons";
 import { APPLE_SNAPPY } from "@/lib/motion";
 import { useFavorites } from "@/lib/favorites";
+import { useTheme } from "@/lib/theme";
 
 export type NavTab = "board" | "favorites" | "map" | "my-listings" | "profile";
 
@@ -28,6 +36,7 @@ export function BottomNav({
   desktopOnly = false,
 }: BottomNavProps) {
   const { count: favoritesCount } = useFavorites();
+  const { isDark, toggleTheme, mounted } = useTheme();
 
   return (
     <>
@@ -199,8 +208,21 @@ export function BottomNav({
             })}
           </nav>
 
-          {/* Right Controls: Instagram, Support & Primary CTA */}
+          {/* Right Controls: Theme, Instagram, Support & Primary CTA */}
           <div className="flex items-center gap-[10px] shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={mounted && isDark ? "Включить светлую тему" : "Включить тёмную тему"}
+              title={mounted && isDark ? "Светлая тема" : "Тёмная тема"}
+              className="size-[48px] rounded-full bg-white text-[#323232] hover:bg-[#f4f8ff] hover:text-[#007de4] shadow-[0_6px_22px_rgba(0,30,80,0.06)] flex items-center justify-center transition-colors shrink-0"
+            >
+              {mounted && isDark ? (
+                <UiconSun className="size-[20px]" />
+              ) : (
+                <UiconMoon className="size-[19px]" />
+              )}
+            </button>
             <a
               href="https://www.instagram.com/kido_desk_kg?knvt=MWxpZ2RiZmhybXM1cA=="
               target="_blank"

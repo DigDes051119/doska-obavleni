@@ -138,7 +138,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={interTight.variable}>
+    <html lang="ru" className={interTight.variable} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('kido_theme_v1');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0b111b');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="font-[family-name:var(--font-inter-tight)] antialiased bg-[#e9f0fb] text-[#323232] min-h-dvh flex justify-center">
         <script
           type="application/ld+json"
