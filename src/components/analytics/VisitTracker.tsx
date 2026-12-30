@@ -76,6 +76,16 @@ export function VisitTracker() {
     if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
     if (!isAnalyticsAllowed()) return;
 
+    // Deduplicate identical route visits within 3 minutes to protect DB writes during traffic spikes
+    const dedupKey = `kido_visit_dedup_v1:${pathname}`;
+    try {
+      const lastTs = Number(window.sessionStorage.getItem(dedupKey) || 0);
+      if (lastTs && Date.now() - lastTs < 180_000) return;
+      window.sessionStorage.setItem(dedupKey, String(Date.now()));
+    } catch {
+      // Ignore sessionStorage errors
+    }
+
     const visitorId = getVisitorId();
 
     const { device, os, browser } = detect(navigator.userAgent);

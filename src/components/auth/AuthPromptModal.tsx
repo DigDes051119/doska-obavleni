@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { InAppBrowserAuth } from "@/components/auth/InAppBrowserAuth";
 import { UiconEnvelope, UiconUser } from "@/components/ui/Uicons";
 
 interface AuthPromptModalProps {
@@ -42,16 +43,16 @@ export function AuthPromptModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
             onClick={onClose}
             className="fixed inset-0 bg-black/35 backdrop-blur-[3px] z-[110]"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, filter: "blur(6px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, scale: 0.94, filter: "blur(4px)" }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-38px)] max-w-[340px] bg-white rounded-[28px] p-[24px] z-[110] shadow-2xl text-center space-y-[16px]"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-38px)] max-w-[360px] max-h-[90dvh] overflow-y-auto bg-white rounded-[28px] p-[24px] z-[110] shadow-2xl text-center space-y-[14px]"
           >
             <button
               type="button"
@@ -62,8 +63,8 @@ export function AuthPromptModal({
               <X className="size-[16px]" />
             </button>
 
-            <div className="size-[60px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
-              <UiconUser className="size-[26px]" />
+            <div className="size-[56px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center mx-auto">
+              <UiconUser className="size-[24px]" />
             </div>
 
             <div className="space-y-[6px]">
@@ -85,6 +86,8 @@ export function AuthPromptModal({
               <UiconEnvelope className="size-[17px]" />
               Войти с помощью Google
             </motion.button>
+
+            <InAppBrowserAuth nextPath={nextPath} />
           </motion.div>
         </>
       )}

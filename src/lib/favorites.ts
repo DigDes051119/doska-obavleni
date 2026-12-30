@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { hasSupabaseAuthCookie } from "@/lib/in-app-browser";
 
 const FAVORITES_STORAGE_KEY = "kido_favorites_v1";
 const FAVORITES_EVENT = "kido:favorites-changed";
@@ -77,7 +78,7 @@ export function useFavorites() {
     window.addEventListener(FAVORITES_EVENT, onChanged);
     window.addEventListener("storage", onStorage);
 
-    if (!serverSyncAttempted) {
+    if (!serverSyncAttempted && hasSupabaseAuthCookie()) {
       serverSyncAttempted = true;
       fetch("/api/favorites")
         .then(async (res) => {
@@ -121,16 +122,18 @@ export function useFavorites() {
     const next = exists ? current.filter((x) => x !== id) : [id, ...current];
     writeLocalFavorites(next);
 
-    if (exists) {
-      fetch(`/api/favorites?listing_id=${encodeURIComponent(id)}`, {
-        method: "DELETE",
-      }).catch(() => {});
-    } else {
-      fetch("/api/favorites", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ listing_id: id }),
-      }).catch(() => {});
+    if (hasSupabaseAuthCookie()) {
+      if (exists) {
+        fetch(`/api/favorites?listing_id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        }).catch(() => {});
+      } else {
+        fetch("/api/favorites", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ listing_id: id }),
+        }).catch(() => {});
+      }
     }
 
     return !exists;
@@ -139,10 +142,12 @@ export function useFavorites() {
   const clearFavorites = useCallback(() => {
     const current = readLocalFavorites();
     writeLocalFavorites([]);
-    for (const id of current) {
-      fetch(`/api/favorites?listing_id=${encodeURIComponent(id)}`, {
-        method: "DELETE",
-      }).catch(() => {});
+    if (hasSupabaseAuthCookie()) {
+      for (const id of current) {
+        fetch(`/api/favorites?listing_id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        }).catch(() => {});
+      }
     }
   }, []);
 

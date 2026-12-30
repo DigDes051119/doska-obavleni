@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import { ok } from "@/lib/api/response";
 
 export const dynamic = "force-dynamic";
@@ -268,7 +269,12 @@ export async function GET(request: Request) {
   const forceRefresh = searchParams.get("refresh") === "1";
 
   if (!forceRefresh && cachedResponse && Date.now() < cachedResponse.expiresAt) {
-    return ok(cachedResponse.data);
+    return NextResponse.json(cachedResponse.data, {
+      status: 200,
+      headers: {
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+      },
+    });
   }
 
   const token = process.env.WAQI_API_TOKEN || "";
@@ -326,5 +332,10 @@ export async function GET(request: Request) {
     expiresAt: Date.now() + CACHE_TTL_MS,
   };
 
-  return ok(payload);
+  return NextResponse.json(payload, {
+    status: 200,
+    headers: forceRefresh
+      ? { "Cache-Control": "no-store" }
+      : { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" },
+  });
 }

@@ -176,15 +176,23 @@ export async function GET(request: NextRequest) {
         })
       : rawListings;
 
-  return ok({
-    listings: sortedListings,
-    pagination: {
-      page,
-      limit,
-      total: count ?? 0,
-      totalPages: Math.ceil((count ?? 0) / limit),
+  return NextResponse.json(
+    {
+      listings: sortedListings,
+      pagination: {
+        page,
+        limit,
+        total: count ?? 0,
+        totalPages: Math.ceil((count ?? 0) / limit),
+      },
     },
-  });
+    {
+      status: 200,
+      headers: {
+        "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120",
+      },
+    }
+  );
 }
 
 export async function POST(request: NextRequest) {

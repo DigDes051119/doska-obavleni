@@ -23,6 +23,7 @@ import { ProductRadarModal } from "./ProductRadarModal";
 import { BoardSkeleton } from "@/components/ui/Skeletons";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { BISHKEK_CLINICS } from "@/lib/bishkek-clinics";
+import { hasSupabaseAuthCookie } from "@/lib/in-app-browser";
 import { IOS_BEZIER } from "@/lib/motion";
 import {
   rankListingsForUser,
@@ -101,20 +102,22 @@ export function BoardView({
     }
     window.addEventListener(CHILD_PROFILE_EVENT, onChildChanged);
 
-    // Sync profile ID & child profile from server if signed in
-    fetch("/api/profile")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.profile?.id) {
-          setCurrentUserId(String(json.profile.id));
-        }
-        const serverChild = json?.profile?.child_profile as ChildProfile | null | undefined;
-        if (serverChild && !getLocalChildProfile()) {
-          saveLocalChildProfile(serverChild);
-          setChildProfile(serverChild);
-        }
-      })
-      .catch(() => {});
+    // Sync profile ID & child profile from server only when user has an auth cookie
+    if (hasSupabaseAuthCookie()) {
+      fetch("/api/profile")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((json) => {
+          if (json?.profile?.id) {
+            setCurrentUserId(String(json.profile.id));
+          }
+          const serverChild = json?.profile?.child_profile as ChildProfile | null | undefined;
+          if (serverChild && !getLocalChildProfile()) {
+            saveLocalChildProfile(serverChild);
+            setChildProfile(serverChild);
+          }
+        })
+        .catch(() => {});
+    }
 
     return () => window.removeEventListener(CHILD_PROFILE_EVENT, onChildChanged);
   }, []);

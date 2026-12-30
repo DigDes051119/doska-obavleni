@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { listingTypeSchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError } from "@/lib/api/response";
@@ -29,5 +29,13 @@ export async function GET(request: NextRequest) {
     return serverError(error.message);
   }
 
-  return ok({ categories: data ?? [] });
+  return NextResponse.json(
+    { categories: data ?? [] },
+    {
+      status: 200,
+      headers: {
+        "Cache-Control": "public, s-maxage=600, stale-while-revalidate=1800",
+      },
+    }
+  );
 }

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Archive, Trash2, CheckCircle2, Pencil, Eye, Phone, BarChart3 } from "lucide-react";
 import { UiconEnvelope, UiconPlus, UiconSparkles } from "@/components/ui/Uicons";
 import { MyListingsSkeleton } from "@/components/ui/Skeletons";
+import { InAppBrowserAuth } from "@/components/auth/InAppBrowserAuth";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import { StoryCardModal } from "@/components/board/StoryCardModal";
 import { createClient } from "@/lib/supabase/client";
@@ -154,9 +155,9 @@ export function MyListingsView() {
 
         {!isLoading && !isAuthenticated && (
           <motion.div
-            initial={{ opacity: 0, filter: "blur(6px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
             className="bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)] max-w-[440px] mx-auto mt-[12px]"
           >
             <img
@@ -181,6 +182,8 @@ export function MyListingsView() {
               <UiconEnvelope className="size-[17px]" />
               Войти через Google
             </motion.button>
+
+            <InAppBrowserAuth nextPath="/my-listings" />
           </motion.div>
         )}
 

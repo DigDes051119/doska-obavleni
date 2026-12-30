@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { IOS_BEZIER } from "@/lib/motion";
 import { createClient } from "@/lib/supabase/client";
+import { hasSupabaseAuthCookie } from "@/lib/in-app-browser";
 import { BoardView } from "@/components/board/BoardView";
 import { FavoritesClient } from "@/components/favorites/FavoritesClient";
 import { MapView } from "@/components/map/MapView";
@@ -50,9 +51,11 @@ export function AppShell({
     }
 
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      setIsAuthenticated(Boolean(user));
-    });
+    if (hasSupabaseAuthCookie()) {
+      supabase.auth.getUser().then(({ data: { user } }) => {
+        setIsAuthenticated(Boolean(user));
+      });
+    }
 
     const {
       data: { subscription },

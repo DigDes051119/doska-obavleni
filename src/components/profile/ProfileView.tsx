@@ -54,6 +54,7 @@ import { useTheme } from "@/lib/theme";
 import { createClient } from "@/lib/supabase/client";
 import { convertToWebp } from "@/lib/image/toWebp";
 import { ProfileSkeleton } from "@/components/ui/Skeletons";
+import { InAppBrowserAuth } from "@/components/auth/InAppBrowserAuth";
 import { getPlanConfig } from "@/lib/plans";
 import type { Profile } from "@/types/database";
 
@@ -610,6 +611,8 @@ export function ProfileView() {
             <UiconEnvelope className="size-[17px]" />
             Войти через Google
           </motion.button>
+
+          <InAppBrowserAuth nextPath="/?tab=profile" />
 
           <div className="pt-[4px] text-left">
             <p className="text-[13px] text-[#8a94a6] text-center leading-[1.4]">
