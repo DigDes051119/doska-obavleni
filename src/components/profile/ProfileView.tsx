@@ -516,9 +516,9 @@ export function ProfileView() {
         <ProfileSkeleton />
       ) : !profile ? (
         <motion.div
-          initial={{ opacity: 0, filter: "blur(6px)" }}
-          animate={{ opacity: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
           className="max-w-[440px] mx-auto bg-white rounded-[28px] p-[24px] text-center space-y-[16px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]"
         >
           <img
@@ -561,9 +561,9 @@ export function ProfileView() {
         </motion.div>
       ) : (
         <motion.div
-          initial={{ opacity: 0, filter: "blur(6px)" }}
-          animate={{ opacity: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
           className="space-y-[18px] md:space-y-0 md:grid md:grid-cols-12 md:gap-[24px] md:items-start"
         >
           {/* Left Column: Identity + Tariff + App + Push */}
