@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import { convertToWebp } from "@/lib/image/toWebp";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import { ListingAttributesPicker } from "@/components/my-listings/ListingAttributesPicker";
 import { AiAutofillButton } from "@/components/my-listings/AiAutofillButton";
@@ -294,7 +295,7 @@ export function AddListingModal({ isOpen, onClose, onCreated }: AddListingModalP
                       key={idx}
                       className="relative size-[76px] shrink-0 rounded-[18px] overflow-hidden bg-[#f0f4fa]"
                     >
-                      <img src={src} alt="" className="size-full object-cover" />
+                      <img src={toCdnImageUrl(src)} alt="" className="size-full object-cover" />
                       <button
                         type="button"
                         onClick={() =>

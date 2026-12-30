@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowLeft, ImagePlus, Trash2, Loader2 } from "lucide-react";
 import { convertToWebp } from "@/lib/image/toWebp";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import { ListingAttributesPicker } from "@/components/my-listings/ListingAttributesPicker";
 import { AiAutofillButton } from "@/components/my-listings/AiAutofillButton";
@@ -259,7 +260,7 @@ export default function NewListingPage() {
                   key={idx}
                   className="relative size-[76px] shrink-0 rounded-[18px] overflow-hidden bg-[#f0f4fa]"
                 >
-                  <img src={src} alt="" className="size-full object-cover" />
+                  <img src={toCdnImageUrl(src)} alt="" className="size-full object-cover" />
                   <button
                     type="button"
                     onClick={() =>

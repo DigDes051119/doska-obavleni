@@ -7,6 +7,16 @@ const SUPABASE_HOST = new URL(
     "https://jviuszguhthelxwvkzkd.supabase.co"
 ).hostname;
 
+const R2_PUBLIC_HOST = (() => {
+  const raw = process.env.R2_PUBLIC_URL;
+  if (!raw) return null;
+  try {
+    return new URL(raw).hostname;
+  } catch {
+    return null;
+  }
+})();
+
 export async function GET(request: NextRequest) {
   const rawUrl = request.nextUrl.searchParams.get("url") ?? "";
   if (!rawUrl) {
@@ -20,11 +30,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Invalid url" }, { status: 400 });
   }
 
-  if (
-    parsed.protocol !== "https:" ||
-    parsed.hostname !== SUPABASE_HOST ||
-    !parsed.pathname.startsWith("/storage/v1/object/public/listing-images/")
-  ) {
+  const isAllowedSupabase =
+    parsed.hostname === SUPABASE_HOST &&
+    parsed.pathname.startsWith("/storage/v1/object/public/listing-images/");
+  const isAllowedR2 = Boolean(R2_PUBLIC_HOST && parsed.hostname === R2_PUBLIC_HOST);
+
+  if (parsed.protocol !== "https:" || (!isAllowedSupabase && !isAllowedR2)) {
     return NextResponse.json({ error: "Forbidden host" }, { status: 403 });
   }
 
@@ -46,7 +57,9 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": contentType,
-        "Cache-Control": "public, max-age=86400",
+        "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        "CDN-Cache-Control": "public, max-age=31536000, immutable",
+        "Cloudflare-CDN-Cache-Control": "public, max-age=31536000, immutable",
         "Access-Control-Allow-Origin": "*",
       },
     });

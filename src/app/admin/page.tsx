@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { AdminFunnelTab } from "@/components/admin/AdminFunnelTab";
 import { createClient } from "@/lib/supabase/client";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import { UiconEnvelope, UiconUser } from "@/components/ui/Uicons";
 import type { UserPlan } from "@/types/database";
 
@@ -630,7 +631,7 @@ export default function AdminPage() {
                 <div className="size-[44px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center overflow-hidden shrink-0">
                   {u.avatar_url ? (
                     <img
-                      src={u.avatar_url}
+                      src={toCdnImageUrl(u.avatar_url)}
                       alt={u.full_name ?? "User"}
                       className="size-full object-cover"
                     />

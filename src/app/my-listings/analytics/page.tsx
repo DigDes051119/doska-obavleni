@@ -17,6 +17,7 @@ import {
   Users,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import { UiconEnvelope } from "@/components/ui/Uicons";
 
 interface Bucket {
@@ -424,7 +425,7 @@ export default function MyListingsAnalyticsPage() {
                           <div className="size-[52px] rounded-[14px] overflow-hidden bg-[#f0f4fa] shrink-0">
                             {item.image && (
                               <img
-                                src={item.image}
+                                src={toCdnImageUrl(item.image)}
                                 alt={item.title}
                                 className="size-full object-cover"
                               />

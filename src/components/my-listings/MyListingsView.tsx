@@ -10,6 +10,7 @@ import { InAppBrowserAuth } from "@/components/auth/InAppBrowserAuth";
 import { LimitReachedModal } from "@/components/profile/LimitReachedModal";
 import { StoryCardModal } from "@/components/board/StoryCardModal";
 import { createClient } from "@/lib/supabase/client";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import type { ListingStatus, ListingWithDetails } from "@/types/database";
 
 type StatusFilter = "all" | ListingStatus;
@@ -218,8 +219,9 @@ export function MyListingsView() {
               <div className="size-[76px] rounded-[18px] overflow-hidden bg-[#f0f4fa] shrink-0">
                 <img
                   src={
-                    item.images?.[0] ||
-                    "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"
+                    item.images?.[0]
+                      ? toCdnImageUrl(item.images[0])
+                      : "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300&q=80"
                   }
                   alt={item.title}
                   className="size-full object-cover"

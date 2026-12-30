@@ -30,6 +30,7 @@ import { FamilyShareSheet } from "@/components/favorites/FamilyShareSheet";
 import { TopHeader } from "@/components/board/TopHeader";
 import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
 import { useFavorites } from "@/lib/favorites";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import {
   getAgeGroupLabel,
   getGenderLabel,
@@ -231,7 +232,7 @@ export function ListingDetailClient({
           <div className="relative w-full h-[300px] md:h-[440px] rounded-[28px] overflow-hidden bg-white p-[4px] shadow-[0_2px_12px_rgba(0,30,80,0.03)]">
             <div className="relative w-full h-full rounded-[24px] overflow-hidden bg-[#f0f4fa]">
               <img
-                src={images[activeImage] ?? images[0]}
+                src={toCdnImageUrl(images[activeImage] ?? images[0])}
                 alt={listing.title}
                 onClick={() => setIsLightboxOpen(true)}
                 className="w-full h-full object-cover cursor-zoom-in"
@@ -279,7 +280,7 @@ export function ListingDetailClient({
                   }`}
                 >
                   <img
-                    src={src}
+                    src={toCdnImageUrl(src)}
                     alt={`${listing.title} — ${idx + 1}`}
                     className="size-full object-cover rounded-[14px]"
                   />
@@ -474,7 +475,7 @@ export function ListingDetailClient({
               <div className="size-[42px] rounded-full bg-[#deeaff] flex items-center justify-center text-[#007de4] overflow-hidden shrink-0">
                 {listing.author?.avatar_url ? (
                   <img
-                    src={listing.author.avatar_url}
+                    src={toCdnImageUrl(listing.author.avatar_url)}
                     alt={listing.author.full_name ?? "Автор"}
                     className="size-full object-cover"
                   />
@@ -655,7 +656,7 @@ export function ListingDetailClient({
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.2 }}
-                  src={images[activeImage] ?? images[0]}
+                  src={toCdnImageUrl(images[activeImage] ?? images[0])}
                   alt={listing.title}
                   onClick={(e) => e.stopPropagation()}
                   className="max-w-[94vw] max-h-[86dvh] object-contain rounded-[12px] select-none"

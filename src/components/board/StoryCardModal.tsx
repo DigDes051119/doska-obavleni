@@ -13,6 +13,7 @@ import {
   UiconSpinner,
 } from "@/components/ui/Uicons";
 import { getAgeGroupLabel, getTrustTagLabel } from "@/lib/listing-features";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import { SITE_URL } from "@/lib/seo";
 import type { ListingWithDetails } from "@/types/database";
 
@@ -184,10 +185,14 @@ export function StoryCardModal({ listing, onClose }: StoryCardModalProps) {
         ctx.clip();
 
         const primaryUrl = target.images?.[0];
-        const imageSrc =
-          primaryUrl && primaryUrl.startsWith("https://")
-            ? `/api/image-proxy?url=${encodeURIComponent(primaryUrl)}`
-            : primaryUrl || "/figma/2a172.png";
+        const cdnUrl = primaryUrl ? toCdnImageUrl(primaryUrl) : "";
+        const imageSrc = !cdnUrl
+          ? "/figma/2a172.png"
+          : cdnUrl.startsWith("/api/img/")
+            ? cdnUrl
+            : cdnUrl.startsWith("https://")
+              ? `/api/image-proxy?url=${encodeURIComponent(cdnUrl)}`
+              : cdnUrl;
 
         try {
           const img = await loadImage(imageSrc);

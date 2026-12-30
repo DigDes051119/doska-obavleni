@@ -24,6 +24,7 @@ import { ProductRadarModal } from "@/components/board/ProductRadarModal";
 import { SeoFooterBlock } from "@/components/seo/SeoFooterBlock";
 import { HOME_FAQS } from "@/lib/seo";
 import { useFavorites, getOrCreateVisitorId } from "@/lib/favorites";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import {
   CHILD_PROFILE_EVENT,
   getAgeGroupLabel,
@@ -669,7 +670,7 @@ export function ProfileView() {
                     <Loader2 className="size-[26px] animate-spin" />
                   ) : avatarUrl ? (
                     <img
-                      src={avatarUrl}
+                      src={toCdnImageUrl(avatarUrl)}
                       alt={fullName || "Avatar"}
                       className="size-full object-cover"
                     />

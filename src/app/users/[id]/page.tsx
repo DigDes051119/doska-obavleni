@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { ListingCard } from "@/components/board/ListingCard";
 import { UiconUser } from "@/components/ui/Uicons";
 import { getPlanConfig } from "@/lib/plans";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import type { ListingWithDetails, Profile } from "@/types/database";
 
 export default function PublicUserProfilePage({
@@ -142,7 +143,7 @@ export default function PublicUserProfilePage({
           <div className="size-[88px] rounded-full bg-[#deeaff] text-[#007de4] flex items-center justify-center overflow-hidden shadow-sm">
             {profile.avatar_url ? (
               <img
-                src={profile.avatar_url}
+                src={toCdnImageUrl(profile.avatar_url)}
                 alt={profile.full_name ?? "Пользователь"}
                 className="size-full object-cover"
               />

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, MapPin, Phone, User as UserIcon } from "lucide-react";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import type { ListingWithDetails } from "@/types/database";
 
 interface ListingDetailModalProps {
@@ -76,7 +77,7 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
           {/* Image Gallery */}
           <div className="relative w-full h-[260px] rounded-[24px] overflow-hidden bg-[#f0f4fa] mb-[14px]">
             <img
-              src={images[activeImage] ?? images[0]}
+              src={toCdnImageUrl(images[activeImage] ?? images[0])}
               alt={listing.title}
               className="w-full h-full object-cover"
             />
@@ -144,7 +145,7 @@ export function ListingDetailModal({ listing, onClose }: ListingDetailModalProps
               <div className="size-[40px] rounded-full bg-[#deeaff] flex items-center justify-center text-[#007de4] overflow-hidden">
                 {listing.author?.avatar_url ? (
                   <img
-                    src={listing.author.avatar_url}
+                    src={toCdnImageUrl(listing.author.avatar_url)}
                     alt={listing.author.full_name ?? "Автор"}
                     className="size-full object-cover"
                   />

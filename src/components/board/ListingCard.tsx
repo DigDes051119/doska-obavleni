@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { UiconHeart } from "@/components/ui/Uicons";
+import { toCdnImageUrl } from "@/lib/storage/cdn";
 import { useFavorites } from "@/lib/favorites";
 import {
   HIGH_SIGNAL_TRUST_TAGS,
@@ -102,7 +103,7 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
           <motion.img
             key={activeImage}
             custom={swipeDir}
-            src={images[activeImage] ?? images[0]}
+            src={toCdnImageUrl(images[activeImage] ?? images[0])}
             alt={`${listing.title}${listing.category ? ` — ${listing.category.name}` : ""} в ${listing.location || "Бишкеке"}`}
             initial={{ opacity: 0, x: swipeDir * 36, scale: 1.03 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}

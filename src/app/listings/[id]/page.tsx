@@ -13,6 +13,7 @@ import {
   safeJsonLd,
 } from "@/lib/seo";
 import { ListingDetailClient } from "@/components/board/ListingDetailClient";
+import { toCdnImageUrl, toCdnImageUrls } from "@/lib/storage/cdn";
 import type { ListingWithDetails } from "@/types/database";
 
 const getCachedPublicListing = cache(async (id: string) => {
@@ -54,7 +55,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${listing.title} (${city})`;
   const cleanDesc = listing.description.replace(/\s+/g, " ").trim().slice(0, 140);
   const description = `${priceText}${categoryName} в ${city}. ${cleanDesc}`;
-  const ogImage = listing.images?.[0] || "/og-image.png";
+  const ogImage = listing.images?.[0]
+    ? toCdnImageUrl(listing.images[0], { absolute: true })
+    : "/og-image.png";
 
   return {
     title,
@@ -163,7 +166,7 @@ export default async function ListingDetailPage({ params }: Props) {
   const currencyCode = listing.currency === "USD" ? "USD" : "KGS";
   const imageList =
     listing.images && listing.images.length > 0
-      ? listing.images
+      ? toCdnImageUrls(listing.images, { absolute: true })
       : [`${SITE_URL}/og-image.png`];
 
   const breadcrumbItems = [
