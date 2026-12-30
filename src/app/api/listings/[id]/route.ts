@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { updateListingSchema, uuidSchema } from "@/lib/validations/listing";
 import { badRequest, notFound, ok, serverError, unauthorized } from "@/lib/api/response";
 import { getPlanConfig } from "@/lib/plans";
+import { removeOwnStorageUrls } from "@/lib/storage/cleanup";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -124,6 +125,20 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     return badRequest("Ошибка валидации", parsed.error.flatten());
   }
 
+  let previousImages: string[] | null = null;
+  if (parsed.data.images !== undefined) {
+    const { data: existingRow } = await supabase
+      .from("listings")
+      .select("images")
+      .eq("id", id)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (Array.isArray(existingRow?.images)) {
+      previousImages = existingRow.images as string[];
+    }
+  }
+
   const { data, error } = await supabase
     .from("listings")
     .update(parsed.data)
@@ -140,6 +155,14 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
   if (error || !data) {
     return notFound("Объявление не найдено или нет прав на редактирование");
+  }
+
+  if (previousImages) {
+    const nextImages = new Set(Array.isArray(data.images) ? (data.images as string[]) : []);
+    const removedUrls = previousImages.filter((url) => !nextImages.has(url));
+    if (removedUrls.length > 0) {
+      await removeOwnStorageUrls(supabase, user.id, removedUrls);
+    }
   }
 
   return ok({ listing: data });
@@ -160,15 +183,23 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     return unauthorized();
   }
 
-  const { error } = await supabase
+  const { data: deletedRows, error } = await supabase
     .from("listings")
     .delete()
     .eq("id", id)
-    .eq("user_id", user.id);
+    .eq("user_id", user.id)
+    .select("images");
 
   if (error) {
     console.error("[DELETE /api/listings/[id]] error:", error);
     return serverError("Не удалось удалить объявление");
+  }
+
+  const deletedUrls = (deletedRows ?? []).flatMap((row) =>
+    Array.isArray(row.images) ? (row.images as string[]) : []
+  );
+  if (deletedUrls.length > 0) {
+    await removeOwnStorageUrls(supabase, user.id, deletedUrls);
   }
 
   return ok({ deleted: true });

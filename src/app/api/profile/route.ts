@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { updateProfileSchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
+import {
+  removeAllUserStorageFiles,
+  removeOwnStorageUrls,
+} from "@/lib/storage/cleanup";
 
 const PROFILE_COLS =
   "id, full_name, avatar_url, phone, city, instagram_url, address_2gis, child_profile, plan, is_banned, ban_reason, banned_at, created_at, updated_at";
@@ -75,7 +79,7 @@ export async function PATCH(request: NextRequest) {
 
   const { data: existing } = await supabase
     .from("profiles")
-    .select("id, is_banned, ban_reason")
+    .select("id, avatar_url, is_banned, ban_reason")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -122,6 +126,14 @@ export async function PATCH(request: NextRequest) {
     return serverError("Не удалось обновить профиль");
   }
 
+  if (
+    parsed.data.avatar_url !== undefined &&
+    existing?.avatar_url &&
+    existing.avatar_url !== parsed.data.avatar_url
+  ) {
+    await removeOwnStorageUrls(supabase, user.id, [existing.avatar_url]);
+  }
+
   return ok({ profile: { ...data, email: user.email ?? "" } });
 }
 
@@ -134,6 +146,9 @@ export async function DELETE() {
   if (!user) {
     return unauthorized();
   }
+
+  // Delete user's Storage objects while session is still valid for RLS
+  await removeAllUserStorageFiles(supabase, user.id);
 
   const { error } = await supabase.rpc("delete_own_account");
   if (error) {
