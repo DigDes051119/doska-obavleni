@@ -1,5 +1,6 @@
 import { cache } from "react";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { uuidSchema } from "@/lib/validations/listing";
@@ -107,28 +108,36 @@ export default async function ListingDetailPage({ params }: Props) {
     );
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const hasAuthCookie = (await cookies())
+    .getAll()
+    .some((cookie) => cookie.name.startsWith("sb-"));
 
+  let isAuthenticated = false;
   let listing: ListingWithDetails | null = null;
 
-  if (user) {
-    const { data } = await supabase
-      .from("listings")
-      .select(
-        `
-        *,
-        category:categories(id, slug, name, icon),
-        author:profiles(id, full_name, avatar_url, phone, city, plan)
-        `
-      )
-      .eq("id", id)
-      .maybeSingle();
+  if (hasAuthCookie) {
+    const supabase = await createClient();
+    const [authRes, listingRes] = await Promise.all([
+      supabase.auth.getUser(),
+      supabase
+        .from("listings")
+        .select(
+          `
+          *,
+          category:categories(id, slug, name, icon),
+          author:profiles(id, full_name, avatar_url, phone, city, instagram_url, address_2gis, plan)
+          `
+        )
+        .eq("id", id)
+        .maybeSingle(),
+    ]);
 
-    if (data) {
-      listing = normalizePublicListing(data);
+    isAuthenticated = Boolean(authRes.data.user);
+
+    if (listingRes.data) {
+      listing = normalizePublicListing(listingRes.data);
+    } else if (!isAuthenticated) {
+      listing = await getCachedPublicListing(id);
     }
   } else {
     listing = await getCachedPublicListing(id);
@@ -243,7 +252,7 @@ export default async function ListingDetailPage({ params }: Props) {
       />
       <ListingDetailClient
         listing={listing}
-        isAuthenticated={Boolean(user)}
+        isAuthenticated={isAuthenticated}
       />
     </>
   );

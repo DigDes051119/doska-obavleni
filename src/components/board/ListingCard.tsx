@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { UiconHeart } from "@/components/ui/Uicons";
 import { useFavorites } from "@/lib/favorites";
@@ -23,12 +24,20 @@ function formatPrice(price: number | null) {
 }
 
 export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
+  const router = useRouter();
   const [activeImage, setActiveImage] = useState(0);
   const [swipeDir, setSwipeDir] = useState(1);
   const pointerStartX = useRef<number | null>(null);
   const didSwipe = useRef(false);
+  const prefetchedRef = useRef(false);
   const { isFavorite, toggleFavorite } = useFavorites();
   const fav = isFavorite(listing.id);
+
+  function handlePrefetch() {
+    if (prefetchedRef.current) return;
+    prefetchedRef.current = true;
+    router.prefetch(`/listings/${listing.id}`);
+  }
 
   const highSignalTag = (listing.trust_tags ?? []).find((t) =>
     HIGH_SIGNAL_TRUST_TAGS.includes(t as (typeof HIGH_SIGNAL_TRUST_TAGS)[number])
@@ -78,6 +87,8 @@ export function ListingCard({ listing, index, onSelect }: ListingCardProps) {
   return (
     <motion.article
       whileTap={{ scale: 0.975, transition: { duration: 0.12 } }}
+      onPointerEnter={handlePrefetch}
+      onTouchStart={handlePrefetch}
       onClick={handleCardClick}
       className="bg-white rounded-[28px] w-full min-w-0 overflow-hidden min-h-[275px] p-[4px] md:p-[6px] flex flex-col cursor-pointer shadow-[0_2px_12px_rgba(0,30,80,0.03)] md:hover:-translate-y-[2px] md:hover:shadow-[0_10px_28px_rgba(0,30,80,0.08)] transition-all select-none"
     >

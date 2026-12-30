@@ -212,15 +212,17 @@ function PushSettingsCard({ segment }: { segment: "parent" | "business" }) {
   );
 }
 
+let cachedProfile: Profile | null = null;
+
 export function ProfileView() {
   const router = useRouter();
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [fullName, setFullName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("");
-  const [instagramUrl, setInstagramUrl] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(cachedProfile);
+  const [isLoading, setIsLoading] = useState(cachedProfile === null);
+  const [fullName, setFullName] = useState(cachedProfile?.full_name ?? "");
+  const [phone, setPhone] = useState(cachedProfile?.phone ?? "");
+  const [city, setCity] = useState(cachedProfile?.city ?? "");
+  const [instagramUrl, setInstagramUrl] = useState(cachedProfile?.instagram_url ?? "");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(cachedProfile?.avatar_url ?? null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -357,6 +359,7 @@ export function ProfileView() {
         if (res.ok) {
           const json = await res.json();
           if (!cancelled && json.profile) {
+            cachedProfile = json.profile;
             setProfile(json.profile);
             setFullName(json.profile.full_name ?? "");
             setPhone(json.profile.phone ?? "");
@@ -392,6 +395,7 @@ export function ProfileView() {
             created_at: user.created_at,
             updated_at: user.updated_at ?? user.created_at,
           };
+          cachedProfile = clientProfile;
           setProfile(clientProfile);
           setFullName(clientProfile.full_name ?? "");
           setAvatarUrl(clientProfile.avatar_url);
@@ -421,6 +425,7 @@ export function ProfileView() {
   async function handleLogout() {
     const supabase = createClient();
     await supabase.auth.signOut();
+    cachedProfile = null;
     setProfile(null);
   }
 
@@ -438,6 +443,7 @@ export function ProfileView() {
       const supabase = createClient();
       await supabase.auth.signOut().catch(() => {});
       setShowDeleteModal(false);
+      cachedProfile = null;
       setProfile(null);
       router.push("/");
     } catch {
@@ -498,6 +504,7 @@ export function ProfileView() {
       });
       if (res.ok) {
         const json = await res.json();
+        cachedProfile = json.profile;
         setProfile(json.profile);
         setSaved(true);
         setTimeout(() => setSaved(false), 2000);

@@ -1,6 +1,7 @@
 "use client";
 
 import { matchesChildProfile, type ChildProfile } from "@/lib/listing-features";
+import { getPlanConfig } from "@/lib/plans";
 import type { ListingType, ListingWithDetails } from "@/types/database";
 
 const STORAGE_PREFIX = "kido_user_signals_v1:";
@@ -153,15 +154,13 @@ export function rankListingsForUser(
       score += 15;
     }
 
-    const plan = item.author?.plan;
-    if (plan === "max") score += 4;
-    else if (plan === "pro") score += 2;
-
+    const priorityWeight = getPlanConfig(item.author?.plan).priorityWeight;
     const createdMs = Date.parse(item.created_at) || 0;
-    return { item, score, createdMs };
+    return { item, priorityWeight, score, createdMs };
   });
 
   scored.sort((a, b) => {
+    if (b.priorityWeight !== a.priorityWeight) return b.priorityWeight - a.priorityWeight;
     if (b.score !== a.score) return b.score - a.score;
     return b.createdMs - a.createdMs;
   });

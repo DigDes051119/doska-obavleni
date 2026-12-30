@@ -1,4 +1,5 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { getPlanConfig } from "@/lib/plans";
 import type { Category, ListingType, ListingWithDetails } from "@/types/database";
 
 export const SITE_URL =
@@ -283,9 +284,14 @@ export async function getPublicInitialBoardData(): Promise<{
         .order("sort_order", { ascending: true }),
     ]);
 
-    const listings = Array.isArray(listingsRes.data)
+    const rawListings = Array.isArray(listingsRes.data)
       ? listingsRes.data.map(normalizePublicListing)
       : [];
+    const listings = [...rawListings].sort(
+      (a, b) =>
+        getPlanConfig(b.author?.plan).priorityWeight -
+        getPlanConfig(a.author?.plan).priorityWeight
+    );
     const categories =
       Array.isArray(categoriesRes.data) && categoriesRes.data.length > 0
         ? (categoriesRes.data as Category[])
