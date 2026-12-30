@@ -8,12 +8,11 @@ const SUPABASE_HOST = new URL(
 ).hostname;
 
 const R2_PUBLIC_HOST = (() => {
-  const raw = process.env.R2_PUBLIC_URL;
-  if (!raw) return null;
+  const raw = process.env.R2_PUBLIC_URL || "https://img.kido-desk.com.kg";
   try {
     return new URL(raw).hostname;
   } catch {
-    return null;
+    return "img.kido-desk.com.kg";
   }
 })();
 

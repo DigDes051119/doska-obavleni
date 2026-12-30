@@ -1,4 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  deleteAllUserR2Files,
+  deleteR2Keys,
+  extractOwnR2Key,
+} from "@/lib/storage/r2";
 
 const BUCKET = "listing-images";
 const PUBLIC_PREFIX = `/storage/v1/object/public/${BUCKET}/`;
@@ -70,12 +75,24 @@ export async function removeOwnStorageUrls(
   urls: Array<string | null | undefined>
 ): Promise<void> {
   try {
-    const paths = urls
+    const supabasePaths = urls
       .map((url) => extractOwnStoragePath(url, userId))
       .filter((p): p is string => Boolean(p));
 
-    if (paths.length === 0) return;
-    await removePathsInBatches(supabase, paths);
+    const r2Keys = urls
+      .map((url) => extractOwnR2Key(url, userId))
+      .filter((k): k is string => Boolean(k));
+
+    const tasks: Promise<unknown>[] = [];
+    if (supabasePaths.length > 0) {
+      tasks.push(removePathsInBatches(supabase, supabasePaths));
+    }
+    if (r2Keys.length > 0) {
+      tasks.push(deleteR2Keys(r2Keys));
+    }
+    if (tasks.length > 0) {
+      await Promise.allSettled(tasks);
+    }
   } catch (err) {
     console.warn("[storage/cleanup] removeOwnStorageUrls error:", err);
   }
@@ -86,23 +103,31 @@ export async function removeAllUserStorageFiles(
   userId: string
 ): Promise<void> {
   try {
-    const { data, error } = await supabase.storage
-      .from(BUCKET)
-      .list(userId, { limit: 1000 });
+    await Promise.allSettled([
+      (async () => {
+        const { data, error } = await supabase.storage
+          .from(BUCKET)
+          .list(userId, { limit: 1000 });
 
-    if (error || !Array.isArray(data) || data.length === 0) {
-      if (error) {
-        console.warn("[storage/cleanup] failed to list user files:", error.message);
-      }
-      return;
-    }
+        if (error || !Array.isArray(data) || data.length === 0) {
+          if (error) {
+            console.warn(
+              "[storage/cleanup] failed to list user files:",
+              error.message
+            );
+          }
+          return;
+        }
 
-    const paths = data
-      .filter((item) => Boolean(item.name) && !item.name.endsWith("/"))
-      .map((item) => `${userId}/${item.name}`);
+        const paths = data
+          .filter((item) => Boolean(item.name) && !item.name.endsWith("/"))
+          .map((item) => `${userId}/${item.name}`);
 
-    if (paths.length === 0) return;
-    await removePathsInBatches(supabase, paths);
+        if (paths.length === 0) return;
+        await removePathsInBatches(supabase, paths);
+      })(),
+      deleteAllUserR2Files(userId),
+    ]);
   } catch (err) {
     console.warn("[storage/cleanup] removeAllUserStorageFiles error:", err);
   }

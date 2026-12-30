@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "img.kido-desk.com.kg",
+      },
+      {
+        protocol: "https",
         hostname: "**.supabase.co",
       },
       {

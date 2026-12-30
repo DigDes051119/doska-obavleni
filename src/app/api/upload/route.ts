@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 import { getPlanConfig } from "@/lib/plans";
+import { isR2Configured, uploadToR2 } from "@/lib/storage/r2";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
@@ -105,6 +106,14 @@ export async function POST(request: NextRequest) {
 
     const ext = MIME_EXT[detectedMime];
     const path = `${user.id}/${crypto.randomUUID()}.${ext}`;
+
+    if (isR2Configured()) {
+      const r2Res = await uploadToR2(path, bytes, detectedMime);
+      if (r2Res) {
+        urls.push(r2Res.publicUrl);
+        continue;
+      }
+    }
 
     const { error: uploadError } = await supabase.storage
       .from("listing-images")

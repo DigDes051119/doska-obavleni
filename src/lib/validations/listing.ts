@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { R2_PUBLIC_HOST } from "@/lib/storage/r2";
 
 const SUPABASE_HOST = new URL(
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
@@ -27,11 +28,12 @@ const listingImageUrlSchema = z
   .refine((val) => {
     try {
       const parsed = new URL(val);
-      return (
-        parsed.protocol === "https:" &&
+      const isSupabase =
         parsed.hostname === SUPABASE_HOST &&
-        parsed.pathname.startsWith("/storage/v1/object/public/listing-images/")
-      );
+        parsed.pathname.startsWith("/storage/v1/object/public/listing-images/");
+      const isR2 =
+        parsed.hostname === R2_PUBLIC_HOST && parsed.pathname.length > 1;
+      return parsed.protocol === "https:" && (isSupabase || isR2);
     } catch {
       return false;
     }
@@ -43,12 +45,15 @@ const avatarUrlSchema = z
   .refine((val) => {
     try {
       const parsed = new URL(val);
+      const isSupabase =
+        parsed.hostname === SUPABASE_HOST &&
+        parsed.pathname.startsWith("/storage/v1/object/public/listing-images/");
+      const isR2 =
+        parsed.hostname === R2_PUBLIC_HOST && parsed.pathname.length > 1;
       return (
         parsed.protocol === "https:" &&
-        ((parsed.hostname === SUPABASE_HOST &&
-          parsed.pathname.startsWith(
-            "/storage/v1/object/public/listing-images/"
-          )) ||
+        (isSupabase ||
+          isR2 ||
           parsed.hostname === "lh3.googleusercontent.com")
       );
     } catch {
