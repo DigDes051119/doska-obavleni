@@ -20,6 +20,7 @@ import {
   sendWebPushNotification,
 } from "@/lib/funnel/webpush";
 import { SITE_URL } from "@/lib/seo";
+import { timingSafeEqualString } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +60,9 @@ async function authorize(request: Request): Promise<boolean> {
     request.headers.get("x-cron-secret") ||
     request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ||
     "";
-  if (headerSecret && headerSecret === cronSecret) return true;
+  if (cronSecret && headerSecret && timingSafeEqualString(headerSecret, cronSecret)) {
+    return true;
+  }
 
   if (await verifyAdminSessionCookie()) return true;
 
@@ -102,7 +105,12 @@ async function executeRun(params: {
     if (!body) {
       return badRequest("Введите текст уведомления");
     }
-    const url = params.url?.trim() || SITE_URL;
+    const rawUrl = params.url?.trim() || "";
+    const url =
+      rawUrl.startsWith("https://") ||
+      (rawUrl.startsWith("/") && !rawUrl.startsWith("//"))
+        ? rawUrl
+        : SITE_URL;
     const segFilter = params.segment || "all";
 
     const filtered =

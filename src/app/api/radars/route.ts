@@ -3,6 +3,12 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { ageGroupSchema, listingTypeSchema } from "@/lib/validations/listing";
 import { badRequest, ok, serverError } from "@/lib/api/response";
+import {
+  checkRateLimit,
+  getClientIp,
+  isAllowedPushEndpoint,
+  rateLimitResponse,
+} from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +35,14 @@ const createRadarSchema = z.object({
     )
     .nullable()
     .optional(),
-  push_endpoint: z.string().trim().url().max(1000).nullable().optional(),
+  push_endpoint: z
+    .string()
+    .trim()
+    .url()
+    .max(1000)
+    .refine(isAllowedPushEndpoint, "Недопустимый Push-сервер")
+    .nullable()
+    .optional(),
 });
 
 export async function GET(request: NextRequest) {
@@ -58,6 +71,12 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`radars:${ip}`, 10, 60 * 1000);
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.retryAfterSec);
+  }
+
   let body: unknown;
   try {
     body = await request.json();

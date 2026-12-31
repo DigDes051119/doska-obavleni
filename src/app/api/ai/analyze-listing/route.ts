@@ -9,6 +9,7 @@ import {
   runListingAutofill,
   type AiListingSuggestion,
 } from "@/lib/ai/listing-autofill";
+import { checkRateLimit, rateLimitResponse } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -70,6 +71,14 @@ export async function POST(request: NextRequest) {
 
   if (!user) {
     return unauthorized();
+  }
+
+  const rl = checkRateLimit(`ai_analyze:${user.id}`, 10, 60 * 1000);
+  if (!rl.allowed) {
+    return rateLimitResponse(
+      rl.retryAfterSec,
+      "Слишком много запросов к ИИ. Подождите минуту."
+    );
   }
 
   let body: unknown;

@@ -4,6 +4,12 @@ import { badRequest, ok, serverError } from "@/lib/api/response";
 import { ADMIN_DB_SECRET } from "@/lib/admin";
 import { buildFunnelMessage } from "@/lib/funnel/senders";
 import { isWebPushConfigured, sendWebPushNotification } from "@/lib/funnel/webpush";
+import {
+  checkRateLimit,
+  getClientIp,
+  isAllowedPushEndpoint,
+  rateLimitResponse,
+} from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +20,11 @@ export async function GET() {
 }
 
 const schema = z.object({
-  endpoint: z.string().url().max(1000),
+  endpoint: z
+    .string()
+    .url()
+    .max(1000)
+    .refine(isAllowedPushEndpoint, "Недопустимый Push-сервер"),
   keys: z.object({
     p256dh: z.string().min(20).max(300),
     auth: z.string().min(10).max(200),
@@ -24,6 +34,12 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`push_sub:${ip}`, 10, 60 * 1000);
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.retryAfterSec);
+  }
+
   let body: unknown;
   try {
     body = await request.json();

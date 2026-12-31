@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { badRequest, ok, serverError, unauthorized } from "@/lib/api/response";
 import { getPlanConfig } from "@/lib/plans";
 import { isR2Configured, uploadToR2 } from "@/lib/storage/r2";
+import { checkRateLimit, rateLimitResponse } from "@/lib/security";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
@@ -60,6 +61,14 @@ export async function POST(request: NextRequest) {
 
   if (!user) {
     return unauthorized();
+  }
+
+  const rl = checkRateLimit(`upload:${user.id}`, 20, 60 * 1000);
+  if (!rl.allowed) {
+    return rateLimitResponse(
+      rl.retryAfterSec,
+      "Слишком много загрузок фото. Подождите минуту."
+    );
   }
 
   let formData: FormData;

@@ -12,6 +12,7 @@ import {
   sendResendEmail,
   sendTelegramMessage,
 } from "@/lib/funnel/senders";
+import { checkRateLimit, escapeHtml, rateLimitResponse } from "@/lib/security";
 
 const PUBLIC_LISTING_SELECT = `
   id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, age_group, gender, trust_tags, views_count, contact_clicks, created_at, updated_at,
@@ -73,7 +74,7 @@ async function dispatchRadarNotifications(
           tasks.push(
             sendTelegramMessage({
               chatId: match.telegram_chat_id,
-              text: `<b>Радар Kido Desk: нашлось по запросу «${match.query}»</b>\n${bodyText}\n<a href="${detailUrl}">Открыть объявление →</a>`,
+              text: `<b>Радар Kido Desk: нашлось по запросу «${escapeHtml(match.query)}»</b>\n${escapeHtml(bodyText)}\n<a href="${detailUrl}">Открыть объявление →</a>`,
             })
           );
         }
@@ -83,7 +84,7 @@ async function dispatchRadarNotifications(
             sendResendEmail({
               to: match.notify_email,
               subject: `Радар Kido Desk: нашлось по запросу «${match.query}»`,
-              html: `<div style="font-family:sans-serif;padding:24px;background:#e9f0fb"><div style="max-width:480px;margin:0 auto;background:#fff;border-radius:24px;padding:24px"><div style="color:#007de4;font-weight:700;font-size:12px;margin-bottom:8px">KIDO DESK · РАДАР ТОВАРА</div><h2 style="margin:0 0 8px;color:#323232">Нашлось по запросу «${match.query}»</h2><p style="color:#4a5568;margin:0 0 18px">${bodyText}</p><a href="${detailUrl}" style="display:inline-block;background:#007de4;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Открыть объявление</a></div></div>`,
+              html: `<div style="font-family:sans-serif;padding:24px;background:#e9f0fb"><div style="max-width:480px;margin:0 auto;background:#fff;border-radius:24px;padding:24px"><div style="color:#007de4;font-weight:700;font-size:12px;margin-bottom:8px">KIDO DESK · РАДАР ТОВАРА</div><h2 style="margin:0 0 8px;color:#323232">Нашлось по запросу «${escapeHtml(match.query)}»</h2><p style="color:#4a5568;margin:0 0 18px">${escapeHtml(bodyText)}</p><a href="${detailUrl}" style="display:inline-block;background:#007de4;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Открыть объявление</a></div></div>`,
             })
           );
         }
@@ -203,6 +204,14 @@ export async function POST(request: NextRequest) {
 
   if (!user) {
     return unauthorized();
+  }
+
+  const rl = checkRateLimit(`create_listing:${user.id}`, 10, 60 * 1000);
+  if (!rl.allowed) {
+    return rateLimitResponse(
+      rl.retryAfterSec,
+      "Слишком много объявлений за короткое время. Подождите минуту."
+    );
   }
 
   let body: unknown;

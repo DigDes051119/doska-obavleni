@@ -7,6 +7,7 @@ import {
   isResendConfigured,
   sendResendEmail,
 } from "@/lib/funnel/senders";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,12 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`funnel_sub:${ip}`, 8, 60 * 1000);
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.retryAfterSec);
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -37,6 +44,7 @@ export async function POST(request: Request) {
   const { email, segment, source } = parsed.data;
 
   const { data, error } = await supabase.rpc("funnel_subscribe", {
+    p_secret: ADMIN_DB_SECRET,
     p_email: email,
     p_segment: segment,
     p_source: source,

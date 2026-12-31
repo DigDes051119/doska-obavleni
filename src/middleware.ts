@@ -1,9 +1,27 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
+import { verifyCsrfOrigin } from "@/lib/security";
+
+const MUTATION_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 export async function middleware(request: NextRequest) {
   const host = request.headers.get("host") ?? "";
   const { pathname } = request.nextUrl;
+
+  if (pathname.startsWith("/api/") && MUTATION_METHODS.has(request.method)) {
+    const isTelegramWebhook = pathname === "/api/telegram/webhook";
+    const isAuthorizedCronRun =
+      pathname === "/api/funnel/run" &&
+      (request.headers.has("x-cron-secret") ||
+        request.headers.has("authorization"));
+
+    if (!isTelegramWebhook && !isAuthorizedCronRun && !verifyCsrfOrigin(request)) {
+      return NextResponse.json(
+        { error: "Запрос отклонён защитой CSRF" },
+        { status: 403 }
+      );
+    }
+  }
 
   if (host.startsWith("admin.") && pathname === "/") {
     const url = request.nextUrl.clone();

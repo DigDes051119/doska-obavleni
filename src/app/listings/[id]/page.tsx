@@ -8,6 +8,7 @@ import {
   SITE_NAME,
   SITE_URL,
   buildProductOfferJsonLd,
+  createPublicSupabaseClient,
   getPublicListingById,
   normalizePublicListing,
   safeJsonLd,
@@ -160,6 +161,18 @@ export default async function ListingDetailPage({ params }: Props) {
         </Link>
       </div>
     );
+  }
+
+  if (!isAuthenticated) {
+    const maskedRes = await createPublicSupabaseClient().rpc(
+      "get_masked_listing_phone",
+      { p_listing_id: listing.id }
+    );
+    listing = {
+      ...listing,
+      contact_phone:
+        typeof maskedRes.data === "string" ? maskedRes.data : null,
+    };
   }
 
   const listingUrl = `${SITE_URL}/listings/${listing.id}`;

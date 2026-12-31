@@ -3,6 +3,13 @@ import { ADMIN_DB_SECRET } from "@/lib/admin";
 import { ok } from "@/lib/api/response";
 import { SITE_URL } from "@/lib/seo";
 import { sendTelegramMessage } from "@/lib/funnel/senders";
+import {
+  checkRateLimit,
+  escapeHtml,
+  getClientIp,
+  rateLimitResponse,
+  timingSafeEqualString,
+} from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -35,8 +42,8 @@ async function getLiveAirSummary(): Promise<string> {
     const worst = sorted[sorted.length - 1];
     return [
       "<b>Живая карта воздуха Бишкека</b>",
-      `Чище всего: ${cleanest.name} — <b>AQI ${cleanest.aqi}</b>`,
-      `Грязнее всего: ${worst.name} — <b>AQI ${worst.aqi}</b>`,
+      `Чище всего: ${escapeHtml(cleanest.name)} — <b>AQI ${cleanest.aqi}</b>`,
+      `Грязнее всего: ${escapeHtml(worst.name)} — <b>AQI ${worst.aqi}</b>`,
       `Всего точек: ${stations.length}`,
       `\n<a href="${SITE_URL}/map">Открыть карту на сайте</a>`,
     ].join("\n");
@@ -46,6 +53,24 @@ async function getLiveAirSummary(): Promise<string> {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`tg_wh:${ip}`, 60, 60 * 1000);
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.retryAfterSec);
+  }
+
+  const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET ?? "";
+  if (webhookSecret) {
+    const providedSecret =
+      request.headers.get("x-telegram-bot-api-secret-token") ?? "";
+    if (!timingSafeEqualString(providedSecret, webhookSecret)) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+  }
+
   let update: TelegramUpdate;
   try {
     update = (await request.json()) as TelegramUpdate;
@@ -111,9 +136,9 @@ export async function POST(request: Request) {
       items && items.length > 0
         ? items.map(
             (i: { id: string; title: string; price: number | null; location: string | null }) =>
-              `• <a href="${SITE_URL}/listings/${i.id}">${i.title}</a> — ${
+              `• <a href="${SITE_URL}/listings/${encodeURIComponent(i.id)}">${escapeHtml(i.title)}</a> — ${
                 i.price && i.price > 0 ? `${i.price} сом` : "Даром"
-              }${i.location ? ` (${i.location})` : ""}`
+              }${i.location ? ` (${escapeHtml(i.location)})` : ""}`
           )
         : ["Свежие объявления смотрите на доске Kido Desk."];
 
