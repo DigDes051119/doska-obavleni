@@ -30,6 +30,7 @@ export function MyListingsView() {
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [limitMessage, setLimitMessage] = useState<string | null>(null);
   const [storyListing, setStoryListing] = useState<ListingWithDetails | null>(null);
+  const [visibleCount, setVisibleCount] = useState(24);
 
   useEffect(() => {
     let cancelled = false;
@@ -103,6 +104,7 @@ export function MyListingsView() {
     statusFilter === "all"
       ? listings
       : listings.filter((item) => item.status === statusFilter);
+  const pagedVisible = visible.slice(0, visibleCount);
 
   return (
     <div className="min-h-dvh pb-[156px] md:pb-[48px]">
@@ -207,7 +209,7 @@ export function MyListingsView() {
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[10px] md:gap-[18px]">
-        {visible.map((item) => (
+        {pagedVisible.map((item) => (
           <motion.div
             key={item.id}
             initial={{ opacity: 0, filter: "blur(6px)" }}
@@ -324,6 +326,17 @@ export function MyListingsView() {
           </motion.div>
         ))}
         </div>
+        {visible.length > visibleCount && (
+          <div className="flex justify-center pt-[10px]">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 24)}
+              className="h-[44px] px-[26px] rounded-full bg-white text-[#007de4] text-[15px] font-semibold shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] active:scale-[0.98] transition-all"
+            >
+              Показать ещё ({visible.length - visibleCount})
+            </button>
+          </div>
+        )}
       </main>
 
       {/* Floating Add Button above BottomNav on mobile, bottom-right on desktop */}

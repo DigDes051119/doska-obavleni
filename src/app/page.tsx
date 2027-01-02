@@ -10,7 +10,8 @@ import {
 export const revalidate = 120;
 
 export default async function HomePage() {
-  const { listings, categories } = await getPublicInitialBoardData();
+  const { listings, categories, catalogCounts, categoryCountsByCatalog } =
+    await getPublicInitialBoardData();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -35,6 +36,8 @@ export default async function HomePage() {
       <AppShell
         initialListings={listings}
         initialCategories={categories}
+        initialCatalogCounts={catalogCounts}
+        initialCategoryCountsByCatalog={categoryCountsByCatalog}
       />
     </>
   );

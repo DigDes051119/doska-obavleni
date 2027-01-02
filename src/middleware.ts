@@ -14,8 +14,16 @@ export async function middleware(request: NextRequest) {
       pathname === "/api/funnel/run" &&
       (request.headers.has("x-cron-secret") ||
         request.headers.has("authorization"));
+    const isAuthorizedAdminUpload =
+      pathname === "/api/admin/upload" &&
+      request.headers.has("x-admin-secret");
 
-    if (!isTelegramWebhook && !isAuthorizedCronRun && !verifyCsrfOrigin(request)) {
+    if (
+      !isTelegramWebhook &&
+      !isAuthorizedCronRun &&
+      !isAuthorizedAdminUpload &&
+      !verifyCsrfOrigin(request)
+    ) {
       return NextResponse.json(
         { error: "Запрос отклонён защитой CSRF" },
         { status: 403 }

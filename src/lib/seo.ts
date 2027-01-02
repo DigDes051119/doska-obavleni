@@ -19,6 +19,25 @@ export const PUBLIC_LISTING_SELECT = `
   author:profiles(id, full_name, avatar_url, city, instagram_url, address_2gis, plan)
 `;
 
+const INNER_LISTING_SELECT = `
+  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, age_group, gender, trust_tags, views_count, contact_clicks, created_at, updated_at,
+  category:categories(id, slug, name, icon),
+  author:profiles!inner(id, full_name, avatar_url, city, instagram_url, address_2gis, plan)
+`;
+
+export interface CatalogCounts {
+  used: number;
+  stores: number;
+  clinics: number;
+  services: number;
+}
+
+export interface CategoryCountsByCatalog {
+  used: Record<number, number>;
+  stores: Record<number, number>;
+  services: Record<number, number>;
+}
+
 export function createPublicSupabaseClient() {
   return createSupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: {
@@ -275,42 +294,141 @@ export function safeJsonLd(data: unknown): string {
 export async function getPublicInitialBoardData(): Promise<{
   listings: ListingWithDetails[];
   categories: Category[];
+  catalogCounts: CatalogCounts;
+  categoryCountsByCatalog: CategoryCountsByCatalog;
 }> {
   const fallbackCategories: Category[] = SEO_CATEGORIES.map(
     ({ seoTitle: _t, seoDescription: _d, ...cat }) => cat
   );
+  const emptyCounts: CatalogCounts = { used: 0, stores: 0, clinics: 0, services: 0 };
+  const emptyCatCounts: CategoryCountsByCatalog = { used: {}, stores: {}, services: {} };
 
   try {
     const supabase = createPublicSupabaseClient();
-    const [listingsRes, categoriesRes] = await Promise.all([
+    const [countsRes, usedRes, servicesRes, storesRes, categoriesRes] = await Promise.all([
+      supabase
+        .from("listings")
+        .select("type, category_id, author:profiles(plan)")
+        .eq("status", "active")
+        .limit(3000),
+      supabase
+        .from("listings")
+        .select(INNER_LISTING_SELECT)
+        .eq("status", "active")
+        .eq("type", "ad")
+        .eq("author.plan", "free")
+        .order("created_at", { ascending: false })
+        .limit(16),
       supabase
         .from("listings")
         .select(PUBLIC_LISTING_SELECT)
         .eq("status", "active")
+        .eq("type", "service")
         .order("created_at", { ascending: false })
-        .limit(50),
+        .limit(16),
+      supabase
+        .from("listings")
+        .select(INNER_LISTING_SELECT)
+        .eq("status", "active")
+        .eq("type", "ad")
+        .in("author.plan", ["pro", "max"])
+        .order("created_at", { ascending: false })
+        .limit(36),
       supabase
         .from("categories")
         .select("id, slug, name, type, icon, sort_order")
         .order("sort_order", { ascending: true }),
     ]);
 
-    const rawListings = Array.isArray(listingsRes.data)
-      ? listingsRes.data.map(normalizePublicListing)
+    const catalogCounts: CatalogCounts = { ...emptyCounts };
+    const categoryCountsByCatalog: CategoryCountsByCatalog = {
+      used: {},
+      stores: {},
+      services: {},
+    };
+
+    if (Array.isArray(countsRes.data)) {
+      for (const raw of countsRes.data as Array<{
+        type?: string;
+        category_id?: number;
+        author?: { plan?: string | null } | Array<{ plan?: string | null }> | null;
+      }>) {
+        const plan = Array.isArray(raw.author) ? raw.author[0]?.plan : raw.author?.plan;
+        const catId = Number(raw.category_id);
+        if (raw.type === "ad") {
+          if (plan === "pro" || plan === "max") {
+            catalogCounts.stores += 1;
+            if (catId) {
+              categoryCountsByCatalog.stores[catId] =
+                (categoryCountsByCatalog.stores[catId] ?? 0) + 1;
+            }
+          } else {
+            catalogCounts.used += 1;
+            if (catId) {
+              categoryCountsByCatalog.used[catId] =
+                (categoryCountsByCatalog.used[catId] ?? 0) + 1;
+            }
+          }
+        } else if (raw.type === "service") {
+          if (catId === 9) {
+            catalogCounts.clinics += 1;
+          } else {
+            catalogCounts.services += 1;
+            if (catId) {
+              categoryCountsByCatalog.services[catId] =
+                (categoryCountsByCatalog.services[catId] ?? 0) + 1;
+            }
+          }
+        }
+      }
+    }
+
+    const usedListings = Array.isArray(usedRes.data)
+      ? usedRes.data.map(normalizePublicListing)
       : [];
-    const listings = [...rawListings].sort(
-      (a, b) =>
+    const serviceListings = Array.isArray(servicesRes.data)
+      ? servicesRes.data.map(normalizePublicListing)
+      : [];
+    const rawStoreListings = Array.isArray(storesRes.data)
+      ? storesRes.data.map(normalizePublicListing)
+      : [];
+
+    // Cap per-store count on initial home showcase so one large store doesn't crowd out others
+    const storeCountByUser = new Map<string, number>();
+    const balancedStoreListings: ListingWithDetails[] = [];
+    for (const item of rawStoreListings) {
+      const seen = storeCountByUser.get(item.user_id) ?? 0;
+      if (seen >= 12) continue;
+      storeCountByUser.set(item.user_id, seen + 1);
+      balancedStoreListings.push(item);
+    }
+
+    const byId = new Map<string, ListingWithDetails>();
+    for (const item of [...balancedStoreListings, ...serviceListings, ...usedListings]) {
+      if (!byId.has(item.id)) byId.set(item.id, item);
+    }
+
+    const listings = Array.from(byId.values()).sort((a, b) => {
+      const pwDiff =
         getPlanConfig(b.author?.plan).priorityWeight -
-        getPlanConfig(a.author?.plan).priorityWeight
-    );
+        getPlanConfig(a.author?.plan).priorityWeight;
+      if (pwDiff !== 0) return pwDiff;
+      return Date.parse(b.created_at) - Date.parse(a.created_at);
+    });
+
     const categories =
       Array.isArray(categoriesRes.data) && categoriesRes.data.length > 0
         ? (categoriesRes.data as Category[])
         : fallbackCategories;
 
-    return { listings, categories };
+    return { listings, categories, catalogCounts, categoryCountsByCatalog };
   } catch {
-    return { listings: [], categories: fallbackCategories };
+    return {
+      listings: [],
+      categories: fallbackCategories,
+      catalogCounts: emptyCounts,
+      categoryCountsByCatalog: emptyCatCounts,
+    };
   }
 }
 

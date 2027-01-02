@@ -15,12 +15,15 @@ import { BottomNav, type NavTab } from "@/components/navigation/BottomNav";
 import { SectionOnboarding } from "@/components/onboarding/SectionOnboarding";
 import { InstallPromptBanner } from "@/components/pwa/InstallPromptBanner";
 import { SplashLoader } from "@/components/ui/SplashLoader";
+import type { CatalogCounts, CategoryCountsByCatalog } from "@/lib/seo";
 import type { Category, ListingWithDetails } from "@/types/database";
 
 interface AppShellProps {
   initialTab?: NavTab;
   initialListings?: ListingWithDetails[];
   initialCategories?: Category[];
+  initialCatalogCounts?: CatalogCounts;
+  initialCategoryCountsByCatalog?: CategoryCountsByCatalog;
   skipSplash?: boolean;
   seoFooter?: ReactNode;
 }
@@ -29,6 +32,8 @@ export function AppShell({
   initialTab = "board",
   initialListings,
   initialCategories,
+  initialCatalogCounts,
+  initialCategoryCountsByCatalog,
   skipSplash = false,
   seoFooter,
 }: AppShellProps) {
@@ -80,6 +85,8 @@ export function AppShell({
           <BoardView
             initialListings={initialListings}
             initialCategories={initialCategories}
+            initialCatalogCounts={initialCatalogCounts}
+            initialCategoryCountsByCatalog={initialCategoryCountsByCatalog}
             seoFooter={seoFooter}
             onSelectListing={(listing) => {
               router.push(`/listings/${listing.id}`);

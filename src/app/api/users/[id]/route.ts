@@ -22,7 +22,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
-    .select("id, full_name, avatar_url, phone, city, plan, created_at")
+    .select("id, full_name, avatar_url, phone, city, instagram_url, plan, created_at")
     .eq("id", id)
     .maybeSingle();
 

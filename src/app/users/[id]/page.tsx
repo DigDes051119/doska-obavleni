@@ -22,6 +22,7 @@ export default function PublicUserProfilePage({
   const [listings, setListings] = useState<ListingWithDetails[]>([]);
   const [requiresAuth, setRequiresAuth] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(24);
 
   useEffect(() => {
     let cancelled = false;
@@ -114,6 +115,13 @@ export default function PublicUserProfilePage({
   }
 
   const isVerified = getPlanConfig(profile.plan).isVerified;
+  const rawIg = profile.instagram_url?.trim() || "";
+  const igHref = rawIg
+    ? rawIg.startsWith("http")
+      ? rawIg
+      : `https://instagram.com/${rawIg.replace(/^@/, "")}`
+    : "";
+  const visibleListings = listings.slice(0, visibleCount);
 
   return (
     <motion.div
@@ -180,6 +188,20 @@ export default function PublicUserProfilePage({
               Позвонить
             </a>
           )}
+
+          {igHref && getPlanConfig(profile.plan).canAddSocialLink && (
+            <a
+              href={igHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-[10px] inline-flex items-center gap-[6px] px-[14px] py-[7px] rounded-full bg-[#f4f7fc] text-[#007de4] text-[14px] font-medium hover:bg-[#eaf2ff] transition-colors"
+            >
+              Instagram:{" "}
+              {rawIg.startsWith("http")
+                ? rawIg.replace(/^https?:\/\/(?:www\.)?instagram\.com\//i, "@").replace(/\/+$/, "")
+                : `@${rawIg.replace(/^@/, "")}`}
+            </a>
+          )}
         </div>
 
         {/* User's Listings */}
@@ -193,16 +215,29 @@ export default function PublicUserProfilePage({
               Активных объявлений пока нет
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[7px] md:gap-[14px]">
-              {listings.map((item, idx) => (
-                <ListingCard
-                  key={item.id}
-                  listing={item}
-                  index={idx}
-                  onSelect={(l) => router.push(`/listings/${l.id}`)}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[7px] md:gap-[14px]">
+                {visibleListings.map((item, idx) => (
+                  <ListingCard
+                    key={item.id}
+                    listing={item}
+                    index={idx}
+                    onSelect={(l) => router.push(`/listings/${l.id}`)}
+                  />
+                ))}
+              </div>
+              {listings.length > visibleCount && (
+                <div className="flex justify-center pt-[8px]">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 24)}
+                    className="h-[44px] px-[26px] rounded-full bg-white text-[#007de4] text-[15px] font-semibold shadow-[0_2px_10px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] active:scale-[0.98] transition-all"
+                  >
+                    Показать ещё ({listings.length - visibleCount})
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>

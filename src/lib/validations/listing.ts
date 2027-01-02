@@ -128,6 +128,7 @@ export const updateListingSchema = createListingSchema.partial();
 
 export const listingsQuerySchema = z.object({
   type: listingTypeSchema.optional(),
+  catalog: z.enum(["used", "stores", "clinics", "services"]).optional(),
   q: z.string().trim().max(100).optional(),
   category_id: z.coerce.number().int().positive().optional(),
   minPrice: z.coerce.number().nonnegative().optional(),

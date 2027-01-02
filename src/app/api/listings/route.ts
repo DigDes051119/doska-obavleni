@@ -20,6 +20,12 @@ const PUBLIC_LISTING_SELECT = `
   author:profiles(id, full_name, avatar_url, city, instagram_url, address_2gis, plan)
 `;
 
+const INNER_LISTING_SELECT = `
+  id, user_id, category_id, type, title, description, price, currency, location, contact_type, images, status, home_visit, age_group, gender, trust_tags, views_count, contact_clicks, created_at, updated_at,
+  category:categories(id, slug, name, icon),
+  author:profiles!inner(id, full_name, avatar_url, city, instagram_url, address_2gis, plan)
+`;
+
 interface RadarMatchRow {
   radar_id: string;
   query: string;
@@ -105,16 +111,27 @@ export async function GET(request: NextRequest) {
     return badRequest("Некорректные параметры запроса", parsed.error.flatten());
   }
 
-  const { type, q, category_id, minPrice, maxPrice, age_group, gender, ids, sort, page, limit } = parsed.data;
+  const { type, catalog, q, category_id, minPrice, maxPrice, age_group, gender, ids, sort, page, limit } = parsed.data;
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 
   const supabase = await createClient();
 
+  const useInnerAuthor = catalog === "stores" || catalog === "used";
   let query = supabase
     .from("listings")
-    .select(PUBLIC_LISTING_SELECT, { count: "exact" })
+    .select(useInnerAuthor ? INNER_LISTING_SELECT : PUBLIC_LISTING_SELECT, { count: "exact" })
     .eq("status", "active");
+
+  if (catalog === "stores") {
+    query = query.eq("type", "ad").in("author.plan", ["pro", "max"]);
+  } else if (catalog === "used") {
+    query = query.eq("type", "ad").eq("author.plan", "free");
+  } else if (catalog === "clinics") {
+    query = query.eq("type", "service").eq("category_id", 9);
+  } else if (catalog === "services") {
+    query = query.eq("type", "service").neq("category_id", 9);
+  }
 
   if (ids) {
     const validIds = ids

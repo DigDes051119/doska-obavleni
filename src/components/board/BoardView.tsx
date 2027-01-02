@@ -39,6 +39,7 @@ import {
   saveLocalChildProfile,
   type ChildProfile,
 } from "@/lib/listing-features";
+import type { CatalogCounts, CategoryCountsByCatalog } from "@/lib/seo";
 import type { Category, ListingType, ListingWithDetails } from "@/types/database";
 
 interface BoardViewProps {
@@ -46,6 +47,8 @@ interface BoardViewProps {
   hideBottomNav?: boolean;
   initialListings?: ListingWithDetails[];
   initialCategories?: Category[];
+  initialCatalogCounts?: CatalogCounts;
+  initialCategoryCountsByCatalog?: CategoryCountsByCatalog;
   seoFooter?: ReactNode;
 }
 
@@ -54,6 +57,8 @@ export function BoardView({
   hideBottomNav = false,
   initialListings,
   initialCategories,
+  initialCatalogCounts,
+  initialCategoryCountsByCatalog,
   seoFooter,
 }: BoardViewProps = {}) {
   const [activeType, setActiveType] = useState<ListingType>("ad");
@@ -147,11 +152,15 @@ export function BoardView({
     initialCategories ?? []
   );
   const [isLoading, setIsLoading] = useState(!hasInitialListings);
+  const [page, setPage] = useState(1);
+  const [totalListings, setTotalListings] = useState(initialListings?.length ?? 0);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
-  // Load all active listings (both ads and services) so mixed feed & all 4 catalogs are populated
+  // Load active listings from API when switching catalogs, searching, filtering, or sorting
   useEffect(() => {
     if (
       usedInitialDataRef.current &&
+      activeCatalog === null &&
       !searchQuery.trim() &&
       selectedCategoryId === null &&
       sortOrder === "newest"
@@ -160,11 +169,40 @@ export function BoardView({
       return;
     }
 
+    // Home feed without active catalog/search/filter restores balanced initial SSR showcase
+    if (
+      hasInitialListings &&
+      activeCatalog === null &&
+      !searchQuery.trim() &&
+      selectedCategoryId === null &&
+      sortOrder === "newest"
+    ) {
+      setListings(initialListings ?? []);
+      setPage(1);
+      setTotalListings(initialListings?.length ?? 0);
+      setIsLoading(false);
+      return;
+    }
+
+    if (activeCatalog === "clinics" && clinicSubTab === "hospitals") {
+      setListings([]);
+      setPage(1);
+      setTotalListings(0);
+      setIsLoading(false);
+      return;
+    }
+
     let cancelled = false;
     setIsLoading(true);
+    setPage(1);
     async function load() {
       try {
-        const params = new URLSearchParams({ sort: sortOrder, limit: "50" });
+        const params = new URLSearchParams({
+          sort: sortOrder,
+          page: "1",
+          limit: "24",
+        });
+        if (activeCatalog) params.set("catalog", activeCatalog);
         if (searchQuery.trim()) params.set("q", searchQuery.trim());
         if (selectedCategoryId) params.set("category_id", String(selectedCategoryId));
 
@@ -173,6 +211,7 @@ export function BoardView({
         const json = await res.json();
         if (!cancelled && Array.isArray(json.listings)) {
           setListings(json.listings);
+          setTotalListings(Number(json.pagination?.total ?? json.listings.length));
         }
       } catch {
         // Ignore transient network errors
@@ -184,7 +223,65 @@ export function BoardView({
     return () => {
       cancelled = true;
     };
-  }, [searchQuery, selectedCategoryId, sortOrder]);
+  }, [
+    activeCatalog,
+    clinicSubTab,
+    searchQuery,
+    selectedCategoryId,
+    sortOrder,
+    hasInitialListings,
+    initialListings,
+  ]);
+
+  const handleLoadMore = useCallback(async () => {
+    if (isLoadingMore || listings.length >= totalListings) return;
+    setIsLoadingMore(true);
+    const nextPage = page + 1;
+    try {
+      const params = new URLSearchParams({
+        sort: sortOrder,
+        page: String(nextPage),
+        limit: "24",
+      });
+      if (activeCatalog) params.set("catalog", activeCatalog);
+      if (searchQuery.trim()) params.set("q", searchQuery.trim());
+      if (selectedCategoryId) params.set("category_id", String(selectedCategoryId));
+
+      const res = await fetch(`/api/listings?${params.toString()}`);
+      if (!res.ok) return;
+      const json = await res.json();
+      if (Array.isArray(json.listings) && json.listings.length > 0) {
+        setListings((prev) => {
+          const seen = new Set(prev.map((i) => i.id));
+          const merged = [...prev];
+          for (const item of json.listings as ListingWithDetails[]) {
+            if (!seen.has(item.id)) {
+              seen.add(item.id);
+              merged.push(item);
+            }
+          }
+          return merged;
+        });
+        setPage(nextPage);
+        setTotalListings(Number(json.pagination?.total ?? totalListings));
+      } else {
+        setTotalListings(listings.length);
+      }
+    } catch {
+      // Ignore transient network errors
+    } finally {
+      setIsLoadingMore(false);
+    }
+  }, [
+    isLoadingMore,
+    listings.length,
+    totalListings,
+    page,
+    sortOrder,
+    activeCatalog,
+    searchQuery,
+    selectedCategoryId,
+  ]);
 
   // Keep a full unfiltered snapshot for accurate catalog counters when user clears/searches
   const [allListingsSnapshot, setAllListingsSnapshot] = useState<ListingWithDetails[]>(
@@ -227,6 +324,14 @@ export function BoardView({
   }, []);
 
   const catalogCounts = useMemo<Record<CatalogKey, number>>(() => {
+    if (initialCatalogCounts) {
+      return {
+        used: initialCatalogCounts.used,
+        stores: initialCatalogCounts.stores,
+        clinics: initialCatalogCounts.clinics + BISHKEK_CLINICS.length,
+        services: initialCatalogCounts.services,
+      };
+    }
     const base = allListingsSnapshot.length > 0 ? allListingsSnapshot : listings;
     const used = base.filter((i) => i.type === "ad" && !isStoreListing(i)).length;
     const stores = base.filter((i) => isStoreListing(i)).length;
@@ -238,9 +343,17 @@ export function BoardView({
       clinics: doctors + BISHKEK_CLINICS.length,
       services,
     };
-  }, [allListingsSnapshot, listings, isStoreListing]);
+  }, [initialCatalogCounts, allListingsSnapshot, listings, isStoreListing]);
 
   const categoryCounts = useMemo<Record<number, number>>(() => {
+    if (
+      initialCategoryCountsByCatalog &&
+      (activeCatalog === "used" ||
+        activeCatalog === "stores" ||
+        activeCatalog === "services")
+    ) {
+      return initialCategoryCountsByCatalog[activeCatalog];
+    }
     const base = allListingsSnapshot.length > 0 ? allListingsSnapshot : listings;
     const map: Record<number, number> = {};
     for (const item of base) {
@@ -250,7 +363,7 @@ export function BoardView({
       map[item.category_id] = (map[item.category_id] ?? 0) + 1;
     }
     return map;
-  }, [allListingsSnapshot, listings, activeCatalog, isStoreListing]);
+  }, [initialCategoryCountsByCatalog, allListingsSnapshot, listings, activeCatalog, isStoreListing]);
 
   const feedResult = useMemo(() => {
     // Inside "clinics" with only "hospitals" selected, cards list is replaced by clinic directory
@@ -519,7 +632,7 @@ export function BoardView({
             <div className="flex items-center justify-between gap-[8px] px-[2px] mb-[10px] md:mb-[16px]">
               <h2 className="text-[16px] md:text-[22px] font-semibold text-[#323232] inline-flex items-center gap-[6px] md:gap-[8px]">
                 {searchQuery.trim() ? (
-                  <>Найдено: {feedResult.listings.length}</>
+                  <>Найдено: {isChildFilterActive ? feedResult.listings.length : totalListings}</>
                 ) : activeCatalog === "clinics" ? (
                   <>Педиатры и врачи</>
                 ) : activeCatalog !== null ? (
@@ -533,11 +646,15 @@ export function BoardView({
                   <>Недавние объявления</>
                 )}
               </h2>
-              {activeCatalog === null && !searchQuery.trim() && (
+              {activeCatalog === null && !searchQuery.trim() ? (
                 <span className="text-[14px] md:text-[16px] font-medium text-[#8a94a6]">
-                  {feedResult.listings.length}
+                  {catalogCounts.used + catalogCounts.stores + catalogCounts.services + (initialCatalogCounts?.clinics ?? 0)}
                 </span>
-              )}
+              ) : activeCatalog !== null && !searchQuery.trim() && !isChildFilterActive ? (
+                <span className="text-[14px] md:text-[16px] font-medium text-[#8a94a6]">
+                  {totalListings}
+                </span>
+              ) : null}
             </div>
           )}
 
@@ -546,16 +663,35 @@ export function BoardView({
           ) : (
             <>
               {feedResult.listings.length > 0 && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[20px]">
-                  {feedResult.listings.map((item, idx) => (
-                    <ListingCard
-                      key={item.id}
-                      listing={item}
-                      index={idx}
-                      onSelect={handleSelectListing}
-                    />
-                  ))}
-                </div>
+                <>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-[7px] md:gap-[20px]">
+                    {feedResult.listings.map((item, idx) => (
+                      <ListingCard
+                        key={item.id}
+                        listing={item}
+                        index={idx}
+                        onSelect={handleSelectListing}
+                      />
+                    ))}
+                  </div>
+                  {(activeCatalog !== null ||
+                    searchQuery.trim().length > 0 ||
+                    selectedCategoryId !== null) &&
+                    listings.length < totalListings && (
+                      <div className="flex justify-center mt-[20px] md:mt-[28px]">
+                        <button
+                          type="button"
+                          onClick={handleLoadMore}
+                          disabled={isLoadingMore}
+                          className="h-[46px] md:h-[50px] px-[28px] rounded-full bg-white text-[#007de4] text-[15px] md:text-[16px] font-semibold shadow-[0_2px_12px_rgba(0,30,80,0.06)] hover:bg-[#f4f8ff] active:scale-[0.98] transition-all disabled:opacity-60"
+                        >
+                          {isLoadingMore
+                            ? "Загрузка..."
+                            : `Показать ещё (${totalListings - listings.length})`}
+                        </button>
+                      </div>
+                    )}
+                </>
               )}
 
               {feedResult.listings.length === 0 && !hideEmptyStateOnClinicsHospitals && (
