@@ -101,12 +101,23 @@ export const SEO_CATEGORIES: SeoCategory[] = [
       "Молокоотсосы, бутылочки, стерилизаторы, посуда и детское питание в Бишкеке на Kido Desk.",
   },
   {
+    id: 16,
+    slug: "for-moms",
+    name: "Для мам",
+    type: "ad",
+    icon: "heart",
+    sort_order: 7,
+    seoTitle: "Товары для мам и беременных в Бишкеке — купить на Kido Desk",
+    seoDescription:
+      "Одежда для беременных и кормящих, сумки в роддом, бандажи, подушки для беременных, молокоотсосы и товары для мам в Бишкеке от магазинов и родителей.",
+  },
+  {
     id: 7,
     slug: "free-giveaway",
     name: "Отдам даром",
     type: "ad",
     icon: "gift",
-    sort_order: 7,
+    sort_order: 8,
     seoTitle: "Отдам даром детские вещи в Бишкеке",
     seoDescription:
       "Бесплатные детские вещи, одежда, игрушки и мебель в Бишкеке — раздел «Отдам даром» для родителей на Kido Desk.",
@@ -117,7 +128,7 @@ export const SEO_CATEGORIES: SeoCategory[] = [
     name: "Другое",
     type: "ad",
     icon: "package",
-    sort_order: 8,
+    sort_order: 9,
     seoTitle: "Детские товары в Бишкеке — разные объявления",
     seoDescription:
       "Полезные товары для детей, мам и будущих родителей в Бишкеке на доске объявлений Kido Desk.",

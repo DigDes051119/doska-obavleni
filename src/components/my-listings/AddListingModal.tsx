@@ -26,8 +26,9 @@ const FALLBACK_CATEGORIES: Record<ListingType, Category[]> = {
     { id: 4, slug: "toys-books", name: "Игрушки и книги", type: "ad", icon: "blocks", sort_order: 4 },
     { id: 5, slug: "kids-furniture", name: "Детская мебель", type: "ad", icon: "bed", sort_order: 5 },
     { id: 6, slug: "feeding", name: "Питание и кормление", type: "ad", icon: "utensils", sort_order: 6 },
-    { id: 7, slug: "free-giveaway", name: "Отдам даром", type: "ad", icon: "gift", sort_order: 7 },
-    { id: 8, slug: "other-ads", name: "Другое", type: "ad", icon: "package", sort_order: 8 },
+    { id: 16, slug: "for-moms", name: "Для мам", type: "ad", icon: "heart", sort_order: 7 },
+    { id: 7, slug: "free-giveaway", name: "Отдам даром", type: "ad", icon: "gift", sort_order: 8 },
+    { id: 8, slug: "other-ads", name: "Другое", type: "ad", icon: "package", sort_order: 9 },
   ],
   service: [
     { id: 9, slug: "pediatrician", name: "Педиатр и врачи", type: "service", icon: "stethoscope", sort_order: 1 },

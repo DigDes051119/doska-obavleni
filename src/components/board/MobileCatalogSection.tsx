@@ -11,7 +11,7 @@ export type ClinicSubTab = "all" | "doctors" | "hospitals";
 
 export const CATALOG_TITLES: Record<CatalogKey, string> = {
   used: "Детские б/у вещи",
-  stores: "Детские магазины",
+  stores: "Магазины для детей и мам",
   clinics: "Детские больницы и клиники",
   services: "Специалисты и услуги",
 };
@@ -52,7 +52,7 @@ const TILES: {
   },
   {
     key: "stores",
-    title: "Детские магазины",
+    title: "Магазины для детей и мам",
     image: "/illustrations/cat-stores.jpg",
     formatCount: (n) => `${n} ${pluralize(n, "товар", "товара", "товаров")}`,
   },
@@ -117,6 +117,11 @@ export function MobileCatalogSection({
   }
 
   const adCategories = SEO_CATEGORIES.filter((c) => c.type === "ad");
+  const storeCategories = [...adCategories].sort((a, b) => {
+    if (a.id === 16) return -1;
+    if (b.id === 16) return 1;
+    return a.sort_order - b.sort_order;
+  });
   const serviceCategories = SEO_CATEGORIES.filter((c) => c.type === "service" && c.id !== 9);
 
   const filteredClinics = clinics.filter((clinic) => {
@@ -204,7 +209,12 @@ export function MobileCatalogSection({
               )}
               Все
             </motion.button>
-            {(activeCatalog === "services" ? serviceCategories : adCategories).map((cat) => {
+            {(activeCatalog === "services"
+              ? serviceCategories
+              : activeCatalog === "stores"
+                ? storeCategories
+                : adCategories
+            ).map((cat) => {
               const isSelected = selectedCategoryId === cat.id;
               const catCount = categoryCounts[cat.id] ?? 0;
               return (
@@ -254,7 +264,7 @@ export function MobileCatalogSection({
         >
           <div className="min-w-0">
             <p className="text-[14px] md:text-[18px] font-semibold leading-[1.25]">
-              Вы детский магазин?
+              Вы магазин для детей и мам?
             </p>
             <p className="text-[12.5px] md:text-[16px] text-white/90 leading-[1.3] mt-[2px]">
               Разместите витрину на Max — 2 месяца бесплатно
